@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mileage Deduction Calculator 2026 (IRS Standard Mileage Rate) | Tallywren</title>
+<meta name="description" content="Work out your 2026 business mileage deduction at the IRS standard rates: 72.5 cents a mile to June 30 and 76 cents from July 1. Free, no sign-up.">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/mileage-calculator/">
+<meta property="og:title" content="Mileage deduction calculator for 2026, with the mid-year rate change">
+<meta property="og:description" content="Your business mileage deduction at the IRS standard rates. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/mileage-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mileage deduction calculator","url":"https://daddydayday2.github.io/tallywren/mileage-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Mileage deduction calculator</h1>
+<p class="lead">For US freelancers, delivery drivers and side-gig earners who use their own car for work. Enter your business miles and see the deduction at the IRS standard mileage rate. The 2026 rate changed on July 1, so miles from each half of the year count at a different rate. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rates and rules below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="f"><label for="mode">How do you know your 2026 miles?</label><select id="mode"><option value="halves">Miles for each half of the year</option><option value="range">One total for a date range</option></select></div>
+  <div id="halves">
+    <div class="f"><label for="m1">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="m1" placeholder="0 miles" aria-describedby="h1"><small id="h1">At 72.5 cents a mile.</small></div>
+    <div class="f"><label for="m2">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="m2" placeholder="0 miles" aria-describedby="h2"><small id="h2">At 76 cents a mile.</small></div>
+  </div>
+  <div id="range" hidden>
+    <div class="f"><label for="mt">Total business miles in 2026</label><input type="text" inputmode="decimal" id="mt" placeholder="0 miles"></div>
+    <div class="two">
+      <div class="f"><label for="from">From</label><input type="date" id="from" value="2026-01-01" min="2026-01-01" max="2026-12-31"></div>
+      <div class="f"><label for="to">To</label><input type="date" id="to" value="2026-12-31" min="2026-01-01" max="2026-12-31"></div>
+    </div>
+    <p class="k" style="margin:-4px 0 16px">We split the miles evenly by day across the July 1 rate change. If your log shows the real split, use the other option instead.</p>
+  </div>
+  <details><summary>Add 2027 miles</summary>
+    <div class="f"><label for="m3">Business miles in 2027</label><input type="text" inputmode="decimal" id="m3" placeholder="0 miles" aria-describedby="h3"><small id="h3">The IRS hasn't announced the 2027 rate yet. We use 76 cents until it does.</small></div>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your business miles to see your deduction.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Mileage deduction, 2026</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Jan 1 to Jun 30: <span id="q1"></span> mi × 72.5¢</th><td id="r1"></td></tr>
+      <tr><th scope="row">Jul 1 to Dec 31: <span id="q2"></span> mi × 76¢</th><td id="r2"></td></tr>
+      <tr class="sum"><th scope="row">Total for 2026</th><td id="t26"></td></tr>
+      <tr id="row27"><th scope="row">2027: <span id="q3"></span> mi × 76¢ (placeholder)</th><td id="r3"></td></tr>
+    </tbody></table>
+    <p class="note" id="ph" hidden>The 2027 figure uses 76 cents a mile until the IRS announces the 2027 rate. Check back in early 2027.</p>
+    <p class="k" style="margin-top:16px">This is a deduction, not money back. It lowers the profit you pay income and self-employment tax on. See what that means for your payments in the <a href="../quarterly-tax-calculator/">quarterly tax calculator</a>.</p>
+  </div>
+</section>
+</div>
+
+<div class="prose">
+<h2>IRS standard mileage rates</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Miles driven</th><th scope="col">Business rate</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>January 1 to June 30, 2026</td><td>72.5 cents a mile</td><td>Notice 2026-10</td></tr>
+<tr><td>July 1 to December 31, 2026</td><td>76 cents a mile</td><td>Announcement 2026-11</td></tr>
+<tr><td>2027</td><td>Not announced yet</td><td>Placeholder: 76 cents</td></tr>
+</tbody></table></div>
+
+<h2>A worked example</h2>
+<p>Maria drives for a delivery app. Her log shows 4,000 business miles from January to June 2026 and 5,000 from July to December.</p>
+<ol>
+<li>4,000 miles × 72.5 cents = $2,900.</li>
+<li>5,000 miles × 76 cents = $3,800.</li>
+<li>Her 2026 mileage deduction is $6,700.</li>
+</ol>
+
+<h2>Standard mileage or actual expenses?</h2>
+<p>You can deduct car costs in one of two ways. With the <strong>standard mileage rate</strong>, you multiply business miles by the IRS rate. The rate already covers gas, insurance, repairs and depreciation, so you don't deduct those separately. Business parking and tolls can still be added on top.</p>
+<p>With <strong>actual expenses</strong>, you add up what the car really cost you and deduct the business share. If 60% of your miles were for business, you deduct 60% of the costs. This takes more records, and it can come out ahead for an expensive car that's driven fewer miles.</p>
+<p>If you want the standard rate for a car you own, you generally have to use it in the first year the car is used for business. After that you can switch between the methods in later years, with some limits.</p>
+
+<h2>What counts as business miles</h2>
+<ul>
+<li><strong>Counts:</strong> driving between work locations, to meet clients, to pick up supplies, and delivery or rideshare trips while you're working.</li>
+<li><strong>Doesn't count:</strong> commuting from home to your regular place of work, even if you take calls on the way. Personal errands don't count either.</li>
+<li>If your home is your main place of business, trips from home to other work locations usually count.</li>
+</ul>
+
+<h2>Keep a log</h2>
+<p>The IRS expects a record made at or near the time of each trip: the date, where you went, why, and the miles. Odometer readings at the start and end of the year help too. A phone app, a notebook in the glove box or a spreadsheet all work. Without a log, the deduction is hard to defend if you're ever asked.</p>
+
+<h2>Common questions</h2>
+<h3>Can I deduct mileage if I have a W-2 job?</h3>
+<p>Not for the W-2 job. Under current federal law, most employees can't deduct unreimbursed driving for their job. Mileage for your own side business still counts.</p>
+<h3>What about gig apps that show my miles?</h3>
+<p>App totals often count only miles with a passenger or order. Driving to a pickup or between orders may also be business miles, so your own log can show more.</p>
+<h3>Where does this go on my return?</h3>
+<p>For most self-employed people, on Schedule C as car and truck expenses, with details of the car on Part IV or Form 4562.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/publications/p463">IRS Publication 463: Travel, gift and car expenses</a></li>
+</ul>
+<p>Figures last checked December 17, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/mileage-ui.js"></script>
+</body>
+</html>
