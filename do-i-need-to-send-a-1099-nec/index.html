@@ -13,7 +13,8 @@
 .payee{margin:0 0 14px}
 #res strong.yes{color:var(--warn)}#res strong.no{color:var(--brand)}
 #res small{color:var(--soft);font-size:15px;line-height:1.45}
-#res th{width:34%;vertical-align:top;text-align:left}#res td{text-align:left}
+#res th{width:34%;vertical-align:top;text-align:left}#res td{text-align:left;white-space:normal}
+@media(max-width:560px){#res tr,#res th,#res td{display:block;width:auto}#res th{padding-bottom:0;border:0}}
 .addrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 24px}
 .addrow button{border:0;font:inherit;font-weight:600;cursor:pointer}
 </style>
@@ -54,7 +55,7 @@
 <ul>
 <li><strong>Card and app payments.</strong> If you paid by credit or debit card, or as a business ("goods and services") payment through PayPal, Venmo or a similar app, the payment company reports it on Form 1099-K. Don't count it. Zelle, checks, cash and bank transfers do count.</li>
 <li><strong>Corporations.</strong> Payments to C or S corporations (including LLCs that elected corporate tax treatment) are usually exempt. Exceptions: legal fees to attorneys and law firms, and medical or health care payments, still get a form.</li>
-<li><strong>Goods only.</strong> Buying merchandise, supplies or inventory isn't reported. If a bill mixes parts and labor, the whole amount is generally reported.</li>
+<li><strong>Goods only.</strong> Buying merchandise, supplies or inventory isn't reported. Parts a contractor supplies as part of a job (a plumber's pipe, say) are counted with the labor.</li>
 <li><strong>Personal payments.</strong> A homeowner paying a plumber for their own house doesn't send a 1099. It has to be for your trade, business or rental activity.</li>
 <li><strong>Employees.</strong> Wages go on a W-2, not a 1099.</li>
 </ul>
@@ -75,7 +76,7 @@
 <h3>Do I count what I paid in 2026 or what I was billed?</h3>
 <p>What you actually paid during the calendar year. A December 2026 invoice you paid in January 2027 counts toward 2027.</p>
 <h3>What if I already collected W-9s from people under $2,000?</h3>
-<p>Keep them. You don't need to send a form, but a W-9 on file makes next year easier if you pay them more. Sending a form you didn't need to send isn't required, so check with whoever does your books before you do.</p>
+<p>Keep them. You don't need to send a form for payments under the threshold, but a W-9 on file makes next year easier if you pay them more.</p>
 <h3>Do contractors still owe tax if they don't get a form?</h3>
 <p>Yes. The threshold only decides whether you send a form. The person you paid reports all of their income either way. If you were paid as a contractor yourself, see <a href="../1099-forms-for-gig-workers-2027/">which 1099s arrive in 2027</a>.</p>
 <h3>What happens if I miss the deadline?</h3>

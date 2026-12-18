@@ -12,13 +12,13 @@
       '<div class="two">' +
       '<div class="f"><label for="nm' + n + '">Name</label><input type="text" id="nm' + n + '" data-k="name" placeholder="e.g. Pat Rivera, Lawn care"></div>' +
       '<div class="f"><label for="pe' + n + '">They are</label><select id="pe' + n + '" data-k="payee">' +
-        '<option value="person">A person, sole proprietor, partnership or single-member LLC</option>' +
-        '<option value="corp">A corporation, or an LLC taxed as one</option>' +
+        '<option value="person">A person, partnership or single-member LLC</option>' +
+        '<option value="corp">A corporation (or LLC taxed as one)</option>' +
         '<option value="attorney">An attorney or law firm</option></select></div>' +
       '<div class="f"><label for="dr' + n + '">Paid by check, cash, bank transfer or Zelle</label><input type="text" inputmode="decimal" id="dr' + n + '" data-k="direct" placeholder="$0"></div>' +
       '<div class="f"><label for="cd' + n + '">Paid by credit/debit card or PayPal/Venmo business payment</label><input type="text" inputmode="decimal" id="cd' + n + '" data-k="card" placeholder="$0"></div>' +
       '<div class="f"><label for="wh' + n + '">Paid for</label><select id="wh' + n + '" data-k="what">' +
-        '<option value="services">Work or services (labor, repairs, design, cleaning…)</option>' +
+        '<option value="services">Work or services</option>' +
         '<option value="rent">Rent (office, equipment, land)</option>' +
         '<option value="goods">Goods or merchandise only</option></select></div>' +
       '<div class="f"><label for="bz' + n + '">Was it for your business or rental?</label><select id="bz' + n + '" data-k="business">' +
