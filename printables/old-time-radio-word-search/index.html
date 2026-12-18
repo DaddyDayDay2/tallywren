@@ -53,9 +53,9 @@
 <p class="bt">Want more? Get the full book on Amazon</p>
 <p><strong>Old-Time Radio Word Search Large Print</strong>: 80 puzzles, 102 pages, 8.5 x 11 in paperback. Puzzles on comedies, westerns, mysteries, kids' serials, announcers, catchphrases and famous broadcasts, each with a short radio-history fact.</p>
 <p>Search Amazon for:<br><span class="q">Old-Time Radio Word Search Large Print</span></p>
-<p><a class="btn" id="amz" href="AMAZON_URL_OTR" rel="noopener" hidden>See the book on Amazon</a></p>
+<p><a class="btn" id="amz" data-href="AMAZON_URL_OTR" rel="noopener" hidden>See the book on Amazon</a></p>
 </div>
-<script>(function(){var a=document.getElementById('amz');if(/^https?:/.test(a.getAttribute('href')))a.hidden=false})()</script>
+<script>(function(){var a=document.getElementById('amz');var u=a.getAttribute("data-href")||a.getAttribute("href")||"";if(/^https?:/.test(u)){a.href=u;a.hidden=false}})()</script>
 
 <div class="prose">
 <h2>Who it's for</h2>
