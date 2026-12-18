@@ -66,7 +66,7 @@
     var base = TallyTax.estimate(Object.assign({}, input, { profit: 0 }));
     var gigTax = r.total - base.total;
     $('setAside').hidden = !(p.profit > 0 && gigTax > 0.5);
-    $('setAside').textContent = 'The delivery work adds about ' + usd(gigTax) + ' of federal tax, or ' +
+    $('setAside').textContent = 'The ' + (document.body.getAttribute('data-work') || 'delivery work') + ' adds about ' + usd(gigTax) + ' of federal tax, or ' +
       Math.round(gigTax / p.income * 100) + '% of your payouts. Setting that share aside from each payout keeps you covered.';
   }
   $('form').addEventListener('input', render);
