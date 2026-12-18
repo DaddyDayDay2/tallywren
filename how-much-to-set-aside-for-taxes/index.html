@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much to Set Aside for Taxes on 1099 Income (2026 &amp; 2027 Calculator) | Tallywren</title>
+<meta name="description" content="What percent of each gig or freelance payment to save for taxes, worked out from your own income. Covers self-employment tax, a W-2 job and state tax. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/how-much-to-set-aside-for-taxes/">
+<meta property="og:title" content="How much of each 1099 payment to set aside for taxes">
+<meta property="og:description" content="Your own set-aside percentage, not a one-size rule. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/how-much-to-set-aside-for-taxes/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"How much to set aside for taxes calculator","url":"https://tallywren.net/how-much-to-set-aside-for-taxes/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>How much to set aside for taxes on 1099 income</h1>
+<p class="lead">For US freelancers, gig workers and anyone with side income and no tax taken out. Enter what you expect to make this year and see what share of each payment to put aside for federal (and, if you like, state) tax. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rule-of-thumb table below works without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option selected>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="profit">Side income profit, full year</label><input type="text" inputmode="decimal" id="profit" placeholder="$" aria-describedby="h1"><small id="h1">What you expect to earn from gigs or freelancing, minus business expenses. Driving for work? The <a href="../mileage-calculator/">mileage calculator</a> works out that expense.</small></div>
+  <div class="f"><label for="wages">Your W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="h2"><small id="h2">From a regular job, if you have one. We assume that job already withholds enough for its own pay.</small></div>
+  <div class="f" id="spouseRow" hidden><label for="spouseWages">Spouse's W-2 wages, full year</label><input type="text" inputmode="decimal" id="spouseWages" placeholder="$0"></div>
+  <div class="f"><label for="statePct">State income tax rate, %</label><input type="text" inputmode="decimal" id="statePct" placeholder="0" aria-describedby="h3"><small id="h3">Optional. Use your state's top rate for your income, or leave at 0 if your state has no income tax.</small></div>
+</form>
+
+<section class="card result" aria-label="Your set-aside">
+  <div id="empty"><p class="k">Your set-aside</p><p>Enter your side income profit to see what to save.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Set aside from each payment</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr><th scope="row">Extra federal income tax</th><td id="rIncome"></td></tr>
+      <tr id="rowAddl"><th scope="row">Additional Medicare tax</th><td id="rAddl"></td></tr>
+      <tr id="rowState"><th scope="row">State income tax</th><td id="rState"></td></tr>
+      <tr class="sum"><th scope="row">Tax on your side income, <span class="y">2027</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">About a quarter of that</th><td id="rQ"></td></tr>
+    </tbody></table>
+    <p class="k" id="next" style="margin-top:16px"></p>
+    <p style="margin:16px 0 0"><a href="../quarterly-tax-calculator/">When and how much to pay the IRS</a></p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-how-much-to-set-aside-for-taxes" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-how-much-to-set-aside-for-taxes" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-how-much-to-set-aside-for-taxes" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p></div>
+
+<div class="prose">
+<h2>Rule-of-thumb percentages for 2027</h2>
+<p>Federal only, rounded up to a whole percent. Add your state rate on top. Your own numbers above will be closer.</p>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Side income profit</th><th scope="col">Single, no other job</th><th scope="col">Single, $50,000 W-2 job</th><th scope="col">Married joint, $80,000 W-2 wages</th></tr></thead><tbody>
+<tr><td>$10,000</td><td>15%</td><td>24%</td><td>24%</td></tr>
+<tr><td>$20,000</td><td>15%</td><td>24%</td><td>24%</td></tr>
+<tr><td>$30,000</td><td>18%</td><td>25%</td><td>24%</td></tr>
+<tr><td>$50,000</td><td>20%</td><td>27%</td><td>24%</td></tr>
+<tr><td>$75,000</td><td>21%</td><td>29%</td><td>24%</td></tr>
+<tr><td>$100,000</td><td>23%</td><td>29%</td><td>25%</td></tr>
+</tbody></table></div>
+<p>Why the "25 to 30 percent" rule you often hear is only a starting point: with no other job, the standard deduction shields part of your profit from income tax, so many people need less. With a full-time job, every side dollar is taxed at your job's top bracket plus self-employment tax, so the share is higher.</p>
+
+<h2>Where the money goes</h2>
+<ul>
+<li><strong>Self-employment tax, about 14.1% of profit.</strong> Social Security and Medicare at 15.3%, charged on 92.35% of your profit. An employer would pay half of this for you; when you work for yourself, you pay both halves.</li>
+<li><strong>Federal income tax.</strong> Your normal bracket, after half of the self-employment tax and the qualified business income deduction (20% of profit for most people) come off.</li>
+<li><strong>State income tax,</strong> in most states.</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>Jordan is single, earns $50,000 at a W-2 job that withholds the right amount, and expects $20,000 of delivery-driving profit in 2027.</p>
+<ol>
+<li>Self-employment tax: $20,000 &times; 92.35% &times; 15.3% = $2,826.</li>
+<li>Income tax: after half the self-employment tax and the business income deduction, about $14,870 of the side income is taxable, all in the 12% bracket, so $1,784.</li>
+<li>Total: $4,610, or 23.1% of profit. Jordan saves $24 of every $100 earned, about $384 a month.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>Should I save a percent of gross pay or of profit?</h3>
+<p>The percentages here are of profit. If you save from each payout before expenses, you will put aside a little more than you need, which is the safer mistake.</p>
+<h3>Where should I keep the money?</h3>
+<p>A separate savings account is the simplest way to avoid spending it. Move the set-aside on the day you get paid.</p>
+<h3>Do I still have to pay quarterly?</h3>
+<p>Usually, if you expect to owe $1,000 or more when you file. The <a href="../quarterly-tax-calculator/">quarterly tax calculator</a> shows how much to send by each deadline. With a W-2 job, raising your withholding on a new Form W-4 can replace quarterly payments.</p>
+<h3>What does this leave out?</h3>
+<p>Itemized deductions, credits, retirement contributions, investment income, and the extra deductions for tips, overtime and people 65 or older. Credits such as the child tax credit can lower what you owe. On a joint return, it assumes one spouse has the side income.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS: Self-employment tax</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Rev. Proc. 2026-35 (2027 brackets and deductions)</a></li>
+<li><a href="https://www.ssa.gov/oact/cola/cbb.html">SSA: Social Security wage base</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/setaside.js"></script>
+<script src="../assets/setaside-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
