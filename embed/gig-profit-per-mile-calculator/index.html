@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gig profit per mile calculator | Tallywren</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/gig-profit-per-mile-calculator/">
+<base target="_blank">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+body{background:transparent;font-size:16px}
+.embed{max-width:none;padding:10px}
+.embed-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin:0 2px 10px;font-size:14px;color:var(--soft)}
+.embed-bar strong{color:var(--ink);font-size:16px}
+.embed-bar a{font-weight:600;white-space:nowrap}
+.embed .calc{gap:12px}
+.embed .card{padding:16px}
+.embed .f{margin:0 0 12px}
+.embed .f small{display:none}
+.embed .f label{font-size:14px}
+.embed input[type=text],.embed select{min-height:40px;padding:7px 10px}
+.embed .check{font-size:14px;margin-bottom:12px}
+.embed .big{font-size:36px}
+.embed .rows{font-size:14px}
+.embed .result{position:sticky;top:8px}
+@media(max-width:760px){.embed .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.embed .calc{grid-template-columns:minmax(0,1fr)}.embed .result{position:static}}
+</style>
+</head>
+<body>
+<main class="wrap embed">
+<p class="embed-bar"><strong>Gig profit per mile calculator</strong><span>Estimate only, not tax advice. <a href="https://daddydayday2.github.io/tallywren/gig-profit-per-mile-calculator/" target="_blank" rel="noopener">Powered by Tallywren</a></span></p>
+<noscript><p class="note">The calculator needs JavaScript.</p></noscript>
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="f"><label for="payout">Offer payout, tip included</label><input type="text" inputmode="decimal" id="payout" placeholder="$" aria-describedby="hPay"><small id="hPay">The total the app shows on the offer.</small></div>
+  <div class="two">
+    <div class="f"><label for="tripMiles">Trip miles</label><input type="text" inputmode="decimal" id="tripMiles" placeholder="0 miles" aria-describedby="hTrip"><small id="hTrip">To the pickup and on to the customer.</small></div>
+    <div class="f"><label for="deadMiles">Miles back (dead-head)</label><input type="text" inputmode="decimal" id="deadMiles" placeholder="0 miles" aria-describedby="hDead"><small id="hDead">Driving back to a busy area with no order.</small></div>
+  </div>
+  <div class="f"><label for="minutes">Minutes, start to finish</label><input type="text" inputmode="decimal" id="minutes" placeholder="0 minutes" aria-describedby="hMin"><small id="hMin">Include waiting at the restaurant or store and the drive back.</small></div>
+  <div class="two">
+    <div class="f"><label for="mpg">Your car's MPG</label><input type="text" inputmode="decimal" id="mpg" placeholder="25" value="25"></div>
+    <div class="f"><label for="gasPrice">Gas price per gallon</label><input type="text" inputmode="decimal" id="gasPrice" placeholder="$3.20" value="3.20"></div>
+  </div>
+  <div class="f"><label for="maintPerMile">Maintenance and wear, per mile</label><input type="text" inputmode="decimal" id="maintPerMile" placeholder="$0.10" value="0.10" aria-describedby="hMaint"><small id="hMaint">Oil, tires, brakes and repairs. 10 cents a mile is a rough starting point; use your own number if you track it.</small></div>
+  <div class="two">
+    <div class="f"><label for="taxPct">Tax set-aside % (optional)</label><input type="text" inputmode="decimal" id="taxPct" placeholder="0%" aria-describedby="hTax"><small id="hTax">The share of the payout you put aside for tax. Estimate only, not tax advice.</small></div>
+    <div class="f"><label for="targetHour">Your target pay per hour</label><input type="text" inputmode="decimal" id="targetHour" placeholder="$20" value="20"></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your result">
+  <div id="empty"><p class="k">Your profit</p><p>Enter the offer payout and the miles to see what you keep.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">You keep about</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="verdict"></p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Offer payout</th><td id="rPayout"></td></tr>
+      <tr><th scope="row">Gas</th><td id="rGas"></td></tr>
+      <tr><th scope="row">Maintenance and wear</th><td id="rMaint"></td></tr>
+      <tr id="taxRow"><th scope="row">Tax set-aside (estimate only, not tax advice)</th><td id="rTax"></td></tr>
+      <tr class="sum"><th scope="row">What you keep</th><td id="rNet"></td></tr>
+      <tr><th scope="row">Payout per mile, before costs</th><td id="rGross"></td></tr>
+    </tbody></table>
+    <p class="k" id="rGasNote" style="margin-top:12px" hidden>Add your MPG and gas price to count gas.</p>
+  </div>
+</section>
+</div>
+
+</main>
+<script src="../../assets/gigoffer.js"></script>
+<script src="../../assets/gigoffer-ui.js"></script>
+<script>(function(){var m=document.querySelector("main"),last=0;function send(){var h=Math.ceil(m.getBoundingClientRect().height)+4;if(h!==last&&window.parent!==window){last=h;window.parent.postMessage({tallywren:"height",h:h},"*")}}if(window.ResizeObserver)new ResizeObserver(send).observe(m);addEventListener("load",send);document.addEventListener("input",send);document.addEventListener("toggle",send,true)})();</script>
+</body>
+</html>
