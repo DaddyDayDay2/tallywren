@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solo 401(k) vs SEP-IRA Calculator: 2026 Contribution Limits | Tallywren</title>
+<meta name="description" content="How much can you put in a solo 401(k) or a SEP-IRA for 2026? Enter your self-employment profit and age to see the maximum for each, with the $24,500 deferral, catch-ups and the $72,000 limit. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/solo-401k-vs-sep-ira-calculator/">
+<meta property="og:title" content="Solo 401(k) vs SEP-IRA calculator (2026)">
+<meta property="og:description" content="See the most a gig worker or freelancer can contribute to a solo 401(k) or SEP-IRA for 2026. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/solo-401k-vs-sep-ira-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Solo 401(k) vs SEP-IRA calculator","url":"https://tallywren.net/solo-401k-vs-sep-ira-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Solo 401(k) vs SEP-IRA calculator</h1>
+<p class="lead">For US gig workers, freelancers and sole proprietors with no employees. See the most you can contribute for 2026 to each kind of self-employed retirement plan. Contribution limits only: this is not investment or tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and worked example below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="f"><label for="profit">2026 business profit (Schedule C net profit)</label><input type="text" inputmode="decimal" id="profit" placeholder="e.g. 60,000" aria-describedby="h1"><small id="h1">Income minus expenses, after mileage. Add up all your gigs.</small></div>
+  <div class="f"><label for="age">Your age on December 31, 2026</label><input type="text" inputmode="numeric" id="age" placeholder="e.g. 42" aria-describedby="h2"><small id="h2">50 or older adds a catch-up. Ages 60 to 63 get a bigger one.</small></div>
+  <p class="k" style="margin:14px 0 6px"><strong>If you also have a job</strong> (leave blank if not)</p>
+  <div class="two">
+    <div class="f"><label for="wages">W-2 wages</label><input type="text" inputmode="decimal" id="wages" placeholder="$0"></div>
+    <div class="f"><label for="otherDeferrals">401(k) deferrals there</label><input type="text" inputmode="decimal" id="otherDeferrals" placeholder="$0"></div>
+  </div>
+  <p class="k" style="font-size:13px;margin:0">The $24,500 employee limit is shared across every 401(k) and 403(b) you have.</p>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your business profit to see the maximum for each plan.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite">
+      <div class="two">
+        <div><p class="k">Solo 401(k) maximum</p><p class="big" id="bigSolo" style="font-size:34px"></p></div>
+        <div><p class="k">SEP-IRA maximum</p><p class="big" id="bigSep" style="font-size:34px"></p></div>
+      </div>
+      <p class="k" id="why"></p>
+    </div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Half of self-employment tax</th><td id="rSE"></td></tr>
+      <tr><th scope="row">Net earnings from self-employment</th><td id="rComp"></td></tr>
+      <tr class="sum"><th scope="row">SEP-IRA (20% of net earnings)</th><td id="rSep"></td></tr>
+      <tr><th scope="row">Solo 401(k) employee deferral</th><td id="rDef"></td></tr>
+      <tr><th scope="row">Solo 401(k) employer share (20%)</th><td id="rEmp"></td></tr>
+      <tr><th scope="row">Catch-up</th><td id="rCatch"></td></tr>
+      <tr class="sum"><th scope="row">Solo 401(k) total</th><td id="rSolo"></td></tr>
+    </tbody></table>
+    <p class="k" style="margin-top:16px">Contributions lower your income tax, not your self-employment tax. See the effect on what you owe with the <a href="../quarterly-tax-calculator/">quarterly tax calculator</a> (put the amount in "adjustments") or the <a href="../qbi-deduction-calculator/">QBI deduction calculator</a>.</p>
+  </div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-solo-401k-vs-sep-ira-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-solo-401k-vs-sep-ira-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-solo-401k-vs-sep-ira-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-solo-401k-vs-sep-ira-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage, so your Schedule C profit is ready when you work out contributions.</p></div>
+
+<div class="prose">
+<h2>How the two plans compare</h2>
+<ul>
+<li><strong>SEP-IRA:</strong> you contribute as the "employer," up to 20% of your net earnings from self-employment, with a 2026 maximum of $72,000. It's simple to open at most brokerages, and you can set one up and fund it as late as your tax filing deadline, extensions included.</li>
+<li><strong>Solo 401(k):</strong> you contribute the same 20% as employer, <em>plus</em> up to $24,500 as the "employee," plus a catch-up if you're 50 or older. At gig-worker incomes that usually means you can put away much more. There's a bit more paperwork, and once the plan holds more than $250,000 it needs a yearly Form 5500-EZ.</li>
+</ul>
+<p>"Net earnings" here means your Schedule C profit minus the deductible half of your self-employment tax. That's why the employer share comes to 20% rather than the 25% you may see quoted for employees.</p>
+
+<h2>2026 limits</h2>
+<ul>
+<li>Employee deferral: $24,500, shared with any other 401(k) or 403(b) you contribute to.</li>
+<li>Catch-up at age 50 and up: $8,000. Ages 60 to 63: $11,250 instead.</li>
+<li>Total of employee and employer contributions: $72,000 per plan, plus catch-up.</li>
+<li>You can't contribute more than your net earnings from self-employment.</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>Jordan is 42 and made $60,000 of profit driving for Uber and Lyft in 2026, with no other job.</p>
+<ol>
+<li>Self-employment tax: $60,000 × 92.35% × 15.3% = $8,477.73. Half of it is $4,238.87.</li>
+<li>Net earnings: $60,000 − $4,238.87 = $55,761.13.</li>
+<li>SEP-IRA: 20% × $55,761.13 = $11,152.23.</li>
+<li>Solo 401(k): $24,500 employee deferral + $11,152.23 employer share = $35,652.23.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>Is it too late to contribute for 2026?</h3>
+<p>For a SEP-IRA, no: you can open and fund one up to your filing deadline, including extensions. For a solo 401(k), employer contributions can also be made up to the deadline. Employee deferrals have stricter timing rules, especially for a plan opened after the year ends, so check with the provider before you count on them.</p>
+<h3>Can I have both?</h3>
+<p>You can, but contributions to both for the same business share the same limits, so most one-person businesses pick one.</p>
+<h3>Roth or traditional?</h3>
+<p>Many solo 401(k) providers let you make the employee deferral as Roth (taxed now, tax-free later). Traditional contributions lower this year's income tax. Which is better depends on your situation; this calculator only shows the limits.</p>
+<h3>Does this lower my self-employment tax?</h3>
+<p>No. Retirement contributions reduce income tax only. Self-employment tax is worked out on your profit before contributions.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/retirement-plans/one-participant-401k-plans">IRS: One-participant 401(k) plans</a></li>
+<li><a href="https://www.irs.gov/retirement-plans/plan-participant-employee/sep-contribution-limits-including-grandfathered-sarseps">IRS: SEP contribution limits</a></li>
+<li><a href="https://www.irs.gov/retirement-plans/self-employed-individuals-calculating-your-own-retirement-plan-contribution-and-deduction">IRS: Self-employed individuals – calculating your own retirement plan contribution</a></li>
+<li><a href="https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions">IRS: COLA increases for dollar limitations</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax or investment advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/retire.js"></script>
+<script src="../assets/retire-ui.js"></script>
+</body>
+</html>

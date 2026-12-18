@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Hourly Rate Calculator (After Taxes, 2027) | Tallywren</title>
+<meta name="description" content="Work out what to charge per hour as a freelancer or contractor. Start from the take-home pay you want, add expenses, self-employment tax and income tax, and get your hourly rate. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/freelance-hourly-rate-calculator/">
+<meta property="og:title" content="Freelance hourly rate calculator (after taxes)">
+<meta property="og:description" content="Start from the pay you want to keep and see the hourly rate to charge, after self-employment tax, income tax and expenses. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/freelance-hourly-rate-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance hourly rate calculator","url":"https://tallywren.net/freelance-hourly-rate-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Freelance hourly rate calculator</h1>
+<p class="lead">For US freelancers, contractors and anyone paid on a 1099. Start from the pay you want to keep and work back to the hourly rate to charge, after expenses, self-employment tax and income tax. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The method and worked example below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="f"><label for="takeHome">Take-home pay you want per year</label><input type="text" inputmode="decimal" id="takeHome" placeholder="e.g. 50,000" aria-describedby="h1"><small id="h1">What you keep after business costs and taxes, like the net pay on a paycheck.</small></div>
+  <div class="two">
+    <div class="f"><label for="hours">Billable hours per week</label><input type="text" inputmode="decimal" id="hours" placeholder="e.g. 30"></div>
+    <div class="f"><label for="weeks">Weeks worked per year</label><input type="text" inputmode="decimal" id="weeks" value="48"></div>
+  </div>
+  <div class="f"><label for="expenses">Business expenses per year</label><input type="text" inputmode="decimal" id="expenses" placeholder="$0" aria-describedby="h2"><small id="h2">Software, equipment, phone and internet share, insurance, fees, mileage.</small></div>
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option selected>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint</option><option value="mfs">Married, separate</option><option value="hoh">Head of household</option></select></div>
+    <div class="f"><label for="wages">W-2 wages from a job</label><input type="text" inputmode="decimal" id="wages" placeholder="$0"></div>
+    <div class="f"><label for="statePct">State income tax, %</label><input type="text" inputmode="decimal" id="statePct" placeholder="0" aria-describedby="h3"><small id="h3">A rough flat rate. 0 if your state has none.</small></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter the take-home pay you want and your billable hours to see your rate.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Charge at least</p><p class="big"><span id="big"></span> <span id="per" style="font-size:20px;font-weight:600"></span></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Billings per year</th><td id="rRev"></td></tr>
+      <tr><th scope="row">Business expenses</th><td id="rExp"></td></tr>
+      <tr class="sum"><th scope="row">Profit</th><td id="rProfit"></td></tr>
+      <tr><th scope="row">Federal tax (self-employment + income)</th><td id="rFed"></td></tr>
+      <tr><th scope="row">State tax (estimate)</th><td id="rState"></td></tr>
+      <tr class="sum"><th scope="row">You keep</th><td id="rKeep"></td></tr>
+      <tr><th scope="row">Set aside from each payment</th><td id="rPct"></td></tr>
+    </tbody></table>
+    <p class="k" style="margin-top:16px">Paying tax on this income through the year? The <a href="../quarterly-tax-calculator/">quarterly tax calculator</a> shows what's due by each date, and the <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns it into a percentage to save.</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-freelance-hourly-rate-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-freelance-hourly-rate-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-freelance-hourly-rate-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-freelance-hourly-rate-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p></div>
+
+<div class="prose">
+<h2>Why freelance rates need to be higher than a salary</h2>
+<ul>
+<li><strong>You pay both halves of Social Security and Medicare.</strong> Self-employment tax is 15.3% on most of your profit. An employee pays 7.65% and the employer pays the rest.</li>
+<li><strong>Not every hour is billable.</strong> Finding clients, admin, invoicing and learning take time nobody pays for. 25 to 30 billable hours in a 40-hour week is common.</li>
+<li><strong>No paid time off.</strong> Holidays, sick days and slow weeks come out of your own pocket, which is why the calculator asks how many weeks you actually work.</li>
+<li><strong>You buy your own tools.</strong> Software, equipment and insurance are business expenses you have to cover before you pay yourself.</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>Alex is single, freelances full time and wants to keep $50,000 in 2027. Alex bills 30 hours a week for 48 weeks (1,440 hours) and spends $6,000 a year on the business, in a state with no income tax.</p>
+<ol>
+<li>Profit needed: about $62,575. Of that, self-employment tax is $8,841.52 and federal income tax is $3,733.18 (after the standard deduction and the QBI deduction).</li>
+<li>$62,575 − $12,575 tax = $50,000 kept.</li>
+<li>Billings: $62,575 + $6,000 expenses = $68,575.</li>
+<li>Rate: $68,575 ÷ 1,440 hours = <strong>$47.62 an hour</strong>. That's about 18% of each payment to set aside for federal tax.</li>
+</ol>
+<p>A common shortcut is to divide the salary you'd want by 2,080 hours and double it. For Alex that gives about $48, close to the full calculation here. The shortcut drifts further off with high expenses, few billable hours, a state income tax or a W-2 job on top.</p>
+
+<h2>Common questions</h2>
+<h3>Should I charge by the hour or by the project?</h3>
+<p>Either way, start from an hourly floor like this one. For a project price, estimate the hours and multiply, then add a buffer for revisions and back-and-forth.</p>
+<h3>What if I also have a W-2 job?</h3>
+<p>Put your wages in. Your freelance profit then sits on top of your salary in the tax brackets, so each freelance dollar is taxed at a higher rate and your rate has to be higher to keep the same amount.</p>
+<h3>Does this include health insurance and retirement?</h3>
+<p>Not separately. Add what you want for them to the take-home goal. Self-employed health insurance and retirement contributions are deductible, so the real tax would be a little lower. See the <a href="../solo-401k-vs-sep-ira-calculator/">solo 401(k) vs SEP-IRA calculator</a>.</p>
+<h3>How accurate is the state tax?</h3>
+<p>Rough. It applies one flat percentage to your profit. State rules vary a lot, so use your state's top rate on your income for a cautious number.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS: Self-employment tax (Social Security and Medicare taxes)</a></li>
+<li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction">IRS: Qualified business income deduction</a></li>
+<li>IRS Rev. Proc. 2025-32 (2026 brackets) and Rev. Proc. 2026-35 (2027)</li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/rate.js"></script>
+<script src="../assets/rate-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>

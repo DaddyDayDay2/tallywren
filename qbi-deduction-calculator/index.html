@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QBI Deduction Calculator for Gig Workers and Freelancers (2026) | Tallywren</title>
+<meta name="description" content="Estimate your 2026 qualified business income (QBI) deduction, the 20% Section 199A deduction for self-employed people. Handles the taxable-income cap, the new $400 minimum and the phase-out. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/qbi-deduction-calculator/">
+<meta property="og:title" content="QBI deduction calculator (2026)">
+<meta property="og:description" content="See how much of the 20% qualified business income deduction you get as a gig worker or freelancer. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/qbi-deduction-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QBI deduction calculator","url":"https://tallywren.net/qbi-deduction-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>QBI deduction calculator</h1>
+<p class="lead">For US gig workers, freelancers and other sole proprietors. Estimate the qualified business income deduction, which can take up to 20% of your business profit off your taxable income. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and worked example below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option selected>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint</option><option value="mfs">Married, separate</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="profit">Business profit (Schedule C net profit)</label><input type="text" inputmode="decimal" id="profit" placeholder="e.g. 40,000" aria-describedby="h1"><small id="h1">Income minus expenses, after mileage. Add up all your gigs. Put a minus sign in front of a loss.</small></div>
+  <div class="two">
+    <div class="f"><label for="health">Self-employed health insurance</label><input type="text" inputmode="decimal" id="health" placeholder="$0"></div>
+    <div class="f"><label for="retirement">SEP-IRA or solo 401(k) contributions</label><input type="text" inputmode="decimal" id="retirement" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:14px 0 6px"><strong>The rest of your tax return</strong> (sets the taxable-income cap; leave blank what doesn't apply)</p>
+  <div class="two">
+    <div class="f"><label for="wages">W-2 wages (yours)</label><input type="text" inputmode="decimal" id="wages" placeholder="$0"></div>
+    <div class="f" id="spouseBox" hidden><label for="spouseWages">Spouse's W-2 wages</label><input type="text" inputmode="decimal" id="spouseWages" placeholder="$0"></div>
+    <div class="f"><label for="otherIncome">Other income</label><input type="text" inputmode="decimal" id="otherIncome" placeholder="$0" aria-describedby="h2"><small id="h2">Interest, unemployment, taxable retirement income and so on.</small></div>
+    <div class="f"><label for="otherAdjustments">Other adjustments</label><input type="text" inputmode="decimal" id="otherAdjustments" placeholder="$0" aria-describedby="h3"><small id="h3">Traditional IRA, HSA, student loan interest.</small></div>
+    <div class="f"><label for="itemized">Itemized deductions</label><input type="text" inputmode="decimal" id="itemized" placeholder="Standard deduction" aria-describedby="h4"><small id="h4">Leave blank to use the standard deduction.</small></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your business profit to see your QBI deduction.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">QBI deduction</p><p class="big" id="big"></p><p class="k" id="saved"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Half of self-employment tax</th><td id="rSE"></td></tr>
+      <tr><th scope="row">Qualified business income</th><td id="rQBI"></td></tr>
+      <tr><th scope="row">Standard or itemized deduction</th><td id="rDed"></td></tr>
+      <tr><th scope="row">Taxable income before QBI</th><td id="rBefore"></td></tr>
+      <tr><th scope="row">20% of business income</th><td id="rPlain"></td></tr>
+      <tr><th scope="row">20% of taxable income (cap)</th><td id="rCap"></td></tr>
+      <tr class="sum"><th scope="row">QBI deduction</th><td id="rFinal"></td></tr>
+      <tr><th scope="row">Taxable income after QBI</th><td id="rTaxable"></td></tr>
+    </tbody></table>
+    <p class="k" style="margin-top:16px">The QBI deduction lowers income tax only, not self-employment tax. See your whole bill with the <a href="../self-employment-tax-calculator/">self-employment tax calculator</a> or the <a href="../quarterly-tax-calculator/">quarterly tax calculator</a>, which both include it.</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-qbi-deduction-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-qbi-deduction-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-qbi-deduction-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-qbi-deduction-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel" data-rel="setaside">Not sure how much of each payment to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="prose">
+<h2>What the QBI deduction is</h2>
+<p>The qualified business income deduction (Section 199A of the tax code) lets owners of sole proprietorships, partnerships and S corporations deduct up to 20% of their business profit. Gig drivers, delivery couriers, shoppers, pet sitters and freelancers who file Schedule C usually qualify. The One Big Beautiful Bill Act of 2025 made it permanent; it had been due to end after 2025.</p>
+<ul>
+<li>You get it whether you itemize or take the standard deduction.</li>
+<li>It lowers your taxable income, not your adjusted gross income, and it doesn't reduce self-employment tax.</li>
+<li>Most tax software works it out for you on Form 8995 (or Form 8995-A at higher incomes). This calculator shows roughly what to expect.</li>
+</ul>
+
+<h2>How it's worked out</h2>
+<ol>
+<li><strong>Qualified business income</strong> is your net profit minus the deductions that come from the business: half of your self-employment tax, self-employed health insurance and SEP or solo 401(k) contributions.</li>
+<li><strong>The deduction</strong> is 20% of that, but no more than 20% of your taxable income before the deduction (not counting capital gains).</li>
+<li><strong>Starting in 2026, there's a minimum:</strong> if you have at least $1,000 of qualified business income from a business you actively work in, the deduction is at least $400 ($1,030 and $415 for 2027).</li>
+<li><strong>Above the income threshold</strong> (taxable income over $201,750 single or $403,500 married filing jointly for 2026), limits based on employee wages and business property kick in. For a one-person business with neither, the 20% phases out over the next $75,000 ($150,000 joint).</li>
+</ol>
+
+<h2>A worked example</h2>
+<p>Sam is single, delivers for DoorDash and Instacart, and had $40,000 of net profit in 2026 with no other income.</p>
+<ol>
+<li>Self-employment tax: $40,000 × 92.35% × 15.3% = $5,651.82. Half of it, $2,825.91, is deductible.</li>
+<li>Qualified business income: $40,000 − $2,825.91 = $37,174.09. 20% of that is $7,434.82.</li>
+<li>Taxable income before QBI: $37,174.09 − $16,100 standard deduction = $21,074.09. 20% of that is $4,214.82.</li>
+<li>Sam's QBI deduction is the smaller amount, $4,214.82. In the 12% bracket it saves about $506 of income tax.</li>
+</ol>
+<p>For many gig workers the cap at 20% of taxable income is the limit, because the standard deduction already wipes out a big slice of income. Extra income from a W-2 job raises taxable income, so more of the full 20% comes through.</p>
+
+<h2>Common questions</h2>
+<h3>Do gig workers and 1099 contractors qualify?</h3>
+<p>Generally yes. If you're paid on a 1099 and report the income on Schedule C, your profit is usually qualified business income. Income you earn as an employee (W-2 wages) is not.</p>
+<h3>Does my type of work matter?</h3>
+<p>Only at higher incomes. Below the threshold every kind of business qualifies the same way. Above it, "specified service" businesses such as consulting, health, law and financial services lose the deduction faster. This calculator assumes a one-person business with no employees, which gives the same result either way.</p>
+<h3>What if my business lost money?</h3>
+<p>A loss means no QBI deduction this year, and the loss carries forward to reduce qualified business income in later years. Tax software tracks that for you.</p>
+<h3>Do I need to do anything to claim it?</h3>
+<p>Answer your tax software's questions about your business. It fills in Form 8995. Keep good records of income and expenses: the deduction is only as good as your Schedule C profit.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction">IRS: Qualified business income deduction</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-8995">IRS: About Form 8995</a></li>
+<li>IRS Rev. Proc. 2025-32 (2026 brackets and thresholds) and Rev. Proc. 2026-35 (2027)</li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/qbi.js"></script>
+<script src="../assets/qbi-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
