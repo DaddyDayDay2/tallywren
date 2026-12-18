@@ -45,3 +45,17 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;colo
 [hidden]{display:none!important}
 @media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.result{position:static}}
 @media(max-width:400px){.two{grid-template-columns:1fr}}
+.aff{margin-top:24px}
+.aff p{margin:0 0 10px}
+.aff .aff-t{font-weight:700;font-size:18px}
+.aff .k{margin:12px 0 0;font-size:14px}
+.btn{display:inline-block;background:var(--brand);color:var(--card);font-weight:600;text-decoration:none;border-radius:8px;padding:10px 18px;min-height:44px}
+.btn:hover{filter:brightness(1.1)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0}
+.vs>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.vs .k{font-size:14px}
+.vs strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.vs .win{border-color:var(--brand);background:var(--tint)}
+.rows td+td{padding-left:14px}
+legend.grp{padding:0;font-weight:700;font-size:16px;color:var(--ink);margin:0 0 8px}
+fieldset+fieldset{border-top:1px solid var(--line);padding-top:14px}

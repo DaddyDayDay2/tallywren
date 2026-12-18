@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1099 vs W-2 Calculator 2026–2027: Compare Take-Home Pay | Tallywren</title>
+<meta name="description" content="Compare a W-2 salary with 1099 contract pay after federal income tax, Social Security, Medicare, self-employment tax and benefits. See the 1099 rate you need to break even. Free, no sign-up.">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/1099-vs-w2-calculator/">
+<meta property="og:title" content="1099 vs W-2 calculator: what contract pay matches a salary?">
+<meta property="og:description" content="Compare take-home pay for a W-2 job and a 1099 contract, including self-employment tax and benefits. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/1099-vs-w2-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"1099 vs W-2 calculator","url":"https://daddydayday2.github.io/tallywren/1099-vs-w2-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>1099 vs W-2 calculator</h1>
+<p class="lead">Weighing a salaried job against contract work? Enter both offers and see what you'd keep from each after federal tax, Social Security and Medicare, plus the 1099 pay you'd need to come out even. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The explanation below works without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option selected>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint</option><option value="mfs">Married, separate</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <fieldset>
+    <legend class="grp">W-2 job</legend>
+    <div class="f"><label for="salary">Annual salary</label><input type="text" inputmode="decimal" id="salary" placeholder="$"></div>
+    <div class="f"><label for="benefits">Value of benefits, per year</label><input type="text" inputmode="decimal" id="benefits" placeholder="$0" aria-describedby="h1"><small id="h1">What the employer pays toward health insurance, the 401(k) match, and paid time off. Example: $6,000 health + $2,400 match + 3 weeks PTO on $60,000 ($3,460) is about $11,900.</small></div>
+  </fieldset>
+  <fieldset>
+    <legend class="grp" style="float:left;width:100%">1099 contract</legend>
+    <div class="f"><label for="pay">Annual contract pay</label><input type="text" inputmode="decimal" id="pay" placeholder="$" aria-describedby="h2"><small id="h2">Paid hourly? Multiply your rate by the hours you'll actually bill. 40 hours × 50 weeks is 2,000.</small></div>
+    <div class="f"><label for="expenses">Business expenses, per year</label><input type="text" inputmode="decimal" id="expenses" placeholder="$0" aria-describedby="h3"><small id="h3">Costs you'd pay yourself as a contractor: equipment, software, a home office share, mileage. Not health insurance; that's in the benefits above.</small></div>
+  </fieldset>
+</form>
+
+<section class="card result" aria-label="Your comparison">
+  <div id="empty"><p class="k">Your comparison</p><p>Enter a salary and a contract amount to compare them.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headK">Better by</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <div class="vs">
+      <div id="boxW"><p class="k">W-2: you keep</p><strong id="vW"></strong><p class="k">incl. benefits</p></div>
+      <div id="boxC"><p class="k">1099: you keep</p><strong id="vC"></strong><p class="k">after expenses</p></div>
+    </div>
+    <table class="rows"><thead><tr><th scope="col"></th><td><strong>W-2</strong></td><td><strong>1099</strong></td></tr></thead><tbody>
+      <tr><th scope="row">Pay</th><td id="gW"></td><td id="gC"></td></tr>
+      <tr><th scope="row">Business expenses</th><td>–</td><td id="eC"></td></tr>
+      <tr><th scope="row">Federal income tax</th><td id="iW"></td><td id="iC"></td></tr>
+      <tr><th scope="row">Social Security &amp; Medicare</th><td id="fW"></td><td id="fC"></td></tr>
+      <tr><th scope="row">Take-home pay</th><td id="tW"></td><td id="tC"></td></tr>
+      <tr><th scope="row">Benefits</th><td id="bW"></td><td>–</td></tr>
+      <tr class="sum"><th scope="row">Total value</th><td id="sW"></td><td id="sC"></td></tr>
+    </tbody></table>
+    <p class="note" id="beNote"></p>
+    <p class="k" style="margin-top:16px">Federal only. State and local tax are not included. Assumes this job is your household's only income and you take the standard deduction.</p>
+  </div>
+  <div data-affiliate="keeper" hidden></div>
+</section>
+</div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> We're building a side-gig tax tracker for Google Sheets and Excel. It will be linked here when it's ready.</p></div>
+
+<div class="prose">
+<h2>Why the same pay is worth less on a 1099</h2>
+<p>An employer pays half of your Social Security and Medicare tax: 7.65% of your wages. As a contractor you pay both halves yourself as <strong>self-employment tax</strong>, 15.3% on 92.35% of your profit. You get to deduct half of it, and you may get the 20% <strong>qualified business income (QBI) deduction</strong>, which softens the hit, but it rarely closes the gap.</p>
+<p>The bigger gap is usually benefits. Health insurance, a retirement match and paid time off can be worth 20% to 30% of a salary, and on a 1099 you pay for all of them yourself.</p>
+
+<h2>A worked example</h2>
+<p>Jordan has two offers for 2026, filing single: a $60,000 salary with about $10,000 of benefits, or a $60,000-a-year contract with no expenses.</p>
+<ol>
+<li>W-2: federal income tax is $5,020 and Social Security and Medicare are $4,590. Take-home is $50,390, plus $10,000 of benefits: $60,390.</li>
+<li>1099: self-employment tax is $8,477.73 and income tax, after the QBI deduction, is $3,559.47. Take-home is $47,962.80.</li>
+<li>The contract leaves Jordan about $12,400 worse off. They'd need roughly $76,000 of contract pay to match the salary.</li>
+</ol>
+
+<h2>The quick rule of thumb</h2>
+<p>Many contractors aim for 1.25 to 1.4 times the salary they'd accept as an employee. The calculator above gives a figure for your own numbers. Remember to count unpaid time, too: holidays, sick days and the hours spent finding clients and sending invoices.</p>
+
+<h2>Things this calculator leaves out</h2>
+<ul>
+<li>State and local income tax.</li>
+<li>Pre-tax 401(k) or HSA contributions. A contractor can open a Solo 401(k) or SEP-IRA, which can lower tax.</li>
+<li>Other household income, itemized deductions and tax credits.</li>
+<li>Unemployment insurance and workers' comp, which employees have and contractors usually don't.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>Can I deduct health insurance as a contractor?</h3>
+<p>Often, yes. If you're self-employed and not eligible for an employer plan, you may be able to deduct premiums for yourself and your family. That can make the 1099 side look a little better than shown here.</p>
+<h3>Do I have to pay tax every quarter on a 1099?</h3>
+<p>Usually. No one withholds tax from contract pay, so the IRS expects estimated payments four times a year. Our <a href="../quarterly-tax-calculator/">quarterly tax calculator</a> works out how much to send.</p>
+<h3>Am I a contractor or an employee?</h3>
+<p>It depends on how much control the company has over how and when you work, not on what the contract calls you. The IRS explains the tests in the link below.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS: Self-employment tax</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee">IRS: Independent contractor or employee?</a></li>
+<li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction">IRS: Qualified business income deduction</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc751">IRS Topic 751: Social Security and Medicare withholding rates</a></li>
+</ul>
+<p>Figures last checked December 17, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/w2vs1099.js"></script>
+<script src="../assets/w2vs1099-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>

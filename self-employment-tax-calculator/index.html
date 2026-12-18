@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Employment Tax Calculator 2026–2027 (15.3% SE Tax) | Tallywren</title>
+<meta name="description" content="Work out your self-employment tax for 2026 or 2027: 15.3% on 92.35% of your profit, the Social Security wage base, Additional Medicare and the half-SE deduction. Free, no sign-up.">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/self-employment-tax-calculator/">
+<meta property="og:title" content="Self-employment tax calculator for 2026 and 2027">
+<meta property="og:description" content="See the Social Security and Medicare tax on your freelance or gig profit, and how much of it you can deduct. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/self-employment-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Self-employment tax calculator","url":"https://daddydayday2.github.io/tallywren/self-employment-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Self-employment tax calculator</h1>
+<p class="lead">For US freelancers, contractors and gig workers. Enter your net profit and see the Social Security and Medicare tax you owe on it, and how much of that you can deduct. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The table of common amounts below works without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint</option><option value="mfs">Married, separate</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="profit">Net self-employment profit, full year</label><input type="text" inputmode="decimal" id="profit" placeholder="$" aria-describedby="h1"><small id="h1">Your 1099, gig and freelance income minus business expenses (Schedule C line 31). Driving for work? The <a href="../mileage-calculator/">mileage calculator</a> works out that expense.</small></div>
+  <div class="f"><label for="wages">Your own W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="h2"><small id="h2">Only matters above about $180,000 in total. Wages use up the Social Security wage base first. Leave out a spouse's wages.</small></div>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your profit to see your self-employment tax.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headK">Self-employment tax</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Net earnings from self-employment (92.35%)</th><td id="rBase"></td></tr>
+      <tr><th scope="row">Social Security, 12.4%<span id="capNote"></span></th><td id="rSS"></td></tr>
+      <tr><th scope="row">Medicare, 2.9%</th><td id="rMed"></td></tr>
+      <tr class="sum"><th scope="row">Self-employment tax (Schedule SE)</th><td id="rSE"></td></tr>
+      <tr id="addlRow"><th scope="row">Additional Medicare, 0.9% (Form 8959)</th><td id="rAddl"></td></tr>
+      <tr><th scope="row">Deduction for half of SE tax</th><td id="rHalf"></td></tr>
+    </tbody></table>
+    <p class="k" style="margin-top:16px">This is on top of regular income tax. The half-SE deduction lowers your income tax, not your SE tax. To see both together and what to pay each quarter, use the <a href="../quarterly-tax-calculator/">quarterly tax calculator</a>.</p>
+  </div>
+  <div data-affiliate="keeper" hidden></div>
+</section>
+</div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> We're building a side-gig tax tracker for Google Sheets and Excel. It will be linked here when it's ready.</p></div>
+
+<div class="prose">
+<h2>Self-employment tax on common amounts</h2>
+<p>For a single filer with no W-2 wages. The half you can deduct is shown for 2026.</p>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Net profit</th><th scope="col">SE tax 2026</th><th scope="col">SE tax 2027</th><th scope="col">Deductible half</th></tr></thead><tbody>
+<tr><td>$5,000</td><td>$706.48</td><td>$706.48</td><td>$353.24</td></tr>
+<tr><td>$10,000</td><td>$1,412.96</td><td>$1,412.96</td><td>$706.48</td></tr>
+<tr><td>$20,000</td><td>$2,825.91</td><td>$2,825.91</td><td>$1,412.96</td></tr>
+<tr><td>$30,000</td><td>$4,238.87</td><td>$4,238.87</td><td>$2,119.43</td></tr>
+<tr><td>$40,000</td><td>$5,651.82</td><td>$5,651.82</td><td>$2,825.91</td></tr>
+<tr><td>$50,000</td><td>$7,064.78</td><td>$7,064.78</td><td>$3,532.39</td></tr>
+<tr><td>$60,000</td><td>$8,477.73</td><td>$8,477.73</td><td>$4,238.87</td></tr>
+<tr><td>$75,000</td><td>$10,597.16</td><td>$10,597.16</td><td>$5,298.58</td></tr>
+<tr><td>$100,000</td><td>$14,129.55</td><td>$14,129.55</td><td>$7,064.78</td></tr>
+<tr><td>$150,000</td><td>$21,194.32</td><td>$21,194.32</td><td>$10,597.16</td></tr>
+<tr><td>$200,000</td><td>$28,234.30</td><td>$28,259.10</td><td>$14,117.15</td></tr>
+</tbody></table></div>
+
+<h2>How self-employment tax works</h2>
+<ol>
+<li>Start with your net profit: business income minus business expenses.</li>
+<li>Multiply by 92.35%. That's your net earnings from self-employment. If it's under $400, you owe no SE tax.</li>
+<li>Social Security: 12.4% of that amount, up to the wage base ($184,500 for 2026, $192,300 for 2027). W-2 wages count toward the wage base first.</li>
+<li>Medicare: 2.9% of all of it, with no cap.</li>
+<li>Add the two. That's your self-employment tax on Schedule SE. Half of it is deductible on your Form 1040.</li>
+</ol>
+<p>Above $200,000 ($250,000 married filing jointly, $125,000 married filing separately) an extra 0.9% Additional Medicare tax applies, figured on Form 8959. It isn't part of the half-SE deduction.</p>
+
+<h2>A worked example</h2>
+<p>Sam drives for delivery apps and made a $20,000 profit in 2026.</p>
+<ol>
+<li>$20,000 × 92.35% = $18,470.</li>
+<li>Social Security: $18,470 × 12.4% = $2,290.28.</li>
+<li>Medicare: $18,470 × 2.9% = $535.63.</li>
+<li>Self-employment tax: $2,825.91. Sam can deduct half, $1,412.96, when working out income tax.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>Why 15.3%?</h3>
+<p>An employee pays 7.65% of wages for Social Security and Medicare and the employer pays the other 7.65%. When you work for yourself you're both, so you pay both halves.</p>
+<h3>Why only 92.35% of my profit?</h3>
+<p>The 92.35% stands in for the employer's half you'd otherwise deduct. It makes the self-employed calculation line up with how employees are taxed.</p>
+<h3>Do I pay this if I also have a job?</h3>
+<p>Yes, on your side-gig profit. Your W-2 wages only change the result if they plus your self-employment earnings pass the Social Security wage base.</p>
+<h3>When is it paid?</h3>
+<p>Along with income tax, through quarterly estimated payments during the year and your return in April. Our <a href="../quarterly-tax-calculator/">quarterly tax calculator</a> works out how much to send. Comparing a contract with a salaried job? Try the <a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040">IRS: About Schedule SE (Form 1040) and its instructions</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS: Self-employment tax</a></li>
+<li><a href="https://www.ssa.gov/oact/cola/cbb.html">SSA: Contribution and benefit base</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-8959">IRS: About Form 8959, Additional Medicare Tax</a></li>
+</ul>
+<p>Figures last checked December 17, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/setax.js"></script>
+<script src="../assets/setax-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
