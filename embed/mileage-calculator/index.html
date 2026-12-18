@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mileage deduction calculator | Tallywren</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/mileage-calculator/">
+<base target="_blank">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+body{background:transparent;font-size:16px}
+.embed{max-width:none;padding:10px}
+.embed-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin:0 2px 10px;font-size:14px;color:var(--soft)}
+.embed-bar strong{color:var(--ink);font-size:16px}
+.embed-bar a{font-weight:600;white-space:nowrap}
+.embed .calc{gap:12px}
+.embed .card{padding:16px}
+.embed .f{margin:0 0 12px}
+.embed .f small{display:none}
+.embed .f label{font-size:14px}
+.embed input[type=text],.embed select{min-height:40px;padding:7px 10px}
+.embed .check{font-size:14px;margin-bottom:12px}
+.embed .big{font-size:36px}
+.embed .rows{font-size:14px}
+.embed .result{position:sticky;top:8px}
+@media(max-width:760px){.embed .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.embed .calc{grid-template-columns:minmax(0,1fr)}.embed .result{position:static}}
+</style>
+</head>
+<body>
+<main class="wrap embed">
+<p class="embed-bar"><strong>Mileage deduction calculator</strong><span>Estimate only, not tax advice. <a href="https://daddydayday2.github.io/tallywren/mileage-calculator/" target="_blank" rel="noopener">Powered by Tallywren</a></span></p>
+<noscript><p class="note">The calculator needs JavaScript.</p></noscript>
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="f"><label for="mode">How do you know your 2026 miles?</label><select id="mode"><option value="halves">Miles for each half of the year</option><option value="range">One total for a date range</option></select></div>
+  <div id="halves">
+    <div class="f"><label for="m1">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="m1" placeholder="0 miles" aria-describedby="h1"><small id="h1">At 72.5 cents a mile.</small></div>
+    <div class="f"><label for="m2">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="m2" placeholder="0 miles" aria-describedby="h2"><small id="h2">At 76 cents a mile.</small></div>
+  </div>
+  <div id="range" hidden>
+    <div class="f"><label for="mt">Total business miles in 2026</label><input type="text" inputmode="decimal" id="mt" placeholder="0 miles"></div>
+    <div class="two">
+      <div class="f"><label for="from">From</label><input type="date" id="from" value="2026-01-01" min="2026-01-01" max="2026-12-31"></div>
+      <div class="f"><label for="to">To</label><input type="date" id="to" value="2026-12-31" min="2026-01-01" max="2026-12-31"></div>
+    </div>
+    <p class="k" style="margin:-4px 0 16px">We split the miles evenly by day across the July 1 rate change. If your log shows the real split, use the other option instead.</p>
+  </div>
+  <details><summary>Add 2027 miles</summary>
+    <div class="f"><label for="m3">Business miles in 2027</label><input type="text" inputmode="decimal" id="m3" placeholder="0 miles" aria-describedby="h3"><small id="h3">The IRS hasn't announced the 2027 rate yet. We use 76 cents until it does.</small></div>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your business miles to see your deduction.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Mileage deduction, 2026</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Jan 1 to Jun 30: <span id="q1"></span> mi × 72.5¢</th><td id="r1"></td></tr>
+      <tr><th scope="row">Jul 1 to Dec 31: <span id="q2"></span> mi × 76¢</th><td id="r2"></td></tr>
+      <tr class="sum"><th scope="row">Total for 2026</th><td id="t26"></td></tr>
+      <tr id="row27"><th scope="row">2027: <span id="q3"></span> mi × 76¢ (placeholder)</th><td id="r3"></td></tr>
+    </tbody></table>
+    <p class="note" id="ph" hidden>The 2027 figure uses 76 cents a mile until the IRS announces the 2027 rate. Check back in early 2027.</p>
+    <p class="k" style="margin-top:16px">This is a deduction, not money back. It lowers the profit you pay income and self-employment tax on. See what that means for your payments in the <a href="https://daddydayday2.github.io/tallywren/quarterly-tax-calculator/">quarterly tax calculator</a>.</p>
+  </div>
+</section>
+</div>
+<p class="k" style="margin:10px 2px 0;font-size:13px">Your numbers stay in your browser and are never sent anywhere.</p>
+</main>
+<script src="../../assets/mileage.js"></script>
+<script src="../../assets/mileage-ui.js"></script>
+<script>(function(){var m=document.querySelector("main"),last=0;function send(){var h=Math.ceil(m.getBoundingClientRect().height)+4;if(h!==last&&window.parent!==window){last=h;window.parent.postMessage({tallywren:"height",h:h},"*")}}if(window.ResizeObserver)new ResizeObserver(send).observe(m);addEventListener("load",send);document.addEventListener("input",send);document.addEventListener("toggle",send,true)})();</script>
+</body>
+</html>

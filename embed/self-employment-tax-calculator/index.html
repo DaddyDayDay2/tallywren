@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-employment tax calculator | Tallywren</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/self-employment-tax-calculator/">
+<base target="_blank">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+body{background:transparent;font-size:16px}
+.embed{max-width:none;padding:10px}
+.embed-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin:0 2px 10px;font-size:14px;color:var(--soft)}
+.embed-bar strong{color:var(--ink);font-size:16px}
+.embed-bar a{font-weight:600;white-space:nowrap}
+.embed .calc{gap:12px}
+.embed .card{padding:16px}
+.embed .f{margin:0 0 12px}
+.embed .f small{display:none}
+.embed .f label{font-size:14px}
+.embed input[type=text],.embed select{min-height:40px;padding:7px 10px}
+.embed .check{font-size:14px;margin-bottom:12px}
+.embed .big{font-size:36px}
+.embed .rows{font-size:14px}
+.embed .result{position:sticky;top:8px}
+@media(max-width:760px){.embed .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.embed .calc{grid-template-columns:minmax(0,1fr)}.embed .result{position:static}}
+</style>
+</head>
+<body>
+<main class="wrap embed">
+<p class="embed-bar"><strong>Self-employment tax calculator</strong><span>Estimate only, not tax advice. <a href="https://daddydayday2.github.io/tallywren/self-employment-tax-calculator/" target="_blank" rel="noopener">Powered by Tallywren</a></span></p>
+<noscript><p class="note">The calculator needs JavaScript.</p></noscript>
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint</option><option value="mfs">Married, separate</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="profit">Net self-employment profit, full year</label><input type="text" inputmode="decimal" id="profit" placeholder="$" aria-describedby="h1"><small id="h1">Your 1099, gig and freelance income minus business expenses (Schedule C line 31). Driving for work? The <a href="https://daddydayday2.github.io/tallywren/mileage-calculator/">mileage calculator</a> works out that expense.</small></div>
+  <div class="f"><label for="wages">Your own W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="h2"><small id="h2">Only matters above about $180,000 in total. Wages use up the Social Security wage base first. Leave out a spouse's wages.</small></div>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your profit to see your self-employment tax.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headK">Self-employment tax</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Net earnings from self-employment (92.35%)</th><td id="rBase"></td></tr>
+      <tr><th scope="row">Social Security, 12.4%<span id="capNote"></span></th><td id="rSS"></td></tr>
+      <tr><th scope="row">Medicare, 2.9%</th><td id="rMed"></td></tr>
+      <tr class="sum"><th scope="row">Self-employment tax (Schedule SE)</th><td id="rSE"></td></tr>
+      <tr id="addlRow"><th scope="row">Additional Medicare, 0.9% (Form 8959)</th><td id="rAddl"></td></tr>
+      <tr><th scope="row">Deduction for half of SE tax</th><td id="rHalf"></td></tr>
+    </tbody></table>
+    <p class="k" style="margin-top:16px">This is on top of regular income tax. The half-SE deduction lowers your income tax, not your SE tax. To see both together and what to pay each quarter, use the <a href="https://daddydayday2.github.io/tallywren/quarterly-tax-calculator/">quarterly tax calculator</a>.</p>
+  </div>
+</section>
+</div>
+<p class="k" style="margin:10px 2px 0;font-size:13px">Your numbers stay in your browser and are never sent anywhere.</p>
+</main>
+<script src="../../assets/tax.js"></script>
+<script src="../../assets/setax.js"></script>
+<script src="../../assets/setax-ui.js"></script>
+<script>(function(){var m=document.querySelector("main"),last=0;function send(){var h=Math.ceil(m.getBoundingClientRect().height)+4;if(h!==last&&window.parent!==window){last=h;window.parent.postMessage({tallywren:"height",h:h},"*")}}if(window.ResizeObserver)new ResizeObserver(send).observe(m);addEventListener("load",send);document.addEventListener("input",send);document.addEventListener("toggle",send,true)})();</script>
+</body>
+</html>
