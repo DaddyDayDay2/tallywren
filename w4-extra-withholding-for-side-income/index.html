@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W-4 Extra Withholding Calculator for Side Income (2027) | Tallywren</title>
+<meta name="description" content="Have a day job and a side gig? See how much extra to withhold per paycheck on W-4 Step 4(c) to cover the 2027 income and self-employment tax on your side profit, so you can skip quarterly estimated payments. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/w4-extra-withholding-for-side-income/">
+<meta property="og:title" content="W-4 extra withholding calculator for side income (2027)">
+<meta property="og:description" content="Cover your side-gig taxes through your day job's paycheck instead of quarterly payments. See the amount for W-4 Step 4(c). Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/w4-extra-withholding-for-side-income/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>#res th{width:55%;text-align:left}#res td{text-align:right}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"W-4 extra withholding calculator for side income","url":"https://tallywren.net/w4-extra-withholding-for-side-income/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I pay my side gig taxes through W-4 withholding instead of quarterly payments?","acceptedAnswer":{"@type":"Answer","text":"Yes. Federal income tax withheld from your paychecks counts toward your total tax, including self-employment tax, and the IRS treats it as paid evenly through the year. Enter the extra amount per paycheck on Step 4(c) of a new Form W-4 and give it to your employer."}},
+{"@type":"Question","name":"Should I use W-4 Step 4(a) or Step 4(c) for side income?","acceptedAnswer":{"@type":"Answer","text":"Step 4(c). Step 4(a), other income, only raises income tax withholding and does not account for the 15.3% self-employment tax on side-gig profit. Step 4(c) lets you withhold an exact extra dollar amount each pay period."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>W-4 extra withholding calculator for side income</h1>
+<p class="lead">Have a day job and a side gig? Instead of sending quarterly estimated payments, have your employer withhold a little more from each paycheck. This shows the amount to put on <strong>W-4 Step 4(c)</strong> for 2027. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript.</p></noscript>
+<form id="form" autocomplete="off">
+  <fieldset class="card" style="margin:0 0 14px">
+    <legend class="grp">2027</legend>
+    <div class="two">
+      <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select></div>
+      <div class="f"><label for="profit">Expected side-gig profit (after expenses)</label><input type="text" inputmode="decimal" id="profit" placeholder="$0"></div>
+      <div class="f"><label for="wages">Your yearly pay from your job</label><input type="text" inputmode="decimal" id="wages" placeholder="$0"></div>
+      <div class="f" id="spf" hidden><label for="spouse">Your spouse's yearly pay</label><input type="text" inputmode="decimal" id="spouse" placeholder="$0"></div>
+      <div class="f"><label for="freq">How often you're paid</label><select id="freq"><option value="52">Weekly (52)</option><option value="26" selected>Every two weeks (26)</option><option value="24">Twice a month (24)</option><option value="12">Monthly (12)</option></select></div>
+      <div class="f"><label for="left">Paychecks left in 2027 after the new W-4 takes effect</label><input type="text" inputmode="numeric" id="left" value="26"></div>
+    </div>
+  </fieldset>
+</form>
+<section class="card" aria-label="Your results">
+  <div id="empty"><p class="k">Your results</p><p>Enter your side-gig profit and job pay.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Put this on W-4 Step 4(c)</p><p class="big" id="big"></p><p class="k" id="when"></p></div>
+    <table class="rows"><tbody id="res"></tbody></table>
+  </div>
+</section>
+<div class="info"><p><strong>Track the side gig as you go.</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-w4-extra-withholding-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage, so you know if your profit is running ahead of plan.</p></div>
+<div class="prose">
+<h2>Why withholding beats quarterly payments</h2>
+<p>Federal tax withheld from your paychecks counts against your whole tax bill, including the self-employment tax on side income. And unless you choose otherwise, the IRS treats withholding as paid <strong>evenly through the year</strong>, even if you only raise it in, say, September. Estimated payments count only on the day you send them. So extra withholding is the simplest way to cover a side gig and avoid an <a href="../estimated-tax-penalty-calculator/">underpayment penalty</a>.</p>
+<h2>How we work it out</h2>
+<p>We estimate your 2027 federal tax with and without the side profit and take the difference: self-employment tax (15.3% on 92.35% of profit, with social security capped at the $192,300 wage base, counting your job pay first), plus the extra income tax at your bracket after the half-SE-tax and 20% QBI deductions, using the 2027 standard deduction and brackets. That extra tax divided by your remaining paychecks is the Step 4(c) amount, rounded up.</p>
+<p>It assumes your current W-4 already withholds the right amount for your job pay, and that you take the standard deduction. If you also owe for other income, or expect a big refund now, adjust up or down.</p>
+<h2>How to change your W-4</h2>
+<ol>
+<li>Get a new Form W-4 from your employer's payroll or HR portal (or the <a href="https://www.irs.gov/forms-pubs/about-form-w-4">IRS website</a>).</li>
+<li>Fill in Step 1, and Steps 2 to 4(b) the same as your current W-4.</li>
+<li>Enter the amount above on <strong>Step 4(c), Extra withholding</strong>.</li>
+<li>Sign and hand it in. It usually takes effect within one or two pay periods.</li>
+</ol>
+<h2>Common questions</h2>
+<h3>Why not use Step 4(a), other income?</h3>
+<p>Step 4(a) only adds income tax withholding on that income. It doesn't cover the 15.3% self-employment tax, which is often the bigger part of the bill on side profit.</p>
+<h3>Can withholding fix a missed 2026 quarterly payment?</h3>
+<p>Withholding for 2026 ends with your last 2026 paycheck. For 2026 shortfalls, see the <a href="../estimated-tax-penalty-calculator/">estimated tax penalty calculator</a> and the <a href="../q4-estimated-tax-due-january-15-2027/">January 15, 2027 payment</a>.</p>
+<h3>What if my side income changes?</h3>
+<p>Run this again and file a new W-4. You can change it as often as you like.</p>
+<h3>Is what I type saved or sent anywhere?</h3>
+<p>No. The calculator runs in your browser and nothing is sent to us.</p>
+<h2>Related tools</h2>
+<ul>
+<li><a href="../how-much-to-set-aside-for-taxes/">How much to set aside for taxes</a></li>
+<li><a href="../quarterly-tax-calculator/">Quarterly estimated tax calculator</a></li>
+<li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-w-4">IRS: About Form W-4</a></li>
+<li><a href="https://www.irs.gov/publications/p505">IRS Publication 505, Tax Withholding and Estimated Tax</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS: Self-employment tax</a></li>
+<li>2027 brackets and standard deduction: IRS Rev. Proc. 2026-35; wage base: SSA</li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/w4side.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (v) { return parseFloat(String(v).replace(/[^0-9.]/g, '')) || 0; };
+  var m = function (n, c) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: c ? 2 : 0, maximumFractionDigits: c ? 2 : 0 }); };
+  var lastFreq = '26';
+  function calc() {
+    if ($('freq').value !== lastFreq) { if (num($('left').value) === +lastFreq) $('left').value = $('freq').value; lastFreq = $('freq').value; }
+    $('spf').hidden = $('status').value !== 'mfj';
+    var profit = num($('profit').value);
+    if (!profit) { $('out').hidden = true; $('empty').hidden = false; return; }
+    var r = TallyW4Side.estimate({ year: 2027, status: $('status').value, wages: num($('wages').value), spouseWages: num($('spouse').value), profit: profit, paychecks: num($('left').value) || +$('freq').value });
+    $('out').hidden = false; $('empty').hidden = true;
+    $('big').textContent = m(r.perCheck) + ' per paycheck';
+    $('when').textContent = 'Over ' + r.paychecks + ' paychecks that withholds about ' + m(r.perCheck * r.paychecks) + ', enough to cover the ' + m(r.extra) + ' of 2027 federal tax your side profit adds (about ' + Math.round(r.rate * 100) + '% of it).';
+    $('res').innerHTML = [['Self-employment tax', m(r.seTax, 1)], ['Extra income tax', m(r.incomeTax, 1)]].concat(r.addl > 0.5 ? [['Additional Medicare tax', m(r.addl, 1)]] : []).concat([['<strong>Extra tax from the side gig</strong>', '<strong>' + m(r.extra, 1) + '</strong>']])
+      .map(function (x) { return '<tr><th scope="row">' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('');
+  }
+  ['status', 'profit', 'wages', 'spouse', 'freq', 'left'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  calc();
+})();
+</script>
+</body>
+</html>
