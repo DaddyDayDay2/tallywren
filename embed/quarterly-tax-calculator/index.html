@@ -74,5 +74,6 @@ body{background:transparent;font-size:16px}
 </main>
 <script src="../../assets/tax.js"></script>
 <script src="../../assets/calculator.js"></script>
+<script>(function(){var m=document.querySelector("main"),last=0;function send(){var h=Math.ceil(m.getBoundingClientRect().height)+4;if(h!==last&&window.parent!==window){last=h;window.parent.postMessage({tallywren:"height",h:h},"*")}}if(window.ResizeObserver)new ResizeObserver(send).observe(m);addEventListener("load",send);document.addEventListener("input",send);document.addEventListener("toggle",send,true)})();</script>
 </body>
 </html>
