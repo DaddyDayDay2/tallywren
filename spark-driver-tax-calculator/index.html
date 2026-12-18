@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark Driver Tax Calculator 2026 &amp; 2027 (Walmart Delivery Taxes) | Tallywren</title>
+<meta name="description" content="Free Spark Driver tax calculator for Walmart delivery drivers. Enter your earnings, tips and miles to see your mileage deduction, self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/spark-driver-tax-calculator/">
+<meta property="og:title" content="Spark Driver tax calculator for Walmart delivery drivers">
+<meta property="og:description" content="Payouts and miles in, next IRS payment out. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/spark-driver-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Spark Driver tax calculator","url":"https://tallywren.net/spark-driver-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Spark Driver tax calculator</h1>
+<p class="lead">For drivers on the Spark Driver platform who deliver Walmart orders as independent contractors. Enter what you earned and the miles you drove, and see your mileage deduction, your tax and how much to send the IRS by the next deadline. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Delivery app payouts, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">Delivery pay, incentives and tips from Spark, plus any other delivery apps. Not the cost of the groceries you shop for; that isn't your income. Include what you still expect to earn this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Parking and tolls</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Other work costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Other costs: the work share of your phone bill, insulated bags, a phone mount. Not gas, repairs or car insurance, because the mileage rate already covers those.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your delivery app payouts to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Parking, tolls and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Delivery profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/mileage-log-car-expense-tracker" rel="noopener">Gig Driver Tax Tracker</a> ($12), the same tax estimate with a delivery mileage log and app-by-app payouts.</p><p class="rel">Deciding which offers to take? Our <a href="../gig-profit-per-mile-calculator/">gig profit per mile calculator</a> shows what an offer really pays per mile and per hour after gas and wear.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most Spark drivers is <strong>January 15, 2027</strong>, for money earned from September through December 2026.</p>
+
+<h2>How Spark pays you, and why no tax comes out</h2>
+<p>Drivers on the Spark Driver platform are independent contractors, not Walmart employees. Delivery pay, incentives and customer tips reach your account with no tax held back. You owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after expenses. If you expect to owe $1,000 or more for the year after any withholding, the IRS expects payments as you go.</p>
+
+<h2>Your 1099-NEC from Walmart</h2>
+<p>Walmart issues Spark drivers a Form 1099-NEC. For 2026 payments the federal threshold is $2,000, though some states require a form at a lower amount. If you agreed to electronic delivery, the form is available to download in the Spark Driver app; otherwise it is mailed to the address on your driver account. Spark's help center says the 2026 forms will be available no later than February 1, 2027. On the 2026 form, tips are shown separately in box 1b. The earnings export in the app's Resource Center is not a tax form, but it's useful for checking your total. A driver paid less than $2,000 may get no federal form, and the income is still taxable.</p>
+
+<h2>Costs Spark drivers can deduct</h2>
+<p>Spark routes often cover long distances, especially outside cities, so mileage matters most: 72.5 cents a mile for January to June 2026 and 76 cents from July 1. The rate replaces gas, repairs, insurance and depreciation, so don't claim those too. Driving to the store, from the store to each customer on a batch and on to the next pickup generally counts. On top of mileage you can deduct parking and tolls on the job, insulated bags for cold and frozen items, a phone mount and the work share of your phone plan. Keep receipts in one folder. Our <a href="../mileage-calculator/">mileage calculator</a> splits a yearly total across the July 1 rate change.</p>
+
+<h2>A worked example</h2>
+<p>Rosa is single and delivers with Spark as her only work in 2026. She earns $15,000 including tips, drove 4,200 miles from January to June and 4,800 after, and spent $180 on insulated bags and a phone mount. She hasn't made any estimated payments yet.</p>
+<ol>
+<li>Mileage: 4,200 &times; $0.725 plus 4,800 &times; $0.76 is $6,693. With the other costs, expenses are $6,873 and profit is $8,127.</li>
+<li>Self-employment tax: 15.3% of 92.35% of profit is $1,148.</li>
+<li>After half of that is deducted, her adjusted gross income is $7,553. That's below the $16,100 single standard deduction, so her income tax is $0.</li>
+<li>She still owes the $1,148 of self-employment tax. The safe harbor is 90% of that, $1,033, so she should send what she can by January 15, 2027, and the rest by April.</li>
+</ol>
+<p>Self-employment tax applies once your net self-employment earnings reach $400, even when no income tax is due. It also builds Social Security credit toward future retirement and disability benefits.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; delivery drivers may qualify, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse does the delivery work on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with Walmart, DoorDash, Uber, Instacart or any delivery app.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
