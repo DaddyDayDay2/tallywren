@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estimated Tax Penalty Calculator 2026 (Form 2210 Underpayment) | Tallywren</title>
+<meta name="description" content="Missed or paid less than your 2026 quarterly estimated taxes? Estimate the IRS underpayment penalty quarter by quarter at the official 6% to 8% rates, see your safe harbor, and see how much a January 15, 2027 payment saves. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/estimated-tax-penalty-calculator/">
+<meta property="og:title" content="Estimated tax penalty calculator (2026 tax year)">
+<meta property="og:description" content="Estimate the IRS penalty for late or short 2026 quarterly estimated tax payments, quarter by quarter, and see your safe harbor. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/estimated-tax-penalty-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.pay{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;align-items:end;margin:0 0 8px}
+.pay .q{font-weight:600;padding-bottom:12px}
+.pay label{font-weight:400;font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0}.chk input{margin-top:5px;width:auto}
+#qt{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+#qt th,#qt td{padding:8px 6px;border-bottom:1px solid var(--line,#ddd);text-align:right}
+#qt th:first-child,#qt td:first-child{text-align:left}
+#qt thead th{font-size:14px;color:var(--soft);font-weight:600}
+@media(max-width:560px){.pay{grid-template-columns:1fr 1fr}.pay .q{grid-column:1/-1;padding:6px 0 0}#qt{font-size:14px}#qt th,#qt td{padding:7px 3px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Estimated tax penalty calculator","url":"https://tallywren.net/estimated-tax-penalty-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is the estimated tax penalty calculated?","acceptedAnswer":{"@type":"Answer","text":"The IRS treats it like interest. Each quarter's shortfall is charged the underpayment rate for every day it stays unpaid, up to April 15 of the next year. For the 2026 tax year the rate was 7% for most of 2026 (6% from April 1 to June 30, 2026) and is 8% from January 1, 2027."}},
+{"@type":"Question","name":"How do I avoid the underpayment penalty for 2026?","acceptedAnswer":{"@type":"Answer","text":"Pay at least the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% if your 2025 AGI was over $150,000, or $75,000 if married filing separately), in four equal parts by April 15, June 15 and September 15, 2026 and January 15, 2027. There is also no penalty if you owe less than $1,000 after withholding, or if you owed no tax for 2025."}},
+{"@type":"Question","name":"Does paying now reduce the penalty?","acceptedAnswer":{"@type":"Answer","text":"Yes. The penalty for a quarter stops growing on the day you pay. A payment is applied to the oldest unpaid quarter first, so paying by January 15, 2027 stops the charge on your earlier shortfalls and covers the fourth installment on time."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Estimated tax penalty calculator</h1>
+<p class="lead">Missed a 2026 quarterly payment, or paid too little? Estimate the IRS underpayment penalty (Form 2210) quarter by quarter, and see what paying by <strong>January 15, 2027</strong> saves. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules below work without it.</p></noscript>
+
+<form id="form" autocomplete="off">
+  <fieldset class="card" style="margin:0 0 14px">
+    <legend class="grp">Your tax</legend>
+    <div class="two">
+      <div class="f"><label for="tax">Your expected total tax for 2026</label><input type="text" inputmode="decimal" id="tax" placeholder="$0">
+        <p class="k" style="margin:4px 0 0">Income tax plus self-employment tax, minus refundable credits. Our <a href="../quarterly-tax-calculator/">quarterly tax calculator</a> can estimate it.</p></div>
+      <div class="f"><label for="prior">Your total tax for 2025</label><input type="text" inputmode="decimal" id="prior" placeholder="$0">
+        <p class="k" style="margin:4px 0 0">Line 24 of your 2025 Form 1040, minus refundable credits.</p></div>
+      <div class="f"><label for="wh">Federal tax withheld from paychecks in 2026</label><input type="text" inputmode="decimal" id="wh" placeholder="$0"></div>
+      <div class="f">
+        <label class="chk" for="hi" style="margin-top:28px"><input type="checkbox" id="hi"> <span>My 2025 AGI was over $150,000 ($75,000 if married filing separately)</span></label>
+        <label class="chk" for="part"><input type="checkbox" id="part"> <span>I didn't file a 2025 return, or it covered less than 12 months</span></label>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="card" style="margin:0 0 14px">
+    <legend class="grp">Estimated payments you made (or plan to make)</legend>
+    <div id="pays"></div>
+    <div class="f" style="max-width:340px;margin-top:6px"><label for="end">When you'll file and pay the rest</label><input type="date" id="end" value="2027-04-15" min="2026-04-15" max="2027-04-15">
+      <p class="k" style="margin:4px 0 0">The penalty stops at this date, or April 15, 2027 if earlier.</p></div>
+  </fieldset>
+</form>
+
+<section class="card" aria-label="Your results">
+  <div id="empty"><p class="k">Your results</p><p>Enter your 2026 and 2025 tax to see your penalty.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Estimated penalty</p><p class="big" id="big"></p><p class="k" id="when"></p></div>
+    <table id="qt"><thead><tr><th scope="col">Due</th><th scope="col">Required</th><th scope="col">Paid on time</th><th scope="col">Penalty</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="k" id="tip" style="margin-top:14px"></p>
+  </div>
+</section>
+
+<div class="prose">
+<h2>How the penalty works</h2>
+<p>The IRS expects tax to be paid during the year, through withholding or four estimated payments. If you pay too little by a due date, you owe a penalty on the shortfall. It works like interest: the shortfall is charged the IRS underpayment rate for each day it stays unpaid, until you pay it or April 15, 2027, whichever comes first. Each quarter is worked out separately, so a late first payment costs more than a late fourth one.</p>
+<p>For 2026, the four installments were due <strong>April 15, June 15 and September 15, 2026</strong>, and <strong>January 15, 2027</strong>. Each one is a quarter of your required annual payment.</p>
+
+<h2>Your required annual payment (the safe harbor)</h2>
+<p>You avoid the penalty if your withholding and on-time estimated payments add up to at least the smaller of:</p>
+<ul>
+<li><strong>90% of your 2026 tax</strong>, or</li>
+<li><strong>100% of your 2025 tax</strong>, or <strong>110%</strong> if your 2025 adjusted gross income was over $150,000 ($75,000 if married filing separately). This option only applies if your 2025 return covered all 12 months.</li>
+</ul>
+<p>Paying 100% (or 110%) of last year's tax is the easy target when your income is growing: you know the number in advance.</p>
+
+<h2>When there's no penalty at all</h2>
+<ul>
+<li>You owe <strong>less than $1,000</strong> after subtracting withholding and refundable credits.</li>
+<li>You owed <strong>no tax for 2025</strong>, were a US citizen or resident all year, and the 2025 tax year was 12 months.</li>
+<li>You file your 2026 return by <strong>February 1, 2027</strong> and pay the full balance with it. Then you don't need the January 15 payment, and there's no penalty for that installment (earlier quarters can still have one).</li>
+</ul>
+
+<h2>The interest rates used</h2>
+<table class="rows"><tbody>
+<tr><th scope="row">Jan–Mar 2026</th><td>7%</td></tr>
+<tr><th scope="row">Apr–Jun 2026</th><td>6%</td></tr>
+<tr><th scope="row">Jul–Dec 2026</th><td>7%</td></tr>
+<tr><th scope="row">Jan–Mar 2027</th><td>8%</td></tr>
+<tr><th scope="row">Apr 1–15, 2027</th><td>8%*</td></tr>
+</tbody></table>
+<p>Each day costs 1/365 of the yearly rate. *Assumed until the IRS posts the April 2027 rate.</p>
+
+<h2>Two worked examples</h2>
+<p>A freelancer's tax was $18,000 for 2025 and will be $22,000 for 2026, with nothing withheld. The safe harbor is the smaller of 90% × $22,000 = $19,800 and 100% × $18,000 = <strong>$18,000</strong>, so each installment is <strong>$4,500</strong>.</p>
+<ol>
+<li><strong>Paid nothing until filing on April 15, 2027:</strong> the April shortfall runs a full year, the January one three months. Penalty: $318.58 + $273.45 + $195.90 + $88.77 = <strong>$876.70</strong>.</li>
+<li><strong>Paid $4,500 on each of the first three dates, skipped January 15:</strong> only the last $4,500 is late, 90 days at 8%. Penalty: <strong>$88.77</strong>. Paying it on February 1, 2027 instead cuts that to $16.77.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>My income came in unevenly. Can I owe less?</h3>
+<p>Possibly. If most of your income arrived late in the year, the <strong>annualized income installment method</strong> (Schedule AI of Form 2210) can lower the required amounts for early quarters. This calculator uses the regular method, which assumes even payments, so it shows the most you could owe.</p>
+<h3>How is withholding counted?</h3>
+<p>Unless you choose otherwise on Form 2210, the IRS treats tax withheld from paychecks as paid in four equal parts on the due dates, whenever it was actually withheld. So raising your withholding late in the year can still fix early shortfalls, while a late estimated payment can't.</p>
+<h3>Does the IRS send a bill, or do I calculate it?</h3>
+<p>Either. You can figure it on Form 2210 and add it to your return, or leave it off and the IRS will calculate it and send a notice. Most tax software works it out for you.</p>
+<h3>Can the penalty be waived?</h3>
+<p>The IRS can waive it if the shortfall came from a casualty, disaster or other unusual event, or if you retired after reaching 62 or became disabled in 2025 or 2026 and had reasonable cause. You request it on Form 2210. Farmers and fishers have their own rules.</p>
+<h3>Is what I type saved or sent anywhere?</h3>
+<p>No. The calculator runs in your browser and nothing is sent to us.</p>
+
+<h2>Related tools</h2>
+<ul>
+<li><a href="../q4-estimated-tax-due-january-15-2027/">Q4 estimated tax: due January 15, 2027</a></li>
+<li><a href="../quarterly-tax-calculator/">Quarterly estimated tax calculator</a></li>
+<li><a href="../how-much-to-set-aside-for-taxes/">How much to set aside for taxes</a></li>
+<li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/payments/quarterly-interest-rates">IRS: Quarterly interest rates</a> (underpayment rates by quarter)</li>
+<li><a href="https://www.irs.gov/instructions/i2210">IRS: Instructions for Form 2210</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1040-es">IRS: About Form 1040-ES, Estimated Tax for Individuals</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc306">IRS Topic 306, Penalty for underpayment of estimated tax</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/penalty.js"></script>
+<script src="../assets/penalty-ui.js"></script>
+</body>
+</html>
