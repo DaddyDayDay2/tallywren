@@ -38,6 +38,8 @@ summary{cursor:pointer;font-weight:600;color:var(--brand);margin-bottom:14px}
 .info .rel{margin-top:10px;font-size:15px;color:var(--soft)}
 table.data{border-collapse:collapse;width:100%;font-size:16px}
 table.data th,table.data td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+table.data.facts th,table.data.facts td{vertical-align:top}
+table.data.facts th[scope=row]{white-space:nowrap;padding-right:18px}
 .scroll{overflow-x:auto}
 .tool{display:block;text-decoration:none;color:var(--ink);max-width:620px}
 .tool strong{display:block;font-size:20px;color:var(--brand)}
