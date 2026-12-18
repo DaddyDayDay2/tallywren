@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KDP Author Tax Calculator 2026 &amp; 2027 (Quarterly Taxes for Self-Publishers) | Tallywren</title>
+<meta name="description" content="Free Amazon KDP tax calculator for US authors. Enter the royalties Amazon paid you, plus ads and editing, to see your self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/kdp-author-tax-calculator/">
+<meta property="og:title" content="KDP author tax calculator">
+<meta property="og:description" content="Free Amazon KDP tax calculator for US authors. Enter the royalties Amazon paid you, plus ads and editing, to see your self-employment tax and the estimated payment due January 15, 2027.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/kdp-author-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KDP author tax calculator","url":"https://tallywren.net/kdp-author-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-work="KDP publishing">
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>KDP author tax calculator</h1>
+<p class="lead">For US authors who publish on Amazon KDP to earn money. Enter the royalties Amazon paid you and the costs you paid yourself, and see your tax and how much to send the IRS by the next deadline. Want the general version? Use the <a href="../quarterly-tax-calculator/">quarterly estimated tax calculator</a>. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Royalties Amazon paid you</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">The royalties Amazon paid you this year, the same kind of total as the Payment Report and a 1099-MISC. Not the royalty report, which shows what you earned before Amazon paid it. Put ads, editing and cover design in costs below. Include payments you still expect this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Parking and tolls</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Other work costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Other costs you paid yourself: Amazon ads, an editor, a cover designer, software, a proof copy you bought. Do not deduct print cost Amazon already took out of the royalty.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter the royalties Amazon paid to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Parking, tolls and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Publishing profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+    <p class="k" style="margin:12px 0 0">Save it in the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-kdp-author-tax-calculator-result" rel="noopener">Tracker Lite</a>, or the <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-kdp-author-tax-calculator-result" rel="noopener">Side-Gig Tax Kit</a> ($22).</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-kdp-author-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-kdp-author-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-kdp-author-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each payout to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-kdp-author-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/lirguq?ref=tallywren-kdp-author-tax-calculator-rel" rel="noopener">1099 Income Tracker Spreadsheet 2026</a> ($6), a list of royalty deposits and other publishing income by payer.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most authors is <strong>January 15, 2027</strong>, for money earned from September through December 2026.</p>
+
+<h2>Why KDP royalties are taxed as a business</h2>
+<p>If you publish books to earn money, that work is a business, and its profit is taxed like any self-employed income. Amazon pays the royalty with no income tax held back. You owe income tax plus self-employment tax (15.3% on most of your profit) on what&#39;s left after costs you paid yourself. If you expect to owe $1,000 or more for the year after any withholding, the IRS expects payments as you go, four times a year. This page is for authors who publish as a business. Someone who only receives royalties and does no publishing work may be taxed differently.</p>
+
+<h2>Your 1099-MISC from Amazon</h2>
+<p>KDP&#39;s year-end tax help says US publishers get a Form 1099-MISC on or before January 31, or the next business day if that date falls on a weekend or a holiday. You get one if royalty payments across all of your Amazon businesses passed $10 in the year. Payments to a corporation, including an LLC taxed as a C corporation or an S corporation, are not reported on that form. Authors outside the US get a Form 1042-S instead. This calculator is for US authors.</p>
+<p>The form shows what Amazon paid you, not what the books earned. KDP pays about 60 days after the month of the sale, so the 2026 form covers royalties earned from November 2025 through October 2026, paid from January through December 2026. November and December 2026 sales are paid in 2027 and show up on the next form. Compare the 1099-MISC to your KDP Payment Report. The royalty reports will not match. Download the form from Your Account, then Tax Information. KDP says it cannot give tax advice.</p>
+<p>Enter that paid amount as your income. The print cost Amazon already subtracted before paying you is not a second expense. Costs you paid yourself, such as Amazon ads, an editor, a cover designer or software, do count. If publishing is your business, the royalties are business income even when the form lists them as royalties.</p>
+
+<h2>Costs authors can deduct</h2>
+<p>Amazon Advertising, an editor, a cover designer, formatting software, ISBNs you bought, and a proof copy you paid for yourself are business costs. So is the work share of your internet. If you write in a space used only for the publishing business, a home office deduction can be worth up to $1,500 under the simplified method; our <a href="../home-office-deduction-calculator/">home office deduction calculator</a> compares both methods. Driving to a signing or a printer counts at 72.5 cents a mile for January to June 2026 and 76 cents from July 1.</p>
+
+<h2>A worked example</h2>
+<p>Casey is single and works a $44,000 job with $3,200 of federal income tax withheld for 2026. Amazon paid $8,000 in KDP royalties during the year. Casey spent $1,500 on ads and an editor. The 2025 tax was $3,600 and 2025 adjusted gross income was under $150,000. No estimated payments yet.</p>
+<ol>
+<li>Expenses are $1,500, so publishing profit is $6,500.</li>
+<li>Self-employment tax on that profit is $918.</li>
+<li>The profit also raises income tax: $3,680 instead of $3,100 on the job alone.</li>
+<li>Total federal tax is $4,598. Paying at least last year&#39;s $3,600 through withholding and estimates avoids the penalty, and withholding covers $3,200, so about $400 by January 15, 2027 is enough. Casey will still owe $1,398 in total by April.</li>
+</ol>
+<p>The books add about $1,498 of federal tax, roughly 19% of what Amazon paid. Setting aside a share of each royalty deposit, or raising the withholding at the job, covers it.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; you may qualify if your work is on the Treasury list of tipped occupations, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse does the publishing on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li><li><a href="https://kdp.amazon.com/en_US/help/topic/G201990460" rel="noopener">KDP Help: Year End Tax Forms</a></li><li><a href="https://www.irs.gov/instructions/i1099mec" rel="noopener">IRS: Instructions for Forms 1099-MISC and 1099-NEC</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with Amazon KDP or any other app.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
