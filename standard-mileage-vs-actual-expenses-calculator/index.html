@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standard Mileage vs Actual Expenses Calculator (2026 Rates) | Tallywren</title>
+<meta name="description" content="Compare the 2026 standard mileage rate (72.5 and 76 cents) with your actual car costs: gas, insurance, repairs, lease or depreciation. See which car deduction is bigger for gig drivers and the self-employed. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/standard-mileage-vs-actual-expenses-calculator/">
+<meta property="og:title" content="Standard mileage vs actual expenses calculator (2026)">
+<meta property="og:description" content="See which car deduction is bigger for gig drivers and the self-employed. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/standard-mileage-vs-actual-expenses-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Standard mileage vs actual expenses calculator","url":"https://tallywren.net/standard-mileage-vs-actual-expenses-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Standard mileage vs actual expenses calculator</h1>
+<p class="lead">For US gig drivers, couriers and self-employed people who use their own car for work. Compare the 2026 standard mileage rate with what your car really cost and see which deduction is bigger. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and worked example below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="milesA">Business miles, Jan–Jun 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="e.g. 6,000"></div>
+    <div class="f"><label for="milesB">Business miles, Jul–Dec 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="e.g. 6,000"></div>
+  </div>
+  <p class="k" style="font-size:13px;margin:-4px 0 14px">Don't know the split? Put half in each box. The rate was 72.5 cents a mile until June 30 and 76 cents after.</p>
+  <div class="f"><label for="totalMiles">All miles on the car in 2026</label><input type="text" inputmode="decimal" id="totalMiles" placeholder="e.g. 15,000" aria-describedby="h2"><small id="h2">Business plus personal. Odometer at the end of the year minus the start.</small></div>
+  <p class="k" style="margin:14px 0 6px"><strong>What the car cost in 2026</strong> (whole year, all miles; leave blank what doesn't apply)</p>
+  <div class="two">
+    <div class="f"><label for="gas">Gas or charging</label><input type="text" inputmode="decimal" id="gas" placeholder="$0"></div>
+    <div class="f"><label for="insurance">Car insurance</label><input type="text" inputmode="decimal" id="insurance" placeholder="$0"></div>
+    <div class="f"><label for="repairs">Repairs and maintenance</label><input type="text" inputmode="decimal" id="repairs" placeholder="$0"></div>
+    <div class="f"><label for="tires">Tires</label><input type="text" inputmode="decimal" id="tires" placeholder="$0"></div>
+    <div class="f"><label for="registration">Registration and license</label><input type="text" inputmode="decimal" id="registration" placeholder="$0"></div>
+    <div class="f"><label for="lease">Lease payments</label><input type="text" inputmode="decimal" id="lease" placeholder="$0"></div>
+    <div class="f"><label for="depreciation">Depreciation (owned car)</label><input type="text" inputmode="decimal" id="depreciation" placeholder="$0" aria-describedby="h3"><small id="h3">The full-year amount from your tax software or accountant. See the rules below before you claim it.</small></div>
+    <div class="f"><label for="other">Car washes and other</label><input type="text" inputmode="decimal" id="other" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:14px 0 6px"><strong>Allowed with either method</strong></p>
+  <div class="two">
+    <div class="f"><label for="interest">Car loan interest</label><input type="text" inputmode="decimal" id="interest" placeholder="$0"></div>
+    <div class="f"><label for="parking">Parking and tolls (work)</label><input type="text" inputmode="decimal" id="parking" placeholder="$0"></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your business miles to see the standard mileage deduction. Add your car costs to compare.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headK">Car deduction</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Business share of miles</th><td id="rPct"></td></tr>
+      <tr><th scope="row">Miles × 2026 rates</th><td id="rMiles"></td></tr>
+      <tr><th scope="row">Business share of loan interest</th><td id="rInt"></td></tr>
+      <tr><th scope="row">Parking and tolls</th><td id="rPark"></td></tr>
+      <tr class="sum"><th scope="row">Standard mileage method</th><td id="rStd"></td></tr>
+      <tr><th scope="row">Business share of car costs</th><td id="rShare"></td></tr>
+      <tr class="sum"><th scope="row">Actual expense method</th><td id="rAct"></td></tr>
+      <tr><th scope="row">Your actual cost per business mile</th><td id="rPer"></td></tr>
+    </tbody></table>
+    <p class="k" id="noCosts" hidden style="margin-top:12px">Add what the car cost you this year to compare with the actual expense method.</p>
+    <p class="k" style="margin-top:16px">The deduction lowers both income tax and self-employment tax. See what that's worth with the <a href="../self-employment-tax-calculator/">self-employment tax calculator</a> or the <a href="../quarterly-tax-calculator/">quarterly tax calculator</a>.</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-standard-mileage-vs-actual-expenses-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-standard-mileage-vs-actual-expenses-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-standard-mileage-vs-actual-expenses-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-standard-mileage-vs-actual-expenses-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel" data-rel="setaside">Not sure how much of each payment to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="prose">
+<h2>How the two methods work</h2>
+<ul>
+<li><strong>Standard mileage:</strong> business miles × the IRS rate. For 2026 that's 72.5 cents a mile from January 1 to June 30 and 76 cents from July 1 to December 31. The rate already covers gas, insurance, repairs, tires, registration and depreciation, so you don't deduct those on top. You only need a mileage log.</li>
+<li><strong>Actual expenses:</strong> add up what the car cost for the year and deduct the business share. If 80% of your miles were for work, you deduct 80% of the costs. You need receipts for everything as well as the mileage log, to prove the business share.</li>
+</ul>
+<p>With either method, self-employed people can also deduct business parking fees, tolls and the business share of car loan interest.</p>
+
+<h2>A worked example</h2>
+<p>Sam delivers for DoorDash and Uber Eats in a paid-off 2019 sedan. In 2026 Sam drove 15,000 miles: 6,000 business miles in each half of the year.</p>
+<ol>
+<li>Business share: 12,000 ÷ 15,000 = 80%.</li>
+<li>Standard mileage: 6,000 × $0.725 + 6,000 × $0.76 = $8,910.</li>
+<li>Actual costs: gas $3,000 + insurance $1,800 + repairs $900 + tires $600 + registration $200 + depreciation $3,500 = $10,000 × 80% = $8,000.</li>
+<li>The standard mileage method gives Sam $910 more, with far less paperwork.</li>
+</ol>
+<p>Actual expenses tend to win for a newer or leased car with high fixed costs that's driven fewer miles. Standard mileage tends to win for a cheap, efficient car driven a lot, which describes many delivery drivers.</p>
+
+<h2>Rules that limit your choice</h2>
+<ul>
+<li><strong>The first year matters for a car you own.</strong> To use standard mileage at all, you must use it in the first year the car is used for business. After that you can switch between methods year to year (but depreciation must then be straight-line).</li>
+<li><strong>A leased car is locked in.</strong> If you pick standard mileage for a leased car, you must keep using it for the whole lease, renewals included.</li>
+<li><strong>Fast depreciation closes the door.</strong> You can't go back to standard mileage on a car after claiming Section 179, bonus depreciation or any depreciation method other than straight-line on it.</li>
+<li><strong>Five or more cars at once</strong> (a fleet) can't use standard mileage.</li>
+<li>Depreciation on cars has yearly dollar limits and its own rules. If the actual method looks close, have a tax preparer work out that number.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>Can I deduct my car payment?</h3>
+<p>Not the payment itself. Under the actual method an owned car is deducted through depreciation, plus the business share of the loan interest. Lease payments are different: the business share of them counts as an actual expense.</p>
+<h3>Can I deduct both mileage and gas?</h3>
+<p>No. Gas is built into the standard mileage rate. Pick one method per car per year.</p>
+<h3>What counts as business miles for gig drivers?</h3>
+<p>Generally the miles driven while doing the work, such as driving to a pickup and making the delivery. Miles between back-to-back orders usually count too; ask a tax preparer about the drive home at the end of a shift. Ordinary commuting to a regular workplace doesn't count. Platform reports often show only miles with an order, so a separate mileage log usually finds more.</p>
+<h3>What about 2027?</h3>
+<p>The IRS hadn't announced the 2027 rate when we last checked. Our <a href="../mileage-calculator/">mileage calculator</a> covers 2026 and gets the 2027 rate when it's out.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/publications/p463">IRS Publication 463: Travel, Gift, and Car Expenses (chapter 4, Transportation)</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-schedule-c-form-1040">IRS: About Schedule C (Form 1040)</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/carmethod.js"></script>
+<script src="../assets/carmethod-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>

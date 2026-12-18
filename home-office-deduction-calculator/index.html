@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Office Deduction Calculator: Simplified vs Regular Method | Tallywren</title>
+<meta name="description" content="Compare the simplified home office deduction ($5 per square foot, up to $1,500) with the regular method on Form 8829: business-use percentage, rent or mortgage, utilities, depreciation and the income limit. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/home-office-deduction-calculator/">
+<meta property="og:title" content="Home office deduction calculator: simplified vs regular method">
+<meta property="og:description" content="See which home office method gives self-employed people the bigger deduction. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/home-office-deduction-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home office deduction calculator","url":"https://tallywren.net/home-office-deduction-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Home office deduction calculator</h1>
+<p class="lead">For US freelancers, contractors and gig workers who use part of their home for the business. Compare the simplified method with the regular method and see which one gives the bigger deduction. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The table of simplified-method amounts below works without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="office">Office size, sq ft</label><input type="text" inputmode="decimal" id="office" placeholder="e.g. 150" aria-describedby="h1"></div>
+    <div class="f"><label for="home">Whole home, sq ft</label><input type="text" inputmode="decimal" id="home" placeholder="e.g. 1,200"></div>
+  </div>
+  <p id="h1" class="k" style="font-size:13px;margin:-4px 0 14px">Only the space used regularly and only for the business counts (a desk in the living room doesn't).</p>
+  <div class="f"><label for="profit">Business profit before this deduction, full year</label><input type="text" inputmode="decimal" id="profit" placeholder="$" aria-describedby="h2"><small id="h2">Your 1099, gig and freelance income minus your other business expenses. The deduction can't be more than this.</small></div>
+  <p class="k" style="margin:14px 0 6px"><strong>Yearly home costs</strong> (for the regular method; leave blank what doesn't apply)</p>
+  <div class="two">
+    <div class="f"><label for="rent">Rent</label><input type="text" inputmode="decimal" id="rent" placeholder="$0"></div>
+    <div class="f"><label for="utilities">Utilities</label><input type="text" inputmode="decimal" id="utilities" placeholder="$0"></div>
+    <div class="f"><label for="interest">Mortgage interest</label><input type="text" inputmode="decimal" id="interest" placeholder="$0"></div>
+    <div class="f"><label for="taxes">Property taxes</label><input type="text" inputmode="decimal" id="taxes" placeholder="$0"></div>
+    <div class="f"><label for="insurance">Home insurance</label><input type="text" inputmode="decimal" id="insurance" placeholder="$0"></div>
+    <div class="f"><label for="repairs">Repairs (whole home)</label><input type="text" inputmode="decimal" id="repairs" placeholder="$0"></div>
+    <div class="f"><label for="other">HOA and other costs</label><input type="text" inputmode="decimal" id="other" placeholder="$0"></div>
+    <div class="f"><label for="basis">Home cost minus land</label><input type="text" inputmode="decimal" id="basis" placeholder="$0" aria-describedby="h3"><small id="h3">Owners only, for depreciation. Use the lower of cost or value when the office started.</small></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your office size, home size and profit to compare the two methods.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headK">Home office deduction</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Business-use share of the home</th><td id="rPct"></td></tr>
+      <tr class="sum"><th scope="row">Simplified method ($5 per sq ft, max 300)</th><td id="rSimple"></td></tr>
+      <tr><th scope="row">Mortgage interest and property taxes share</th><td id="rT1"></td></tr>
+      <tr><th scope="row">Rent, utilities, insurance, repairs share</th><td id="rOp"></td></tr>
+      <tr><th scope="row">Depreciation (1/39 a year)</th><td id="rDep"></td></tr>
+      <tr class="sum"><th scope="row">Regular method (Form 8829)</th><td id="rReg"></td></tr>
+      <tr id="carryRow"><th scope="row">Over the profit limit, carried to next year</th><td id="rCarry"></td></tr>
+    </tbody></table>
+    <p class="k" id="pctWarn" hidden style="margin-top:12px">Over half the home is unusual for an office. Check that you measured only the space used just for the business.</p>
+    <p class="k" style="margin-top:16px">The deduction lowers both income tax and self-employment tax. See what that's worth with the <a href="../self-employment-tax-calculator/">self-employment tax calculator</a> or the <a href="../quarterly-tax-calculator/">quarterly tax calculator</a>.</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-home-office-deduction-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-home-office-deduction-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-home-office-deduction-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-home-office-deduction-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel" data-rel="setaside">Not sure how much of each payment to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="prose">
+<h2>Simplified method on common office sizes</h2>
+<p>$5 per square foot, up to 300 square feet, and never more than your business profit.</p>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Office size</th><th scope="col">Simplified deduction</th></tr></thead><tbody>
+<tr><td>50 sq ft</td><td>$250</td></tr>
+<tr><td>80 sq ft</td><td>$400</td></tr>
+<tr><td>100 sq ft</td><td>$500</td></tr>
+<tr><td>120 sq ft</td><td>$600</td></tr>
+<tr><td>150 sq ft</td><td>$750</td></tr>
+<tr><td>200 sq ft</td><td>$1,000</td></tr>
+<tr><td>250 sq ft</td><td>$1,250</td></tr>
+<tr><td>300 sq ft or more</td><td>$1,500</td></tr>
+</tbody></table></div>
+
+<h2>Who can take it</h2>
+<p>You need self-employment income (a Schedule C business, including gig and freelance work) and a space that is:</p>
+<ol>
+<li><strong>Used regularly and only for the business.</strong> A spare room that's an office, or a clearly separate part of a room. Not the kitchen table.</li>
+<li><strong>Your main place of business,</strong> or where you meet clients, or where you do admin work with no other fixed place to do it. Many drivers qualify through the admin rule: bookkeeping, planning and tax records done at home.</li>
+</ol>
+<p>Employees on a W-2 can't deduct a home office on their federal return, even when they work from home. Storage of inventory and licensed home daycares have their own rules (see IRS Publication 587).</p>
+
+<h2>Simplified vs regular method</h2>
+<ul>
+<li><strong>Simplified:</strong> $5 a square foot, up to 300 square feet ($1,500). No receipts for home costs, no depreciation, nothing to recapture when you sell. Homeowners still claim all their mortgage interest and property taxes on Schedule A if they itemize.</li>
+<li><strong>Regular:</strong> your business-use percentage of actual home costs, filed on Form 8829. Usually bigger when rent is high or the office is a large share of a small home, but it needs records, and homeowners pay tax on the depreciation they claimed when they sell.</li>
+</ul>
+<p>You can switch methods from one year to the next. Under the regular method, costs over the profit limit carry forward to next year; under the simplified method they don't.</p>
+
+<h2>A worked example</h2>
+<p>Jordan rents a 1,000 sq ft apartment and does freelance design from a 150 sq ft second bedroom. Profit for 2026 is $30,000.</p>
+<ol>
+<li>Business-use share: 150 ÷ 1,000 = 15%.</li>
+<li>Simplified: 150 × $5 = $750.</li>
+<li>Regular: rent $18,000 + utilities $2,400 + renters insurance $200 = $20,600 × 15% = $3,090.</li>
+<li>The regular method gives Jordan $2,340 more.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>Does it lower self-employment tax?</h3>
+<p>Yes. It's a business expense on Schedule C, so it lowers the profit that both income tax and the 15.3% self-employment tax are figured on.</p>
+<h3>Can I deduct my internet and phone?</h3>
+<p>The business share of your phone and internet is a normal business expense on Schedule C either way, so don't count it twice. Put a home-wide internet bill under utilities here only if you're not already deducting it elsewhere.</p>
+<h3>What about the first year?</h3>
+<p>Depreciation in the first year is a bit lower than 1/39 because it starts from the month the office was first used. The calculator shows a full year.</p>
+<h3>What records should I keep?</h3>
+<p>A floor plan or photo with measurements, and for the regular method the year's rent or mortgage statements, utility bills and insurance. Our <a href="../mileage-calculator/">mileage calculator</a> covers the other big expense for drivers.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/publications/p587">IRS Publication 587: Business Use of Your Home</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction">IRS: Simplified option for home office deduction</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-8829">IRS: About Form 8829, Expenses for Business Use of Your Home</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/homeoffice.js"></script>
+<script src="../assets/homeoffice-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
