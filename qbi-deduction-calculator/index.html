@@ -63,6 +63,15 @@
 
 <div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-qbi-deduction-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel" data-rel="setaside">Not sure how much of each payment to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
 
+<details class="card" id="embed" style="margin:32px 0 0;padding:14px 22px;border-top:1px solid var(--line)"><summary style="margin:0">Embed this calculator on your site</summary>
+  <p class="k" style="margin:10px 0">Free for blogs, newsletters and community sites. Paste this HTML where you want the calculator to appear. The short script at the end lets the calculator grow to fit; if your site strips scripts, it still works and scrolls inside its box.</p>
+  <textarea id="embedCode" readonly rows="8" aria-label="Embed code" style="width:100%;font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px;resize:vertical">&lt;iframe src="https://tallywren.net/embed/qbi-deduction-calculator/" title="QBI deduction calculator" width="100%" height="900" style="border:0;max-width:980px" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://tallywren.net/qbi-deduction-calculator/"&gt;QBI deduction calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener("message",function(e){if((e.origin==="https://tallywren.net"||e.origin==="https://daddydayday2.github.io")&amp;&amp;e.data&amp;&amp;e.data.tallywren==="height")document.querySelectorAll("iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+"px"})})&lt;/script&gt;</textarea>
+  <p style="margin:10px 0 4px"><button type="button" class="btn" id="copyEmbed" style="border:0;font:inherit;font-weight:600;cursor:pointer">Copy code</button> <span class="k" id="copied" role="status"></span></p>
+</details>
+<script>document.getElementById("copyEmbed").addEventListener("click",function(){var t=document.getElementById("embedCode"),m=document.getElementById("copied");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){m.textContent="Copied."},function(){try{document.execCommand("copy");m.textContent="Copied."}catch(e){m.textContent="Press Ctrl+C to copy."}})});</script>
+
 <div class="prose">
 <h2>What the QBI deduction is</h2>
 <p>The qualified business income deduction (Section 199A of the tax code) lets owners of sole proprietorships, partnerships and S corporations deduct up to 20% of their business profit. Gig drivers, delivery couriers, shoppers, pet sitters and freelancers who file Schedule C usually qualify. The One Big Beautiful Bill Act of 2025 made it permanent; it had been due to end after 2025.</p>

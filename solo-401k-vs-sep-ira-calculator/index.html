@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Solo 401(k) vs SEP-IRA Calculator: 2026 Contribution Limits | Tallywren</title>
+<title>Solo 401(k) vs SEP-IRA Calculator: 2026 and 2027 Contribution Limits | Tallywren</title>
 <meta name="description" content="How much can you put in a solo 401(k) or a SEP-IRA for 2026? Enter your self-employment profit and age to see the maximum for each, with the $24,500 deferral, catch-ups and the $72,000 limit. Free, no sign-up.">
 <link rel="canonical" href="https://tallywren.net/solo-401k-vs-sep-ira-calculator/">
 <meta property="og:title" content="Solo 401(k) vs SEP-IRA calculator (2026)">
@@ -15,19 +15,20 @@
 <header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
 <main class="wrap">
 <h1>Solo 401(k) vs SEP-IRA calculator</h1>
-<p class="lead">For US gig workers, freelancers and sole proprietors with no employees. See the most you can contribute for 2026 to each kind of self-employed retirement plan. Contribution limits only: this is not investment or tax advice.</p>
+<p class="lead">For US gig workers, freelancers and sole proprietors with no employees. See the most you can contribute for 2026 or 2027 to each kind of self-employed retirement plan. Contribution limits only: this is not investment or tax advice.</p>
 <noscript><p class="note">The calculator needs JavaScript. The rules and worked example below work without it.</p></noscript>
 
 <div class="calc">
 <form class="card" id="form" autocomplete="off">
-  <div class="f"><label for="profit">2026 business profit (Schedule C net profit)</label><input type="text" inputmode="decimal" id="profit" placeholder="e.g. 60,000" aria-describedby="h1"><small id="h1">Income minus expenses, after mileage. Add up all your gigs.</small></div>
-  <div class="f"><label for="age">Your age on December 31, 2026</label><input type="text" inputmode="numeric" id="age" placeholder="e.g. 42" aria-describedby="h2"><small id="h2">50 or older adds a catch-up. Ages 60 to 63 get a bigger one.</small></div>
+  <div class="f"><label for="year">Tax year</label><select id="year"><option selected>2026</option><option>2027</option></select></div>
+  <div class="f"><label for="profit">Business profit (Schedule C net profit)</label><input type="text" inputmode="decimal" id="profit" placeholder="e.g. 60,000" aria-describedby="h1"><small id="h1">Income minus expenses, after mileage. Add up all your gigs.</small></div>
+  <div class="f"><label for="age">Your age at the end of the tax year</label><input type="text" inputmode="numeric" id="age" placeholder="e.g. 42" aria-describedby="h2"><small id="h2">50 or older adds a catch-up. Ages 60 to 63 get a bigger one.</small></div>
   <p class="k" style="margin:14px 0 6px"><strong>If you also have a job</strong> (leave blank if not)</p>
   <div class="two">
     <div class="f"><label for="wages">W-2 wages</label><input type="text" inputmode="decimal" id="wages" placeholder="$0"></div>
     <div class="f"><label for="otherDeferrals">401(k) deferrals there</label><input type="text" inputmode="decimal" id="otherDeferrals" placeholder="$0"></div>
   </div>
-  <p class="k" style="font-size:13px;margin:0">The $24,500 employee limit is shared across every 401(k) and 403(b) you have.</p>
+  <p class="k" style="font-size:13px;margin:0">The employee limit ($24,500 for 2026, $25,500 for 2027) is shared across every 401(k) and 403(b) you have.</p>
 </form>
 
 <section class="card result" aria-label="Your estimate">
@@ -58,6 +59,15 @@
 
 <div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-solo-401k-vs-sep-ira-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage, so your Schedule C profit is ready when you work out contributions.</p></div>
 
+<details class="card" id="embed" style="margin:32px 0 0;padding:14px 22px;border-top:1px solid var(--line)"><summary style="margin:0">Embed this calculator on your site</summary>
+  <p class="k" style="margin:10px 0">Free for blogs, newsletters and community sites. Paste this HTML where you want the calculator to appear. The short script at the end lets the calculator grow to fit; if your site strips scripts, it still works and scrolls inside its box.</p>
+  <textarea id="embedCode" readonly rows="8" aria-label="Embed code" style="width:100%;font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px;resize:vertical">&lt;iframe src="https://tallywren.net/embed/solo-401k-vs-sep-ira-calculator/" title="Solo 401(k) vs SEP-IRA calculator" width="100%" height="820" style="border:0;max-width:980px" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://tallywren.net/solo-401k-vs-sep-ira-calculator/"&gt;Solo 401(k) vs SEP-IRA calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener("message",function(e){if((e.origin==="https://tallywren.net"||e.origin==="https://daddydayday2.github.io")&amp;&amp;e.data&amp;&amp;e.data.tallywren==="height")document.querySelectorAll("iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+"px"})})&lt;/script&gt;</textarea>
+  <p style="margin:10px 0 4px"><button type="button" class="btn" id="copyEmbed" style="border:0;font:inherit;font-weight:600;cursor:pointer">Copy code</button> <span class="k" id="copied" role="status"></span></p>
+</details>
+<script>document.getElementById("copyEmbed").addEventListener("click",function(){var t=document.getElementById("embedCode"),m=document.getElementById("copied");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){m.textContent="Copied."},function(){try{document.execCommand("copy");m.textContent="Copied."}catch(e){m.textContent="Press Ctrl+C to copy."}})});</script>
+
 <div class="prose">
 <h2>How the two plans compare</h2>
 <ul>
@@ -66,13 +76,15 @@
 </ul>
 <p>"Net earnings" here means your Schedule C profit minus the deductible half of your self-employment tax. That's why the employer share comes to 20% rather than the 25% you may see quoted for employees.</p>
 
-<h2>2026 limits</h2>
+<h2>2026 and 2027 limits</h2>
+<p>For 2026:</p>
 <ul>
 <li>Employee deferral: $24,500, shared with any other 401(k) or 403(b) you contribute to.</li>
 <li>Catch-up at age 50 and up: $8,000. Ages 60 to 63: $11,250 instead.</li>
 <li>Total of employee and employer contributions: $72,000 per plan, plus catch-up.</li>
 <li>You can't contribute more than your net earnings from self-employment.</li>
 </ul>
+<p>For 2027 (IRS Notice 2026-66) the limits rise to $25,500 for the employee deferral, $8,500 for the age-50 catch-up, $11,750 for ages 60 to 63 and $75,000 in total.</p>
 
 <h2>A worked example</h2>
 <p>Jordan is 42 and made $60,000 of profit driving for Uber and Lyft in 2026, with no other job.</p>

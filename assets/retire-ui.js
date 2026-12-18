@@ -5,7 +5,7 @@
   var F = ['profit', 'age', 'wages', 'otherDeferrals'];
 
   function render() {
-    var input = {}; F.forEach(function (k) { input[k] = num(k); });
+    var input = { year: +$('year').value }; F.forEach(function (k) { input[k] = num(k); });
     var ready = input.profit > 0;
     $('empty').hidden = ready; $('out').hidden = !ready;
     if (!ready) return;
@@ -24,8 +24,9 @@
     $('rSolo').textContent = usd(r.solo);
   }
   var q = new URLSearchParams(location.search);
-  F.forEach(function (k) { if (q.get(k)) $(k).value = q.get(k); });
+  ['year'].concat(F).forEach(function (k) { if (q.get(k)) $(k).value = q.get(k); });
   $('form').addEventListener('input', render);
+  $('form').addEventListener('change', render);
   $('form').addEventListener('submit', function (e) { e.preventDefault(); });
   render();
 })();

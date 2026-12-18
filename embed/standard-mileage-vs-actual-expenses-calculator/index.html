@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standard mileage vs actual expenses calculator | Tallywren</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://tallywren.net/standard-mileage-vs-actual-expenses-calculator/">
+<base target="_blank">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+body{background:transparent;font-size:16px}
+.embed{max-width:none;padding:10px}
+.embed-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin:0 2px 10px;font-size:14px;color:var(--soft)}
+.embed-bar strong{color:var(--ink);font-size:16px}
+.embed-bar a{font-weight:600;white-space:nowrap}
+.embed .calc{gap:12px}
+.embed .card{padding:16px}
+.embed .f{margin:0 0 12px}
+.embed .f small{display:none}
+.embed .f label{font-size:14px}
+.embed input[type=text],.embed select{min-height:40px;padding:7px 10px}
+.embed .check{font-size:14px;margin-bottom:12px}
+.embed .big{font-size:36px}
+.embed .rows{font-size:14px}
+.embed .result{position:sticky;top:8px}
+@media(max-width:760px){.embed .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.embed .calc{grid-template-columns:minmax(0,1fr)}.embed .result{position:static}}
+</style>
+</head>
+<body>
+<main class="wrap embed">
+<p class="embed-bar"><strong>Standard mileage vs actual expenses calculator</strong><span>Estimate only, not tax advice. <a href="https://tallywren.net/standard-mileage-vs-actual-expenses-calculator/" target="_blank" rel="noopener">Powered by Tallywren</a></span></p>
+<noscript><p class="note">The calculator needs JavaScript.</p></noscript>
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="milesA">Business miles, Jan–Jun 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="e.g. 6,000"></div>
+    <div class="f"><label for="milesB">Business miles, Jul–Dec 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="e.g. 6,000"></div>
+  </div>
+  <p class="k" style="font-size:13px;margin:-4px 0 14px">Don't know the split? Put half in each box. The rate was 72.5 cents a mile until June 30 and 76 cents after.</p>
+  <div class="f"><label for="totalMiles">All miles on the car in 2026</label><input type="text" inputmode="decimal" id="totalMiles" placeholder="e.g. 15,000" aria-describedby="h2"><small id="h2">Business plus personal. Odometer at the end of the year minus the start.</small></div>
+  <p class="k" style="margin:14px 0 6px"><strong>What the car cost in 2026</strong> (whole year, all miles; leave blank what doesn't apply)</p>
+  <div class="two">
+    <div class="f"><label for="gas">Gas or charging</label><input type="text" inputmode="decimal" id="gas" placeholder="$0"></div>
+    <div class="f"><label for="insurance">Car insurance</label><input type="text" inputmode="decimal" id="insurance" placeholder="$0"></div>
+    <div class="f"><label for="repairs">Repairs and maintenance</label><input type="text" inputmode="decimal" id="repairs" placeholder="$0"></div>
+    <div class="f"><label for="tires">Tires</label><input type="text" inputmode="decimal" id="tires" placeholder="$0"></div>
+    <div class="f"><label for="registration">Registration and license</label><input type="text" inputmode="decimal" id="registration" placeholder="$0"></div>
+    <div class="f"><label for="lease">Lease payments</label><input type="text" inputmode="decimal" id="lease" placeholder="$0"></div>
+    <div class="f"><label for="depreciation">Depreciation (owned car)</label><input type="text" inputmode="decimal" id="depreciation" placeholder="$0" aria-describedby="h3"><small id="h3">The full-year amount from your tax software or accountant. See the rules below before you claim it.</small></div>
+    <div class="f"><label for="other">Car washes and other</label><input type="text" inputmode="decimal" id="other" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:14px 0 6px"><strong>Allowed with either method</strong></p>
+  <div class="two">
+    <div class="f"><label for="interest">Car loan interest</label><input type="text" inputmode="decimal" id="interest" placeholder="$0"></div>
+    <div class="f"><label for="parking">Parking and tolls (work)</label><input type="text" inputmode="decimal" id="parking" placeholder="$0"></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your business miles to see the standard mileage deduction. Add your car costs to compare.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headK">Car deduction</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Business share of miles</th><td id="rPct"></td></tr>
+      <tr><th scope="row">Miles × 2026 rates</th><td id="rMiles"></td></tr>
+      <tr><th scope="row">Business share of loan interest</th><td id="rInt"></td></tr>
+      <tr><th scope="row">Parking and tolls</th><td id="rPark"></td></tr>
+      <tr class="sum"><th scope="row">Standard mileage method</th><td id="rStd"></td></tr>
+      <tr><th scope="row">Business share of car costs</th><td id="rShare"></td></tr>
+      <tr class="sum"><th scope="row">Actual expense method</th><td id="rAct"></td></tr>
+      <tr><th scope="row">Your actual cost per business mile</th><td id="rPer"></td></tr>
+    </tbody></table>
+    <p class="k" id="noCosts" hidden style="margin-top:12px">Add what the car cost you this year to compare with the actual expense method.</p>
+    <p class="k" style="margin-top:16px">The deduction lowers both income tax and self-employment tax. See what that's worth with the <a href="https://tallywren.net/self-employment-tax-calculator/">self-employment tax calculator</a> or the <a href="https://tallywren.net/quarterly-tax-calculator/">quarterly tax calculator</a>.</p>
+  </div>
+</section>
+</div>
+<p class="k" style="margin:10px 2px 0;font-size:13px">Your numbers stay in your browser and are never sent anywhere.</p>
+</main>
+<script src="../../assets/carmethod.js"></script>
+<script src="../../assets/carmethod-ui.js"></script>
+<script>(function(){var m=document.querySelector("main"),last=0;function send(){var h=Math.ceil(m.getBoundingClientRect().height)+4;if(h!==last&&window.parent!==window){last=h;window.parent.postMessage({tallywren:"height",h:h},"*")}}if(window.ResizeObserver)new ResizeObserver(send).observe(m);addEventListener("load",send);document.addEventListener("input",send);document.addEventListener("toggle",send,true)})();</script>
+</body>
+</html>
