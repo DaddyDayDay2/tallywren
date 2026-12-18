@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pool Salt Calculator: How Many Pounds and 40-lb Bags of Salt to Add | Tallywren</title>
 <meta name="description" content="Free pool salt calculator for saltwater pools. Enter your pool's gallons, current salt reading and target ppm to see how many pounds and 40-lb bags of salt to add. Includes a pool volume helper.">
-<link rel="canonical" href="https://daddydayday2.github.io/tallywren/pool-salt-calculator/">
+<link rel="canonical" href="https://tallywren.net/pool-salt-calculator/">
 <meta property="og:title" content="Pool salt calculator: pounds and bags of salt to add">
 <meta property="og:description" content="Gallons and salt readings in, pounds and 40-lb bags out. Free, and your numbers stay in your browser.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/pool-salt-calculator/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/pool-salt-calculator/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pool salt calculator","url":"https://daddydayday2.github.io/tallywren/pool-salt-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pool salt calculator","url":"https://tallywren.net/pool-salt-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
@@ -53,6 +53,16 @@
 </div>
 
 <div class="info"><p><strong>Keep every test and dose in one place.</strong> Our <a href="https://cedarandledger.gumroad.com/l/pool-chemical-log" rel="noopener">Pool Chemical Log</a> ($7, Excel + Google Sheets) records your readings, what you added and when, so you can spot trends before the water turns.</p><p class="rel">Raising chlorine instead? Try the <a href="../pool-chlorine-calculator/">pool chlorine calculator</a>.</p></div>
+
+<details class="card" id="embed" style="margin:32px 0 0;padding:14px 22px;border-top:1px solid var(--line)"><summary style="margin:0">Embed this calculator on your site</summary>
+  <p class="k" style="margin:10px 0">Free for pool blogs, newsletters and community sites. Paste this HTML where you want the calculator to appear. The short script at the end lets the calculator grow to fit; if your site strips scripts, it still works and scrolls inside its box.</p>
+  <textarea id="embedCode" readonly rows="8" aria-label="Embed code" style="width:100%;font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px;resize:vertical">&lt;iframe src="https://tallywren.net/embed/pool-salt-calculator/" title="Pool salt calculator" width="100%" height="560" style="border:0;max-width:980px" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://tallywren.net/pool-salt-calculator/"&gt;Pool salt calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener("message",function(e){if((e.origin==="https://tallywren.net"||e.origin==="https://daddydayday2.github.io")&amp;&amp;e.data&amp;&amp;e.data.tallywren==="height")document.querySelectorAll("iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+"px"})})&lt;/script&gt;</textarea>
+  <p style="margin:10px 0 4px"><button type="button" class="btn" id="copyEmbed" style="border:0;font:inherit;font-weight:600;cursor:pointer">Copy code</button> <span class="k" id="copied" role="status"></span></p>
+</details>
+<script>document.getElementById("copyEmbed").addEventListener("click",function(){var t=document.getElementById("embedCode"),m=document.getElementById("copied");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){m.textContent="Copied."},function(){try{document.execCommand("copy");m.textContent="Copied."}catch(e){m.textContent="Press Ctrl+C to copy."}})});</script>
+
 
 <div class="prose">
 <h2>How the salt math works</h2>
