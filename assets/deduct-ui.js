@@ -20,7 +20,7 @@
     if (!input.gross) { out.hidden = true; empty.hidden = false; return; }
     var r = TallyDeduct.calc(input);
     empty.hidden = true; out.hidden = false;
-    $('big').textContent = money(r.saved) + ' less tax';
+    $('big').textContent = money(r.saved);
     $('when').textContent = money(r.business) + ' of business deductions' + (r.health + r.retire ? ' plus ' + money(r.health + r.retire) + ' of personal adjustments' : '') + ' on ' + money(r.gross) + ' of self-employment income (2026, federal only).';
     var h = '', count = 0;
     for (var k in NAMES) if (r.lines[k]) { count++; h += row(NAMES[k], money(r.lines[k]), k === 'home' && r.homeCapped ? 'Capped at your profit: the simplified method can\'t create a loss.' : ''); }

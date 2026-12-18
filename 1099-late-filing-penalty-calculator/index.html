@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1099 Late Filing Penalty Calculator (Forms Due Feb 1, 2027) | Tallywren</title>
+<meta name="description" content="Late sending 1099-NEC or W-2 forms for 2026? See the IRS penalty per form ($60, $130 or $340 for forms due in 2027), for the IRS copy and the contractor's copy, and how much filing now saves. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/1099-late-filing-penalty-calculator/">
+<meta property="og:title" content="1099 late filing penalty calculator (forms due in 2027)">
+<meta property="og:description" content="Estimate the IRS penalty for late 1099-NEC or W-2 forms due February 1, 2027, and see how much filing sooner saves. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/1099-late-filing-penalty-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+#res small{color:var(--soft);font-size:15px;line-height:1.45}
+#res th{width:44%;vertical-align:top;text-align:left}#res td{text-align:left;white-space:normal}
+@media(max-width:560px){#res tr,#res th,#res td{display:block;width:auto}#res th{padding-bottom:0;border:0}}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0}.chk input{margin-top:5px;width:auto}
+table.tiers{width:100%;border-collapse:collapse;margin:8px 0 4px}table.tiers th,table.tiers td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#ddd);vertical-align:top}
+@media(max-width:560px){table.tiers{font-size:15px}table.tiers th,table.tiers td{padding:6px 4px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"1099 late filing penalty calculator","url":"https://tallywren.net/1099-late-filing-penalty-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the penalty for filing a 1099 late in 2027?","acceptedAnswer":{"@type":"Answer","text":"For forms due in 2027 the IRS penalty is $60 per form if you file up to 30 days late, $130 if you file 31 days late through August 1, and $340 if you file after August 1 or not at all. Intentional disregard is at least $690 per form with no maximum."}},
+{"@type":"Question","name":"Is the 1099 penalty charged twice?","acceptedAnswer":{"@type":"Answer","text":"It can be. Filing late with the IRS and giving the contractor their copy late are two separate penalties, each charged per form. One 1099-NEC that is 31+ days late on both counts can cost $130 + $130 = $260."}},
+{"@type":"Question","name":"When are 1099-NEC forms for 2026 due?","acceptedAnswer":{"@type":"Answer","text":"Monday, February 1, 2027, both to the IRS and to each contractor, because January 31, 2027 is a Sunday. W-2s are due the same day."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>1099 late filing penalty calculator</h1>
+<p class="lead">Missed the deadline for 1099-NEC or W-2 forms for 2026? They were due <strong>Monday, February 1, 2027</strong>. See what the IRS can charge per form, and how much you save by filing sooner. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The penalty table below works without it.</p></noscript>
+
+<form id="form" autocomplete="off">
+  <fieldset class="card" style="margin:0 0 14px">
+    <legend class="grp">Your late forms</legend>
+    <div class="two">
+      <div class="f"><label for="count">How many forms are (or were) late?</label><input type="text" inputmode="numeric" id="count" placeholder="0">
+        <p class="k" style="margin:4px 0 0">One form per contractor or employee. Count 1099-NEC, 1099-MISC and W-2 forms together.</p></div>
+      <div class="f"><label for="irs">When the IRS copy was (or will be) filed</label><select id="irs">
+        <option value="ontime">On time, by Feb 1, 2027</option>
+        <option value="t30" selected>By Mar 3, 2027 (up to 30 days late)</option>
+        <option value="aug1">By Aug 1, 2027</option>
+        <option value="late">After Aug 1, 2027, or not at all</option></select></div>
+      <div class="f"><label for="payee">When the contractor or employee got their copy</label><select id="payee">
+        <option value="ontime">On time, by Feb 1, 2027</option>
+        <option value="t30" selected>By Mar 3, 2027 (up to 30 days late)</option>
+        <option value="aug1">By Aug 1, 2027</option>
+        <option value="late">After Aug 1, 2027, or not at all</option></select></div>
+      <div class="f"><label class="chk" for="small" style="margin-top:28px"><input type="checkbox" id="small" checked> <span>My business averaged $5 million or less a year in gross receipts over the last 3 tax years (this sets the yearly maximum)</span></label></div>
+    </div>
+  </fieldset>
+</form>
+
+<section class="card" aria-label="Your results">
+  <div id="empty"><p class="k">Your results</p><p>Enter how many forms are late to see the penalty.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Possible IRS penalty</p><p class="big" id="big"></p><p class="k" id="when"></p></div>
+    <table class="rows"><tbody id="res"></tbody></table>
+  </div>
+</section>
+
+<div class="info cta">
+  <p><strong>Never miss the 1099 deadline again.</strong> The <a href="https://cedarandledger.gumroad.com/l/contractor-1099-nec-tracker?ref=tallywren-1099-late-filing-penalty" data-gumroad="contractor-1099-nec-tracker">Contractor Payments &amp; 1099-NEC Tracker</a> (Excel + Google Sheets) logs every payment through the year, flags who needs a 1099-NEC under the $2,000 rule, and lists missing W-9s, so the forms are ready in January. $9, one-time.</p>
+  <p class="rel">Record-keeping tool only, not tax or legal advice.</p>
+</div>
+
+<div class="prose">
+<h2>Penalties for forms due in 2027</h2>
+<p>These amounts apply per form, separately to the copy you file with the IRS and the copy you give the worker.</p>
+<table class="tiers">
+<thead><tr><th>When you file</th><th>Per form</th><th>Yearly max, small business</th></tr></thead>
+<tbody>
+<tr><td>Up to 30 days late (by Mar 3, 2027)</td><td>$60</td><td>$244,500</td></tr>
+<tr><td>31 days late through Aug 1, 2027</td><td>$130</td><td>$698,500</td></tr>
+<tr><td>After Aug 1, 2027, or never</td><td>$340</td><td>$1,397,000</td></tr>
+<tr><td>Intentional disregard</td><td>$690 or more</td><td>No maximum</td></tr>
+</tbody></table>
+<p class="k">Larger businesses have higher yearly maximums: $698,500, $2,095,500 and $4,191,500. A "small business" here means average yearly gross receipts of $5 million or less for the 3 most recent tax years.</p>
+
+<h2>The rule in one paragraph</h2>
+<p>If you paid a contractor <strong>$2,000 or more in 2026</strong>, you owe them a Form 1099-NEC and the IRS a copy, both by <strong>February 1, 2027</strong>. File late and the IRS charges a penalty per form that grows with time: $60 within 30 days, $130 through August 1, and $340 after that or if you never file. Giving the contractor their copy late is a second, separate penalty at the same rates. Filing the wrong information, like a wrong taxpayer ID number, counts as a failure too. The cheapest fix is almost always to file now. <a href="../do-i-need-to-send-a-1099-nec/">Not sure who needs a form?</a></p>
+
+<h2>A worked example</h2>
+<p>A small landlord paid three repair contractors more than $2,000 each in 2026 and forgets the 1099-NECs until April 10, 2027.</p>
+<ol>
+<li>That's 31+ days late but before August 1, so $130 per form.</li>
+<li>IRS copies: 3 × $130 = <strong>$390</strong>.</li>
+<li>Contractor copies, also late: 3 × $130 = <strong>$390</strong>.</li>
+<li>Possible total: <strong>$780</strong>. Had they filed by March 3, it would have been $360. Waiting past August 1 would make it $2,040.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>Can the IRS waive the penalty?</h3>
+<p>Possibly. If the failure was due to reasonable cause and not willful neglect (a disaster, a serious illness, records you couldn't get), you can ask for relief when the IRS sends a penalty notice. Explain what happened and what you did to fix it quickly.</p>
+<h3>Do I have to file electronically?</h3>
+<p>If you file 10 or more information returns in total for the year (1099s and W-2s together), yes. Filing on paper when you were required to e-file can be treated as not filing. The IRS's free <a href="https://www.irs.gov/filing/e-file-information-returns-with-iris">IRIS portal</a> handles 1099s.</p>
+<h3>Is it the same for W-2s?</h3>
+<p>Yes. W-2s for 2026 wages are due to employees and the Social Security Administration by February 1, 2027, and the same per-form amounts apply.</p>
+<h3>What about 1099-MISC?</h3>
+<p>The contractor or landlord copy is due February 1, 2027. The IRS copy is due March 1, 2027 on paper or March 31, 2027 if you e-file, so the 30-day clock starts from those dates for the IRS copy.</p>
+<h3>Is what I type saved or sent anywhere?</h3>
+<p>No. The calculator runs in your browser and nothing is sent to us.</p>
+
+<h2>Related tools</h2>
+<ul>
+<li><a href="../do-i-need-to-send-a-1099-nec/">Do I need to send a 1099-NEC?</a> with the $2,000 rule for 2026</li>
+<li><a href="../estimated-tax-penalty-calculator/">Estimated tax penalty calculator</a></li>
+<li><a href="../nanny-tax-calculator/">Nanny tax calculator</a> for household employers</li>
+<li><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a></li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/payments/information-return-penalties">IRS: Information return penalties (returns and statements due in 2027)</a></li>
+<li><a href="https://www.irs.gov/instructions/i1099gi">IRS: General Instructions for Certain Information Returns</a></li>
+<li><a href="https://www.irs.gov/filing/e-file-information-returns-with-iris">IRS: E-file information returns with IRIS</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/latefile.js"></script>
+<script src="../assets/latefile-ui.js"></script>
+</body>
+</html>
