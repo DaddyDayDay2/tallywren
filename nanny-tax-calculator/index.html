@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nanny Tax Calculator 2026: What a Household Employer Owes | Tallywren</title>
+<meta name="description" content="Paid a nanny, babysitter, housekeeper or caregiver in 2026? Estimate the social security, Medicare and FUTA tax you owe on Schedule H, the $3,000 threshold, and the February 1, 2027 W-2 deadline. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/nanny-tax-calculator/">
+<meta property="og:title" content="Nanny tax calculator (2026 wages)">
+<meta property="og:description" content="Estimate what you owe as a household employer for 2026: social security, Medicare, FUTA, and which forms to file. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/nanny-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+#res small{color:var(--soft);font-size:15px;line-height:1.45}
+#res th{width:44%;vertical-align:top;text-align:left}#res td{text-align:left;white-space:normal}
+@media(max-width:560px){#res tr,#res th,#res td{display:block;width:auto}#res th{padding-bottom:0;border:0}}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0}.chk input{margin-top:5px;width:auto}
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wk .sm{font-weight:400;font-size:15px}
+.or{margin:6px 0 2px;color:var(--soft)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nanny tax calculator","url":"https://tallywren.net/nanny-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the nanny tax threshold for 2026?","acceptedAnswer":{"@type":"Answer","text":"$3,000. If you pay one household employee $3,000 or more in cash wages in 2026, social security and Medicare tax is due on all of those wages, including the first $3,000. It was $2,800 for 2025."}},
+{"@type":"Question","name":"How much is the nanny tax?","acceptedAnswer":{"@type":"Answer","text":"Social security and Medicare are 7.65% from you plus 7.65% from the worker, which you normally withhold from their pay. If you paid $1,000 or more in cash wages in any calendar quarter, you also owe federal unemployment tax, usually 0.6% of the first $7,000, or $42 at most per worker."}},
+{"@type":"Question","name":"When is the W-2 due for a nanny paid in 2026?","acceptedAnswer":{"@type":"Answer","text":"Monday, February 1, 2027, both to the worker and to the Social Security Administration. You report and pay the tax on Schedule H with your 2026 Form 1040."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Nanny tax calculator</h1>
+<p class="lead">For families who paid a nanny, babysitter, housekeeper, caregiver or other household worker in 2026. See what you owe on Schedule H and which forms are due. W-2s are due <strong>Monday, February 1, 2027</strong>. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules below work without it.</p></noscript>
+
+<form id="form" autocomplete="off">
+  <fieldset class="card" style="margin:0 0 14px">
+    <legend class="grp">One worker</legend>
+    <div class="f" style="max-width:340px"><label for="year">Wages paid in</label><select id="year"><option value="2026" selected>2026 (W-2 due Feb 1, 2027)</option><option value="2027">2027 (threshold $3,100)</option></select></div>
+    <div class="two">
+      <div class="f"><label for="wages" id="wl">Cash wages you paid this worker in 2026</label><input type="text" inputmode="decimal" id="wages" placeholder="$0">
+        <p class="or">or</p>
+        <div class="wk"><div><label for="weekly" class="sm">Pay per week</label><input type="text" inputmode="decimal" id="weekly" placeholder="$0"></div><div><label for="weeks" class="sm">Weeks paid</label><input type="text" inputmode="numeric" id="weeks" value="52"></div></div>
+        <p class="k" style="margin:4px 0 0">Count checks, cash and transfers. Don't count food or lodging.</p></div>
+      <div class="f"><label for="rel">Is the worker your spouse, child under 21 or parent?</label><select id="rel">
+        <option value="none">No</option>
+        <option value="spouse">Yes, my spouse</option>
+        <option value="child">Yes, my child under 21</option>
+        <option value="parent">Yes, my parent</option></select>
+        <label class="chk" for="u18"><input type="checkbox" id="u18"> <span>The worker was under 18 at some point in the year, and this isn't their main job (for example, a student)</span></label></div>
+      <div class="f"><label for="q1000" id="q1000l">Did you pay $1,000 or more in cash wages to all household workers combined in any single calendar quarter of 2025 or 2026?</label><select id="q1000">
+        <option value="1">Yes</option><option value="0">No</option></select></div>
+      <div class="f"><label class="chk" for="pay" style="margin-top:28px"><input type="checkbox" id="pay"> <span>I pay the worker's share of social security and Medicare myself instead of withholding it</span></label></div>
+    </div>
+  </fieldset>
+</form>
+
+<section class="card" aria-label="Your results">
+  <div id="empty"><p class="k">Your results</p><p>Enter what you paid to see what you owe.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Result</p><p class="big" id="big"></p><p class="k" id="when"></p></div>
+    <table class="rows"><tbody id="res"></tbody></table>
+    <p class="k" id="ein" hidden style="margin-top:16px">You'll need an employer identification number (EIN) for the W-2 and Schedule H; your SSN won't work. <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number">Get one free from the IRS</a>. Paying more than one worker? Run the calculator once per person and add the results.</p>
+  </div>
+</section>
+
+<div class="prose">
+<h2>The rule in one paragraph</h2>
+<p>If you pay a household worker <strong>$3,000 or more in cash wages in 2026</strong>, social security and Medicare tax is due on everything you paid them. You owe 7.65% and the worker owes 7.65%, which you normally withhold from their pay. You report it on <strong>Schedule H</strong> with your own 2026 tax return, give the worker a <strong>Form W-2</strong> by <strong>February 1, 2027</strong>, and send Copy A to the Social Security Administration by the same date. Separately, if you paid $1,000 or more in cash wages in any calendar quarter of 2025 or 2026, you owe federal unemployment (FUTA) tax too.</p>
+<p>For 2027 the threshold rises to <strong>$3,100</strong> and the social security wage base to $192,300; W-2s for 2027 wages are due January 31, 2028.</p>
+
+<h2>Who counts as a household employee</h2>
+<p>Someone who works in or around your home, where you control what work is done and how. Nannies, babysitters, housekeepers, cleaners, private caregivers, cooks and gardeners can all count. Someone who runs their own business and sets their own methods, like a cleaning company or a lawn service that also serves other customers, usually isn't your employee. A worker placed by an agency that controls the work isn't either.</p>
+
+<h2>Who's exempt</h2>
+<ul>
+<li><strong>Your spouse, and your child under 21.</strong> No social security, Medicare or FUTA tax.</li>
+<li><strong>Your parent.</strong> Usually exempt, unless they care for your child under 18 (or a child with a condition that needs care for 4+ weeks) and you are divorced, widowed or married to someone who can't provide care. FUTA never applies to wages paid to your parent.</li>
+<li><strong>Workers under 18</strong> for whom household work isn't their main job, like a high-school student who babysits. Exempt from social security and Medicare, however much you pay. FUTA can still apply.</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>A family pays a nanny $600 a week for all 52 weeks of 2026, so $31,200.</p>
+<ol>
+<li>Family's share of social security and Medicare: $31,200 × 7.65% = <strong>$2,386.80</strong>.</li>
+<li>Withheld from the nanny's pay: another <strong>$2,386.80</strong>, so the nanny takes home $28,813.20 before any income tax withholding.</li>
+<li>FUTA: $7,000 × 0.6% = <strong>$42</strong>.</li>
+<li>Schedule H total: $2,386.80 + $2,386.80 + $42 = <strong>$4,815.60</strong>. The family's own cost is $31,200 + $2,386.80 + $42 = $33,628.80.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>Do I have to withhold income tax?</h3>
+<p>No. Federal income tax withholding is only required if the worker asks and you agree. They can give you a Form W-4.</p>
+<h3>How do I pay the tax during the year?</h3>
+<p>Schedule H is paid with your 1040, but the IRS expects it paid as you go. Increase the income tax withheld from your own paycheck (with a new W-4 to your employer) or make quarterly estimated payments so you don't face an underpayment penalty.</p>
+<h3>What about state taxes?</h3>
+<p>Most states have their own unemployment tax for household employers, and some have disability or paid leave programs. This calculator only covers federal tax; check your state's labor or revenue department.</p>
+<h3>Is a babysitter I pay $50 a week a household employee?</h3>
+<p>Possibly. If you control the work, yes, but $50 a week for 52 weeks is $2,600, under the $3,000 threshold, so no social security or Medicare tax is due. If the sitter is under 18 and a student, the amount doesn't matter.</p>
+<h3>Is what I type saved or sent anywhere?</h3>
+<p>No. The calculator runs in your browser and nothing is sent to us.</p>
+
+<h2>Related tools</h2>
+<ul>
+<li><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a></li>
+<li><a href="../do-i-need-to-send-a-1099-nec/">Do I need to send a 1099-NEC?</a> for contractors you paid in a business</li>
+<li><a href="../how-much-to-set-aside-for-taxes/">How much to set aside for taxes</a></li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/pub/irs-prior/p926--2026.pdf">IRS Publication 926 for use in 2026 (PDF)</a></li>
+<li><a href="https://www.irs.gov/publications/p926">IRS Publication 926 for use in 2027</a></li>
+<li><a href="https://www.irs.gov/instructions/i1040sh">IRS: Instructions for Schedule H (2026)</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc756">IRS Topic 756, Employment taxes for household employees</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/nanny.js"></script>
+<script src="../assets/nanny-ui.js"></script>
+</body>
+</html>
