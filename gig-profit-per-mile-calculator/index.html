@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gig Profit Per Mile Calculator: Is This DoorDash, Uber Eats or Instacart Offer Worth It? | Tallywren</title>
+<meta name="description" content="Free offer checker for delivery drivers. Enter the payout, miles, minutes, MPG and gas price to see your real profit per mile and per hour, and the lowest payout worth accepting.">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/gig-profit-per-mile-calculator/">
+<meta property="og:title" content="Gig profit per mile calculator: is this offer worth it?">
+<meta property="og:description" content="Payout, miles and minutes in; real profit per mile and per hour out. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/gig-profit-per-mile-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gig profit per mile calculator","url":"https://daddydayday2.github.io/tallywren/gig-profit-per-mile-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Gig profit per mile calculator</h1>
+<p class="lead">Is this delivery offer worth taking? Enter the payout, the miles and the minutes from the offer screen on DoorDash, Uber Eats, Instacart or any other app. See what you really keep per mile and per hour after gas and wear on your car, and the lowest payout that meets your hourly target.</p>
+<noscript><p class="note">The calculator needs JavaScript. The worked example below shows the math by hand.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="f"><label for="payout">Offer payout, tip included</label><input type="text" inputmode="decimal" id="payout" placeholder="$" aria-describedby="hPay"><small id="hPay">The total the app shows on the offer.</small></div>
+  <div class="two">
+    <div class="f"><label for="tripMiles">Trip miles</label><input type="text" inputmode="decimal" id="tripMiles" placeholder="0 miles" aria-describedby="hTrip"><small id="hTrip">To the pickup and on to the customer.</small></div>
+    <div class="f"><label for="deadMiles">Miles back (dead-head)</label><input type="text" inputmode="decimal" id="deadMiles" placeholder="0 miles" aria-describedby="hDead"><small id="hDead">Driving back to a busy area with no order.</small></div>
+  </div>
+  <div class="f"><label for="minutes">Minutes, start to finish</label><input type="text" inputmode="decimal" id="minutes" placeholder="0 minutes" aria-describedby="hMin"><small id="hMin">Include waiting at the restaurant or store and the drive back.</small></div>
+  <div class="two">
+    <div class="f"><label for="mpg">Your car's MPG</label><input type="text" inputmode="decimal" id="mpg" placeholder="25" value="25"></div>
+    <div class="f"><label for="gasPrice">Gas price per gallon</label><input type="text" inputmode="decimal" id="gasPrice" placeholder="$3.20" value="3.20"></div>
+  </div>
+  <div class="f"><label for="maintPerMile">Maintenance and wear, per mile</label><input type="text" inputmode="decimal" id="maintPerMile" placeholder="$0.10" value="0.10" aria-describedby="hMaint"><small id="hMaint">Oil, tires, brakes and repairs. 10 cents a mile is a rough starting point; use your own number if you track it.</small></div>
+  <div class="two">
+    <div class="f"><label for="taxPct">Tax set-aside % (optional)</label><input type="text" inputmode="decimal" id="taxPct" placeholder="0%" aria-describedby="hTax"><small id="hTax">The share of the payout you put aside for tax. Estimate only, not tax advice.</small></div>
+    <div class="f"><label for="targetHour">Your target pay per hour</label><input type="text" inputmode="decimal" id="targetHour" placeholder="$20" value="20"></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your result">
+  <div id="empty"><p class="k">Your profit</p><p>Enter the offer payout and the miles to see what you keep.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">You keep about</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="verdict"></p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Offer payout</th><td id="rPayout"></td></tr>
+      <tr><th scope="row">Gas</th><td id="rGas"></td></tr>
+      <tr><th scope="row">Maintenance and wear</th><td id="rMaint"></td></tr>
+      <tr id="taxRow"><th scope="row">Tax set-aside (estimate only, not tax advice)</th><td id="rTax"></td></tr>
+      <tr class="sum"><th scope="row">What you keep</th><td id="rNet"></td></tr>
+      <tr><th scope="row">Payout per mile, before costs</th><td id="rGross"></td></tr>
+    </tbody></table>
+    <p class="k" id="rGasNote" style="margin-top:12px" hidden>Add your MPG and gas price to count gas.</p>
+  </div>
+</section>
+</div>
+
+<div class="info"><p><strong>Keep the miles you drive for every offer.</strong> Our <a href="https://cedarandledger.gumroad.com/l/mileage-log-car-expense-tracker" rel="noopener">Gig Delivery &amp; Rideshare Mileage and Tax Log</a> ($9, Excel + Google Sheets) records shifts, miles and app payouts, shows your real earnings per mile and per hour over time, and totals your mileage deduction for tax time.</p></div>
+
+<div class="prose">
+<h2>Why the payout alone is misleading</h2>
+<p>A $10 offer sounds better than a $7 one until you look at the miles. Every mile costs you gas and slowly wears out tires, brakes and the engine, and the drive back to a busy area after a far-out drop-off costs the same as the trip itself but pays nothing. Many drivers use a quick rule like "at least $1 a mile", but that ignores time: a short order with a 20-minute wait at the restaurant can still pay badly by the hour.</p>
+<p>This calculator puts the whole offer in one view. It adds the trip miles and the dead-head miles, takes off gas and wear, and optionally takes off the share you set aside for tax. Then it shows what is left per mile and per hour, and works backwards from your hourly target to the lowest payout worth accepting for that distance and time.</p>
+
+<h2>How the math works</h2>
+<ul>
+<li><strong>Total miles</strong> = trip miles + miles back.</li>
+<li><strong>Gas</strong> = total miles &divide; MPG &times; gas price.</li>
+<li><strong>Wear</strong> = total miles &times; your maintenance cost per mile.</li>
+<li><strong>What you keep</strong> = payout &minus; gas &minus; wear &minus; tax set-aside.</li>
+<li><strong>Lowest payout to accept</strong> = (target per hour &times; hours + gas + wear) &divide; (1 &minus; tax set-aside %).</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>Sam gets an offer for $9.50. The trip is 6 miles, and the drive back to the restaurant district is another 2. The app estimates 25 minutes in all. Sam's car gets 25 MPG, gas is $3.20, Sam allows 10 cents a mile for wear, puts 15% of every payout aside for tax, and aims for $20 an hour.</p>
+<ol>
+<li>Total miles: 6 + 2 = 8. Gas: 8 &divide; 25 &times; $3.20 = $1.02. Wear: 8 &times; $0.10 = $0.80. Tax set-aside: 15% of $9.50 = $1.43.</li>
+<li>What Sam keeps: $9.50 &minus; $1.02 &minus; $0.80 &minus; $1.43 = $6.25. That is $0.78 a mile and $15.00 an hour.</li>
+<li>Lowest payout for $20 an hour: ($20 &times; 25/60 + $1.02 + $0.80) &divide; 0.85 = $11.95.</li>
+</ol>
+<p>The offer looks fine at $1.19 a mile before costs, but it falls short of Sam's goal by about $2.45. Sam can decline it and wait, or take it knowing it pulls the hour down.</p>
+
+<h2>Gas and wear here, the mileage rate at tax time</h2>
+<p>This page uses your real running costs, because that is what decides whether an offer pays. At tax time it works differently: most drivers deduct business miles at the IRS standard mileage rate instead of gas and repairs. Our <a href="../mileage-calculator/">mileage calculator</a> turns your yearly miles into that deduction. To see what to pay the IRS each quarter, try the <a href="../doordash-quarterly-tax-calculator/">DoorDash quarterly tax calculator</a>, the <a href="../uber-eats-tax-calculator/">Uber Eats tax calculator</a> or the <a href="../instacart-tax-calculator/">Instacart tax calculator</a>.</p>
+
+<h2>Questions</h2>
+<h3>What is a good profit per mile for delivery?</h3>
+<p>There is no single right answer; it depends on your car, local gas prices and how busy your market is. Many drivers aim for at least $1 a mile in payout before costs. Looking at profit after gas and wear, and at your hourly rate, gives a truer picture than the payout alone.</p>
+<h3>Should I count the miles back?</h3>
+<p>Yes, if you would not otherwise drive them. A far-out drop-off often means a long empty drive back to where the orders are, and that drive burns the same gas.</p>
+<h3>What maintenance cost per mile should I use?</h3>
+<p>Ten cents a mile is a rough starting point for an ordinary used car. If you track oil changes, tires, brakes and repairs, divide the yearly total by the miles you drove for a number that fits your car.</p>
+<h3>How much should I set aside for tax?</h3>
+<p>It depends on your whole year, so the calculator only uses the percentage you type in. For a better figure, run your yearly numbers through one of our quarterly tax calculators. Estimate only, not tax advice.</p>
+<h3>Does this work for Uber or Lyft rides?</h3>
+<p>Yes. The math is the same for any offer that pays a set amount for a trip: enter the fare you see, the miles and the minutes.</p>
+
+<p>Your numbers stay in your browser and are never sent to us. Not affiliated with DoorDash, Uber, Instacart, Lyft or any delivery app.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/gigoffer.js"></script>
+<script src="../assets/gigoffer-ui.js"></script>
+</body>
+</html>

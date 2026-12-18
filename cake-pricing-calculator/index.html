@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cake Pricing Calculator (Cakes, Cupcakes and Cookies) | Tallywren</title>
+<meta name="description" content="Free cake pricing calculator for home bakers. Add ingredients, packaging, your time and overhead, pick a profit margin, and get the price per cake, per serving, per cupcake or per cookie.">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/cake-pricing-calculator/">
+<meta property="og:title" content="Cake pricing calculator: cakes, cupcakes and cookies">
+<meta property="og:description" content="Price your bakes from real costs, your time and the margin you want. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/cake-pricing-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cake pricing calculator","url":"https://daddydayday2.github.io/tallywren/cake-pricing-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+.tabs{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.tabs a{flex:1 1 0;min-width:96px;text-align:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;background:var(--bg)}
+.tabs a[aria-current="page"]{background:var(--brand);border-color:transparent;color:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Cake pricing calculator</h1>
+<p class="lead">For home bakers and small cake businesses. Add what the order costs you, your time and your overhead, choose the profit margin you want, and see the price for the whole order and for each serving, cupcake or cookie.</p>
+<noscript><p class="note">The calculator needs JavaScript. The formula and the worked example below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <nav class="tabs" aria-label="What are you pricing?">
+    <a href="#cake" id="t-cake">Cake</a><a href="#cupcakes" id="t-cupcakes">Cupcakes</a><a href="#cookies" id="t-cookies">Cookies</a>
+  </nav>
+  <div class="f"><label for="ingredients">Ingredients for this order</label><input type="text" inputmode="decimal" id="ingredients" placeholder="$0" aria-describedby="hi"><small id="hi">Flour, butter, eggs, sugar, fillings, frosting, decorations. Count only what this order uses.</small></div>
+  <div class="f"><label for="supplies">Packaging and supplies</label><input type="text" inputmode="decimal" id="supplies" placeholder="$0" aria-describedby="hs"><small id="hs">Boxes, boards, liners, dowels, toppers, labels.</small></div>
+  <div class="two">
+    <div class="f"><label for="hours">Your hours</label><input type="text" inputmode="decimal" id="hours" placeholder="0" aria-describedby="hh"><small id="hh">Shopping, baking, decorating, clean-up.</small></div>
+    <div class="f"><label for="rate">Hourly rate you want</label><input type="text" inputmode="decimal" id="rate" placeholder="$0"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="overhead">Overhead</label><input type="text" inputmode="decimal" id="overhead" value="15" aria-describedby="ho"><small id="ho">% of ingredients + supplies, for power, gas and pan wear.</small></div>
+    <div class="f"><label for="margin">Profit margin</label><input type="text" inputmode="decimal" id="margin" value="20" aria-describedby="hm"><small id="hm">% of the price that is profit.</small></div>
+  </div>
+  <div class="f"><label for="count" id="countLabel">Servings</label><input type="text" inputmode="decimal" id="count" placeholder="0"></div>
+</form>
+
+<section class="card result" aria-label="Your price">
+  <div id="empty"><p class="k">Your price</p><p>Enter your costs to see a price.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="bigLabel">Price for this cake</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Ingredients + supplies</th><td id="r-mat"></td></tr>
+      <tr><th scope="row">Your time</th><td id="r-labor"></td></tr>
+      <tr><th scope="row">Overhead</th><td id="r-over"></td></tr>
+      <tr class="sum"><th scope="row">Total cost</th><td id="r-cost"></td></tr>
+      <tr><th scope="row">Profit (on top of your wage)</th><td id="r-profit"></td></tr>
+      <tr class="sum"><th scope="row">Price</th><td id="r-price"></td></tr>
+      <tr id="row-unit"><th scope="row" id="unitLabel">Per serving</th><td id="r-unit"></td></tr>
+    </tbody></table>
+    <p class="k" style="margin-top:14px" id="markup"></p>
+  </div>
+</section>
+</div>
+
+<div class="info"><p><strong>Get the spreadsheet.</strong> The <a href="https://cedarandledger.gumroad.com/l/cake-pricing-calculator" rel="noopener">Cake Pricing Calculator Spreadsheet for Home Bakers</a> ($9, Excel + Google Sheets) keeps your ingredient prices in one place, so you can price every new order without typing them in again.</p></div>
+
+<div class="prose">
+<h2>The formula</h2>
+<ol>
+<li><strong>Materials</strong> = ingredients + packaging and supplies.</li>
+<li><strong>Labor</strong> = your hours × the hourly rate you want.</li>
+<li><strong>Overhead</strong> = materials × your overhead %. This covers oven power, gas and the wear on pans and mixers.</li>
+<li><strong>Total cost</strong> = materials + labor + overhead.</li>
+<li><strong>Price</strong> = total cost ÷ (1 − margin). Per serving = price ÷ servings.</li>
+</ol>
+<p>Prices are rounded up to the next cent, so you never land below your margin.</p>
+
+<h2>A worked example</h2>
+<p>Jess bakes a two-tier birthday cake that serves 24. Ingredients cost $28 and the box, board and dowels cost $6. It takes her 3 hours, and she pays herself $20 an hour. She adds 15% overhead and wants a 20% margin.</p>
+<ol>
+<li>Materials: $28 + $6 = $34. Labor: 3 × $20 = $60. Overhead: 15% of $34 = $5.10.</li>
+<li>Total cost: $34 + $60 + $5.10 = $99.10.</li>
+<li>Price: $99.10 ÷ 0.80 = $123.88, or $5.17 a serving. Her profit is $24.78 on top of her $60 wage.</li>
+</ol>
+
+<h2>Margin vs. markup</h2>
+<p>A 20% <em>margin</em> means 20% of the price is profit. A 20% <em>markup</em> means you add 20% to cost, and that gives you only a 16.7% margin. This calculator uses margin. To turn a margin into a multiplier for your total cost:</p>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Margin you want</th><th scope="col">Multiply total cost by</th><th scope="col">Same as a markup of</th></tr></thead><tbody>
+<tr><td>10%</td><td>1.11</td><td>11.1%</td></tr>
+<tr><td>20%</td><td>1.25</td><td>25%</td></tr>
+<tr><td>25%</td><td>1.33</td><td>33.3%</td></tr>
+<tr><td>30%</td><td>1.43</td><td>42.9%</td></tr>
+<tr><td>40%</td><td>1.67</td><td>66.7%</td></tr>
+<tr><td>50%</td><td>2.00</td><td>100%</td></tr>
+</tbody></table></div>
+
+<h2 id="cupcakes-and-cookies">Cupcakes and cookies</h2>
+<p>The math is the same. Use the Cupcakes or Cookies tab and enter how many are in the order. Price a dozen by entering 12. Batch orders usually take fewer hours per piece, so time a real batch once and use that.</p>
+
+<h2>What this leaves out</h2>
+<ul>
+<li>Sales tax, card or platform fees, and delivery. Add them on top, or count fees as overhead.</li>
+<li>What other bakers near you charge. Check that your price makes sense for your area and your style.</li>
+<li>Rules for selling food from home. These vary by state, so check your state's cottage food law before you sell.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>Should I pay myself an hourly rate?</h3>
+<p>Yes. If you leave your time out, the "profit" is really your wage, and you can't tell whether an order was worth it. Put your wage in the hours line and your profit in the margin.</p>
+<h3>What overhead percentage should I use?</h3>
+<p>There's no standard figure. 10–20% of materials is a simple start. If you track your utility and equipment costs, divide them by your monthly material spend to get your own percentage.</p>
+<h3>Do my numbers get saved or sent anywhere?</h3>
+<p>No. Everything is worked out in your browser and nothing is sent to us.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not business, legal or tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/cake.js"></script>
+<script src="../assets/cake-ui.js"></script>
+</body>
+</html>

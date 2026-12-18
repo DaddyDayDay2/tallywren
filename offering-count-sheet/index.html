@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offering Count Sheet: Free Printable Cash Count Sheet for Churches | Tallywren</title>
+<meta name="description" content="Free offering count sheet and cash count sheet for church counters. Count bills, coins, rolls and checks by denomination, split by fund, then print or save as PDF with two signature lines.">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/offering-count-sheet/">
+<meta property="og:title" content="Offering count sheet that adds itself up">
+<meta property="og:description" content="Count the offering by denomination, list checks, split by fund and print a signed sheet. Free, and nothing you type leaves your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/offering-count-sheet/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Offering count sheet","url":"https://daddydayday2.github.io/tallywren/offering-count-sheet/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+.oc input[type=text],.oc input[type=date]{min-height:40px;padding:7px 10px}
+.oc .num{text-align:right;font-variant-numeric:tabular-nums}
+.ctab{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.ctab th,.ctab td{padding:4px 6px 4px 0;border-top:1px solid var(--line);vertical-align:middle}
+.ctab thead th{border-top:0;color:var(--soft);font-weight:600;font-size:13px;text-align:left}
+.ctab td.lt,.ctab th.lt{text-align:right;white-space:nowrap;padding-right:0;width:92px}
+.ctab th{text-align:left}
+.ctab th[scope=row]{font-weight:400;white-space:nowrap}
+.ctab .sec th{font-weight:700;padding-top:12px;border-top:0}
+.ctab .sum>*{font-weight:700}
+.ctab input{margin-top:0}
+.ctab .cnt{width:84px}
+.ctab .del{background:none;border:0;color:var(--soft);font:inherit;font-size:20px;cursor:pointer;padding:0 4px;min-width:32px;min-height:36px}
+.oc .btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--tint);color:var(--brand)}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+.tot>div{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.tot strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.tot .grand{border-color:var(--brand);background:var(--tint)}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.sigs .ln{border-bottom:1px solid var(--ink);height:34px}
+.stack>*+*{margin-top:24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.cta{border:2px solid var(--brand)}
+.printonly{display:none}
+@media(max-width:760px){.tot{grid-template-columns:1fr}.sigs{grid-template-columns:1fr}}
+@media print{
+  @page{size:letter;margin:0.45in}
+  :root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#999;--tint:#fff;--brand:#000}
+  body{font-size:11px;line-height:1.3;background:#fff;color:#000}
+  header.top,footer,.lead,.noprint,.prose,.info,.actions,.del,#addCheck,noscript{display:none!important}
+  .printonly{display:block}
+  h1{font-size:18px;margin:0 0 6px}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;padding:0;border-radius:0}
+  .calc{grid-template-columns:1fr 1fr;gap:18px}
+  .stack>*+*{margin-top:10px}
+  .oc input[type=text],.oc input[type=date]{border:0;background:none;padding:0;min-height:0;margin:0;color:#000}
+  .oc input::placeholder{color:transparent}
+  .ctab{font-size:10.5px}.ctab th,.ctab td{padding:1px 4px 1px 0}.ctab .sec th{padding-top:5px}
+  .ctab thead th{font-size:10px}
+  .ctab .cnt{width:50px}
+  .f{margin:0 0 4px}.f label{font-size:11px}
+  .two{gap:10px}
+  .tot{grid-template-columns:repeat(3,1fr);gap:8px}.tot>div{padding:4px 8px}.tot strong{font-size:15px}
+  .note{background:none;color:#000;border:1px solid #000;padding:4px 8px;margin:6px 0 0;font-size:10.5px}
+  .sigs{grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}.sigs .ln{height:26px}
+  tr.empty{display:none}
+  .k{font-size:10px}.tot .k{font-size:10px}
+  :focus,:focus-visible{outline:0!important}
+  input::-webkit-calendar-picker-indicator{display:none}
+  legend.grp{font-size:12px;margin-bottom:2px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Offering Count Sheet</h1>
+<p class="lead">A free cash count sheet for church counting teams. Enter how many of each bill, coin and roll you counted, list the checks, and split the total by fund. Everything adds up as you type. Then print it or save it as a PDF for both counters to sign. Nothing you type leaves your browser.</p>
+<noscript><p class="note">The totals need JavaScript. You can still print the blank sheet and add it up by hand.</p></noscript>
+
+<form class="oc" id="oc" autocomplete="off" onsubmit="return false">
+<div class="card" style="margin-bottom:24px">
+  <div class="two">
+    <div class="f"><label for="date">Date</label><input type="date" id="date"></div>
+    <div class="f"><label for="svc">Service or occasion</label><input type="text" id="svc" placeholder="e.g. Sunday 10:30 service"></div>
+  </div>
+</div>
+
+<div class="calc">
+<section class="card" aria-label="Cash">
+  <table class="ctab" id="cash">
+    <thead><tr><th scope="col">Cash</th><th scope="col">Count</th><th scope="col" class="lt">Amount</th></tr></thead>
+    <tbody id="cashBody"></tbody>
+    <tfoot><tr class="sum"><th scope="row">Total cash</th><td></td><td class="lt" id="cashTot">$0.00</td></tr></tfoot>
+  </table>
+</section>
+
+<div class="stack">
+<section class="card" aria-label="Checks">
+  <table class="ctab">
+    <thead><tr><th scope="col">Check #</th><th scope="col">Name (optional)</th><th scope="col" class="lt">Amount</th><th class="noprint"><span class="sr" hidden>Remove</span></th></tr></thead>
+    <tbody id="checkBody"></tbody>
+    <tfoot><tr class="sum"><th scope="row" colspan="2">Total checks (<span id="checkN">0</span>)</th><td class="lt" id="checkTot">$0.00</td><td class="noprint"></td></tr></tfoot>
+  </table>
+  <p style="margin:12px 0 0"><button type="button" class="btn ghost" id="addCheck">+ Add check</button></p>
+</section>
+
+<section class="card" aria-label="Fund split">
+  <fieldset><legend class="grp">Split by fund</legend>
+  <table class="ctab">
+    <thead><tr><th scope="col">Fund (edit the names)</th><th scope="col" class="lt">Amount</th></tr></thead>
+    <tbody id="fundBody"></tbody>
+    <tfoot><tr class="sum"><th scope="row">Total of funds</th><td class="lt" id="fundTot">$0.00</td></tr></tfoot>
+  </table>
+  </fieldset>
+  <p class="note" id="fundWarn" role="status" hidden></p>
+</section>
+</div>
+</div>
+
+<section class="card" style="margin-top:24px" aria-label="Totals and signatures">
+  <div class="tot" aria-live="polite">
+    <div><span class="k">Cash</span><strong id="sCash">$0.00</strong></div>
+    <div><span class="k">Checks</span><strong id="sChecks">$0.00</strong></div>
+    <div class="grand"><span class="k">Grand total (deposit)</span><strong id="sGrand">$0.00</strong></div>
+  </div>
+  <div class="sigs">
+    <div><div class="f"><label for="c1">Counter 1 name</label><input type="text" id="c1"></div><div class="ln"></div><span class="k">Signature</span></div>
+    <div><div class="f"><label for="c2">Counter 2 name</label><input type="text" id="c2"></div><div class="ln"></div><span class="k">Signature</span></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" id="print">Print / Save as PDF</button>
+    <button type="button" class="btn ghost" id="clear">Clear sheet</button>
+    <span class="k">Nothing you type leaves your browser.</span>
+  </div>
+  <p class="k printonly" style="margin-top:8px">Printed from Tallywren offering count sheet. Record-keeping tool only.</p>
+</section>
+</form>
+
+<div class="info cta">
+  <p><strong>Keep the whole year in one file.</strong> <a href="#ledger" data-gumroad="church-treasurer-ledger">Church Treasurer Ledger</a> (Google Sheets + Excel): weekly counts flow into deposits, fund reports, bank reconciliation and year-end giving summaries. $14, one-time.</p>
+  <p class="rel">Record-keeping tool only, not tax or legal advice.</p>
+</div>
+
+<div class="prose">
+<h2>How to count the offering</h2>
+<p>A good counting routine protects the money and the people who handle it. Most small churches can follow these steps with two volunteers and this sheet.</p>
+<ol>
+<li><strong>Use two counters who aren't related.</strong> Two people should be together with the offering from the moment it is collected until it is deposited or locked away. They shouldn't be from the same household, and it helps to rotate who serves.</li>
+<li><strong>Count in a private, quiet place.</strong> Close the door, put phones aside, and count without interruptions. If you're interrupted, start the current stack again.</li>
+<li><strong>Sort and count by denomination.</strong> Separate bills, loose coins and rolled coins. One counter counts each stack, the second counts it again, and you only enter the number when both agree.</li>
+<li><strong>List every check.</strong> Write each check's number and amount on the sheet. Names are optional here but needed later if you send year-end giving summaries. Check that each one is signed and made out to the church.</li>
+<li><strong>Record designated gifts.</strong> If an envelope or check memo names a fund, such as building or missions, add it to that fund line. The fund split should match the grand total.</li>
+<li><strong>Fill in the deposit slip from the sheet.</strong> The cash and check totals on the slip should match this sheet exactly.</li>
+<li><strong>Both counters sign.</strong> Each counter prints their name and signs. A signature means "I counted this and agree with the total."</li>
+<li><strong>Deposit promptly.</strong> Take the deposit to the bank the same day or the next business day, or lock it in a safe until then.</li>
+<li><strong>Keep the sheet with the deposit record.</strong> Give the signed sheet and the deposit receipt to the treasurer, who records them and later matches them to the bank statement.</li>
+</ol>
+<p>The person who records gifts and reconciles the bank account should ideally not be one of the counters that week. Separating these jobs is the simplest way to catch mistakes early and keep everyone above suspicion.</p>
+
+<h2>Common questions</h2>
+<h3>Who should count the offering?</h3>
+<p>At least two trusted adults who aren't related or living in the same household. Many churches keep a rotating list of counters so no one person counts every week. The pastor and the treasurer usually stay out of the count.</p>
+<h3>Should checks be listed one by one?</h3>
+<p>Yes. Listing each check number and amount lets the treasurer trace any gift later, match the deposit to the bank statement, and credit givers correctly on year-end summaries.</p>
+<h3>What about online giving?</h3>
+<p>Online and card gifts are deposited by the giving platform, not counted in the room, so leave them off this sheet. Record them separately from the platform's payout report.</p>
+<h3>How long should we keep count sheets?</h3>
+<p>Follow your church's record-retention policy. If you don't have one, ask your treasurer or finance committee to set one, and keep the signed sheets with the matching deposit records until then.</p>
+<h3>Is what I type saved or sent anywhere?</h3>
+<p>No. The sheet runs entirely in your browser and nothing is sent to us. If you close the page, the numbers are gone, so print or save a PDF first.</p>
+</div>
+</main>
+<footer><div class="wrap">Record-keeping tool only, not tax or legal advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/offering.js"></script>
+</body>
+</html>

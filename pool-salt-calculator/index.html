@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pool Salt Calculator: How Many Pounds and 40-lb Bags of Salt to Add | Tallywren</title>
+<meta name="description" content="Free pool salt calculator for saltwater pools. Enter your pool's gallons, current salt reading and target ppm to see how many pounds and 40-lb bags of salt to add. Includes a pool volume helper.">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/pool-salt-calculator/">
+<meta property="og:title" content="Pool salt calculator: pounds and bags of salt to add">
+<meta property="og:description" content="Gallons and salt readings in, pounds and 40-lb bags out. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://daddydayday2.github.io/tallywren/pool-salt-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pool salt calculator","url":"https://daddydayday2.github.io/tallywren/pool-salt-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Pool salt calculator</h1>
+<p class="lead">How much salt does your saltwater pool need? Enter the pool size, your current salt reading and the level your chlorine generator asks for, and see how many pounds and 40-pound bags to add.</p>
+<noscript><p class="note">The calculator needs JavaScript. The quick reference table below works without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off" onsubmit="return false">
+  <div class="f"><label for="gal">Pool size, gallons</label><input type="text" inputmode="decimal" id="gal" placeholder="e.g. 15,000" aria-describedby="hGal"><small id="hGal">Not sure? Use the helper below.</small></div>
+  <details><summary>Work out my pool's gallons</summary>
+    <div class="f"><label for="shape">Shape</label><select id="shape"><option value="rect">Rectangle</option><option value="round">Round</option><option value="oval">Oval</option></select></div>
+    <div class="two">
+      <div class="f"><label for="dimA" id="aLabel">Length (feet)</label><input type="text" inputmode="decimal" id="dimA" placeholder="0 ft"></div>
+      <div class="f" id="bRow"><label for="dimB">Width (feet)</label><input type="text" inputmode="decimal" id="dimB" placeholder="0 ft"></div>
+    </div>
+    <div class="f"><label for="depth">Average depth (feet)</label><input type="text" inputmode="decimal" id="depth" placeholder="0 ft" aria-describedby="hDepth"><small id="hDepth">Shallow end plus deep end, divided by 2.</small></div>
+    <p class="k" id="helperOut" aria-live="polite" style="margin:0 0 12px"></p>
+    <button type="button" class="btn" id="useHelper">Use this size</button>
+  </details>
+  <div class="two" style="margin-top:16px">
+    <div class="f"><label for="current">Current salt, ppm</label><input type="text" inputmode="decimal" id="current" placeholder="0" aria-describedby="hCur"><small id="hCur">From a salt test strip or your generator's display. 0 for a new pool.</small></div>
+    <div class="f"><label for="target">Target salt, ppm</label><input type="text" inputmode="decimal" id="target" value="3200" aria-describedby="hTgt"><small id="hTgt">3,200 is common. Follow your chlorinator's manual.</small></div>
+  </div>
+</form>
+
+<section class="card result" aria-label="Your result">
+  <div id="empty"><p class="k">Salt to add</p><p>Enter your pool's gallons to see how much salt to add.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Add about</p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="over" hidden>Your reading is above the target. Salt only leaves with water, so the usual fix is to drain some water and refill with fresh. Check your generator's manual for its upper limit.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Rise needed</th><td id="rRise"></td></tr>
+      <tr><th scope="row">Salt, pounds</th><td id="lbs"></td></tr>
+      <tr class="sum"><th scope="row">40-lb bags to buy</th><td id="bags"></td></tr>
+    </tbody></table>
+    <p class="note" style="margin-top:16px"><strong>Safety:</strong> Follow the product label. Never mix chemicals. Retest after circulating.</p>
+  </div>
+</section>
+</div>
+
+<div class="info"><p><strong>Keep every test and dose in one place.</strong> Our <a href="https://cedarandledger.gumroad.com/l/pool-chemical-log" rel="noopener">Pool Chemical Log</a> ($7, Excel + Google Sheets) records your readings, what you added and when, so you can spot trends before the water turns.</p><p class="rel">Raising chlorine instead? Try the <a href="../pool-chlorine-calculator/">pool chlorine calculator</a>.</p></div>
+
+<div class="prose">
+<h2>How the salt math works</h2>
+<p>A gallon of water weighs about 8.34 pounds, and ppm means parts per million by weight. So the pounds of salt you need are:</p>
+<p><strong>pounds = gallons &times; (target ppm &minus; current ppm) &times; 8.34 &divide; 1,000,000</strong></p>
+<p>Pool salt is sold in 40-pound bags, so divide by 40 and round up. Use plain pool salt, which is at least 99% sodium chloride; your generator's manual will say which kinds to avoid.</p>
+
+<h2>A worked example</h2>
+<p>Alex has a rectangular pool 32 feet long and 16 feet wide, 3 feet at the shallow end and 6 feet at the deep end. The average depth is 4.5 feet, so the pool holds about 32 &times; 16 &times; 4.5 &times; 7.48 = 17,200 gallons. The salt test reads 2,600 ppm and the generator wants 3,200.</p>
+<ol>
+<li>Rise needed: 3,200 &minus; 2,600 = 600 ppm.</li>
+<li>Salt: 17,200 &times; 600 &times; 8.34 &divide; 1,000,000 = 86 pounds.</li>
+<li>That is 2.2 bags, so Alex buys 3 bags of 40 pounds, adds about 86 pounds, and keeps the rest for later top-ups.</li>
+</ol>
+
+<h2>Quick reference: pounds of salt</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Pool size</th><th scope="col">New pool, 0 to 3,200 ppm</th><th scope="col">Top-up, 2,400 to 3,200 ppm</th></tr></thead><tbody>
+<tr><td>5,000 gallons</td><td>133 lb (4 bags)</td><td>33 lb (1 bag)</td></tr>
+<tr><td>10,000 gallons</td><td>267 lb (7 bags)</td><td>67 lb (2 bags)</td></tr>
+<tr><td>15,000 gallons</td><td>400 lb (11 bags)</td><td>100 lb (3 bags)</td></tr>
+<tr><td>20,000 gallons</td><td>534 lb (14 bags)</td><td>133 lb (4 bags)</td></tr>
+<tr><td>25,000 gallons</td><td>667 lb (17 bags)</td><td>167 lb (5 bags)</td></tr>
+</tbody></table></div>
+
+<h2>Adding the salt</h2>
+<p>Turn the pump on and the salt cell off, as your manual directs. Pour the salt around the shallow end, away from the skimmer, and brush it toward the deep end so it dissolves. Let the water circulate for about 24 hours, then retest before adding more. Adding a little too little and topping up is easier than fixing too much, which means draining water.</p>
+
+<h2>Questions</h2>
+<h3>Why does my salt level drop?</h3>
+<p>Salt doesn't evaporate. It leaves with water that splashes out, drains away in backwashing, or overflows after heavy rain. Rain also dilutes the pool, so test after a storm.</p>
+<h3>How do I find my pool's gallons?</h3>
+<p>Use the helper above. A rectangle holds length &times; width &times; average depth &times; 7.48 gallons; a round pool holds diameter &times; diameter &times; average depth &times; 5.9; an oval holds length &times; width &times; average depth &times; 5.9. These are estimates, so treat the result as close, not exact.</p>
+<h3>Can I use table salt or water softener salt?</h3>
+<p>Check your generator's manual. Many allow pure, non-iodized salt without anti-caking additives, but iodized table salt and rock salt are usually not recommended.</p>
+
+<p>Figures last checked December 17, 2026. Your numbers stay in your browser and are never sent to us. Not affiliated with any pool equipment maker.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimates only. Follow your equipment manual and product labels. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/pool.js"></script>
+<script src="../assets/pool-ui.js"></script>
+</body>
+</html>
