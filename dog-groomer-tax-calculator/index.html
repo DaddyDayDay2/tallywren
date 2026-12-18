@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dog Groomer Tax Calculator 2026 &amp; 2027 (Self-Employed &amp; Mobile Groomers) | Tallywren</title>
+<meta name="description" content="Free tax calculator for self-employed dog groomers in the US, including mobile grooming vans and home salons. Enter what clients paid you, your supplies and miles to see your self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/dog-groomer-tax-calculator/">
+<meta property="og:title" content="Dog groomer tax calculator">
+<meta property="og:description" content="Free tax calculator for self-employed dog groomers in the US, including mobile grooming vans and home salons. Enter what clients paid you, your supplies and miles to see your self-employment tax and the estimated payment due January 15, 2027.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/dog-groomer-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dog groomer tax calculator","url":"https://tallywren.net/dog-groomer-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-work="grooming work">
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Dog groomer tax calculator</h1>
+<p class="lead">For US dog groomers who work for themselves: from a mobile grooming van, a home salon, or a rented table in someone else's shop. Enter what clients paid you, tips included, what you spent on tools and supplies, and the miles you drove, and see your tax and how much to send the IRS by the next deadline. Also walk or sit dogs? See the <a href="../rover-pet-sitter-tax-calculator/">Rover pet sitter</a> and <a href="../wag-dog-walker-tax-calculator/">Wag dog walker</a> calculators. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Grooming income, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">Everything clients paid you this year for grooming: baths, full grooms, nail trims and add-ons, tips in cash and on card, and contractor pay from any salon or pet store. Count card and app payments before fees, and put the fees under "Other work costs". Include what you still expect to earn this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Parking and tolls</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Other work costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Other costs: clippers, blades and sharpening, dryers, tables and tubs, shampoo and conditioner, towels, bows and bandanas, liability insurance, booking software, card processing fees, advertising, the work share of your phone. Enter your van or car miles above; not its gas or repairs, because the mileage rate already covers those.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your grooming income to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Parking, tolls and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Grooming profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+    <p class="k" style="margin:12px 0 0">Save it in the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-dog-groomer-tax-calculator-result" rel="noopener">Tracker Lite</a>, or the <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-dog-groomer-tax-calculator-result" rel="noopener">Side-Gig Tax Kit</a> ($22).</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-dog-groomer-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-dog-groomer-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-dog-groomer-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each payout to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-dog-groomer-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/mileage-log-car-expense-tracker?ref=tallywren-dog-groomer-tax-calculator-rel" rel="noopener">Gig Driver Tax Tracker</a> ($12), the same tax estimate with a delivery mileage log and app-by-app payouts.</p><p class="rel" data-rel="carmethod">Deciding how to deduct your car? Our <a href="../standard-mileage-vs-actual-expenses-calculator/">standard mileage vs actual expenses calculator</a> compares both methods with your numbers.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most dog groomers is <strong>January 15, 2027</strong>, for money earned from September through December 2026.</p>
+
+<h2>Self-employed or an employee?</h2>
+<p>If you run your own van or home salon, or rent a table in a shop and set your own prices and book your own clients, you are usually self-employed. Nobody withholds tax from what you earn. You report it on Schedule C and owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after costs. If you expect to owe $1,000 or more for the year, the IRS expects payments as you go, four times a year. If a salon or pet store sets your hours and pays you a wage with tax withheld, that pay goes under "A regular job" in the calculator instead.</p>
+
+<h2>Forms you may get</h2>
+<p>A salon or store that pays you $2,000 or more as a contractor generally sends a Form 1099-NEC, starting with 2026 payments. Card processors and payment apps send a 1099-K only once payments pass $20,000 across more than 200 transactions, though some states set a lower threshold. Pet owners who pay you directly don't send any form. Every groom and every tip is still taxable. Our <a href="../1099-forms-for-gig-workers-2027/">guide to 1099 forms</a> explains which form shows what.</p>
+<p>A new deduction for qualified tips applies for 2025 through 2028, but only for work on the IRS list of occupations that customarily received tips, and self-employed people face extra limits. Check the list and the rules before you claim it. It lowers income tax only, not self-employment tax, and this calculator doesn't include it.</p>
+
+<h2>The van and the drive</h2>
+<p>For mobile groomers, driving between clients' homes is business driving: 72.5 cents a mile for January to June 2026 and 76 cents from July 1. That rate replaces gas, repairs, insurance and depreciation, so don't claim those too. A heavy, expensive grooming van can be worth more under the actual-expense method instead, which deducts the real costs and depreciation; you choose one method in the first year you use the vehicle for work, and our <a href="../mileage-calculator/">mileage calculator</a> helps compare. If you groom from a home salon, the drive to pick up supplies counts, and a room used only for grooming may qualify for the home office deduction (IRS Publication 587).</p>
+
+<h2>What you can deduct</h2>
+<p>Clippers, blades, dryers, a grooming table or tub can be deducted in the year you buy them under the IRS de minimis safe harbor, for any item of $2,500 or less, by attaching a short election statement to your return. Blade sharpening, shampoo, conditioner, towels, bows, liability insurance, booking software, card processing fees, advertising and the work share of your phone count too. If you rent a table in a shop, the rent or the shop's share is an expense.</p>
+
+<h2>A worked example</h2>
+<p>Jordan is single and runs a mobile grooming van in 2026. Clients paid them $58,000, tips included. They spent $2,200 on clippers, blades and a dryer, $1,900 on shampoo, towels and other supplies, $3,600 on booking software, card fees and advertising, $1,100 on liability insurance and $400 on the work share of their phone, and drove 3,800 miles from January to June and 4,000 after. Their 2025 tax was $6,000, and they have already sent $3,500 in estimated payments for 2026.</p>
+<ol>
+<li>Mileage: 3,800 &times; $0.725 plus 4,000 &times; $0.76 is $5,795. With the other $9,200 of costs, expenses are $14,995 and grooming profit is $43,005.</li>
+<li>Self-employment tax on that profit is $6,076.</li>
+<li>Their income tax is $2,043, after the $16,100 standard deduction and a qualified business income deduction of about $4,773.</li>
+<li>Their total federal tax is $8,120. Paying at least last year's $6,000 avoids the underpayment penalty, so about $2,500 by January 15, 2027 is enough. They will still owe $4,620 in total by April.</li>
+</ol>
+<p>Most of Jordan's bill is self-employment tax, which is why setting aside a share of every groom matters even when income tax looks low.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; you may qualify if your work is on the Treasury list of tipped occupations, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse runs the grooming business on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li><li><a href="https://www.irs.gov/publications/p334" rel="noopener">IRS Publication 334: Tax Guide for Small Business</a></li><li><a href="https://www.irs.gov/publications/p463" rel="noopener">IRS Publication 463: Travel, Gift, and Car Expenses</a></li><li><a href="https://www.irs.gov/publications/p587" rel="noopener">IRS Publication 587: Business Use of Your Home</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations" rel="noopener">IRS: Tangible property regulations (de minimis safe harbor)</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with any grooming salon, pet store or booking app or any other app.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
