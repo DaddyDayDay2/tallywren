@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercari Tax Calculator 2026 &amp; 2027 (Quarterly Taxes for Resellers) | Tallywren</title>
+<meta name="description" content="Free Mercari tax calculator for US resellers. Enter your sales, fees and what your stock cost you to see your profit, self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/mercari-seller-tax-calculator/">
+<meta property="og:title" content="Mercari tax calculator for resellers">
+<meta property="og:description" content="Free Mercari tax calculator for US resellers. Enter your sales, fees and what your stock cost you to see your profit, self-employment tax and the estimated payment due January 15, 2027.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/mercari-seller-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mercari seller tax calculator","url":"https://tallywren.net/mercari-seller-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-work="Mercari shop">
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Mercari seller tax calculator</h1>
+<p class="lead">For US Mercari sellers who buy items to resell, from thrift stores, garage sales, clearance racks or wholesale lots, full time or on the side. Enter your sales, your fees and what the items cost you, and see your profit, your tax and how much to send the IRS by the next deadline. Also sell elsewhere? See the <a href="../ebay-reseller-tax-calculator/">eBay</a>, <a href="../poshmark-seller-tax-calculator/">Poshmark</a> or <a href="../depop-seller-tax-calculator/">Depop</a> seller tax calculator. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Mercari sales, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">Your gross Mercari sales for the year, before fees, the same kind of figure as a 1099-K. Put fees, shipping labels and what the items cost you in costs below. Leave out personal items you sold for less than you paid. Include sales you still expect this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Parking and tolls</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Other work costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Other costs: what you paid for the items you sold, Mercari selling and payment processing fees, shipping labels you paid, boxes and mailers, the work share of your phone. Not gas or car repairs, because the mileage rate already covers those.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your Mercari sales to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Parking, tolls and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Reselling profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+    <p class="k" style="margin:12px 0 0">Save it in the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-mercari-seller-tax-calculator-result" rel="noopener">Tracker Lite</a>, or the <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-mercari-seller-tax-calculator-result" rel="noopener">Side-Gig Tax Kit</a> ($22).</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-mercari-seller-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-mercari-seller-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-mercari-seller-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each payout to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-mercari-seller-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/mileage-log-car-expense-tracker?ref=tallywren-mercari-seller-tax-calculator-rel" rel="noopener">Gig Driver Tax Tracker</a> ($12), the same tax estimate with a delivery mileage log and app-by-app payouts.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most Mercari sellers is <strong>January 15, 2027</strong>, for sales from September through December 2026.</p>
+
+<h2>Reselling is a business; clearing out your closet isn&#39;t</h2>
+<p>If you buy things in order to sell them at a profit, such as sneakers, toys, electronics, collectibles or clothes, the IRS treats it as a business. Mercari pays out your balance with nothing held back for tax, so you owe income tax plus self-employment tax (15.3% on most of your profit) on what&#39;s left after costs. If you expect to owe $1,000 or more for the year after any withholding from a job, the IRS expects payments as you go, four times a year.</p>
+<p>Selling your own used things is different. A couch, a phone or clothes you bought for yourself usually sell for less than you paid, so there&#39;s no gain and no tax on that sale. That stays true even if the sales are counted on a 1099-K; the form only reports payments, not profit, so keep a rough note of what you originally paid so you can show the sale was at a loss. A personal item sold for more than you paid is a capital gain, which the IRS says you must report, but it isn&#39;t self-employment income. Leave all personal-item sales out of this calculator.</p>
+
+<h2>1099-K forms for Mercari sellers</h2>
+<p>Payment apps and online marketplaces must file Form 1099-K with the IRS and send you a copy by January 31 when your payments for goods or services in a year are more than $20,000 across more than 200 transactions, the federal threshold for 2026. Both have to be true. Some states set a lower threshold, and a platform may send a form even below the line. Check the tax documents area of your Mercari account, and keep the email address on it current, to see whether you&#39;ll get one. Under the threshold you get no form, but resale profit is still taxable, so use your Mercari sales history to total the year.</p>
+<p>A 1099-K shows gross payments, not profit. Report the gross figure, then subtract refunds and claim the fees and the cost of what you sold, so you&#39;re only taxed on what you actually made. Sales tax a marketplace collects and pays to the state isn&#39;t your income.</p>
+
+<h2>Costs Mercari sellers can deduct</h2>
+<p>The biggest one is the cost of goods sold: what you paid for each item you sold this year, plus cleaning or repairs to get it ready. Stock still waiting to sell at year end is generally counted the year it sells, so note what you paid for each item or lot. Mercari&#39;s selling and payment processing fees, shipping labels you paid for, boxes, mailers and tape, a postal scale, and the work share of your phone are business costs too. Sourcing trips and drop-offs at the post office count as business miles: 72.5 cents a mile for January to June 2026 and 76 cents from July 1.</p>
+
+<h2>A worked example</h2>
+<p>Sam is single and works a $40,000 job with $2,600 of federal income tax withheld for 2026. On the side, Sam flips sneakers and electronics on Mercari: $18,000 of sales, $2,100 of fees and shipping labels, $6,500 paid for the items sold, and $300 of boxes, mailers and the work share of a phone. Sam drove 600 miles sourcing and shipping from January to June and 600 after. Sam&#39;s 2025 tax was $2,900, with 2025 adjusted gross income under $150,000. No estimated payments yet.</p>
+<ol>
+<li>Mileage is worth $891, so expenses total $9,791 and reselling profit is $8,209.</li>
+<li>Self-employment tax on that profit is $1,160.</li>
+<li>The profit also raises income tax: $3,352 instead of $2,620 on the job alone.</li>
+<li>Total federal tax is $4,512. Paying at least last year&#39;s $2,900 through withholding and estimates avoids the penalty, and withholding covers $2,600, so about $300 by January 15, 2027 is enough. Sam will still owe $1,612 more by April.</li>
+</ol>
+<p>Reselling adds about $1,892 of federal tax, roughly 23% of profit. The safe harbor only protects you from the penalty; it doesn&#39;t shrink the bill, so set that share aside as you go.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; you may qualify if your work is on the Treasury list of tipped occupations, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse does the reselling on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/cost-of-goods-sold" rel="noopener">IRS: Cost of goods sold</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with Mercari or any other app.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
