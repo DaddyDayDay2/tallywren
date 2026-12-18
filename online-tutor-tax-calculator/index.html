@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutor Tax Calculator 2026 &amp; 2027 (Online &amp; 1099 Tutors) | Tallywren</title>
+<meta name="description" content="Free tax calculator for US independent tutors, online or in person. Enter your tutoring income, platform fees and costs to see your self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/online-tutor-tax-calculator/">
+<meta property="og:title" content="Tutor tax calculator for independent tutors">
+<meta property="og:description" content="Free tax calculator for US independent tutors, online or in person. Enter your tutoring income, platform fees and costs to see your self-employment tax and the estimated payment due January 15, 2027.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/online-tutor-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Online tutor tax calculator","url":"https://tallywren.net/online-tutor-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-work="tutoring work">
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Online tutor tax calculator</h1>
+<p class="lead">For US tutors who work for themselves, online or in person, whether families pay you directly or you find students on a platform such as Wyzant, Varsity Tutors or Outschool. Enter what you earned and what you spent, and see your tax and how much to send the IRS by the next deadline. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Tutoring income, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">Everything you were paid for tutoring and teaching this year: platform payouts, families who pay you directly, and any school or company that pays you as a contractor. If you are working from a form that shows the amount before the platform&#39;s fee, enter that figure and put the fee under "Other work costs". Include what you still expect to earn this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Parking and tolls</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Other work costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Other costs: platform fees if your income figure is before them, a background check you paid for, books and materials, a whiteboard or drawing tablet, video and scheduling software, the work share of your internet and phone. Online tutors can usually leave miles at zero.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your tutoring income to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Parking, tolls and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Tutoring profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+    <p class="k" style="margin:12px 0 0">Save it in the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-online-tutor-tax-calculator-result" rel="noopener">Tracker Lite</a>, or the <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-online-tutor-tax-calculator-result" rel="noopener">Side-Gig Tax Kit</a> ($22).</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-online-tutor-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-online-tutor-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-online-tutor-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each payout to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-online-tutor-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/mileage-log-car-expense-tracker?ref=tallywren-online-tutor-tax-calculator-rel" rel="noopener">Gig Driver Tax Tracker</a> ($12), the same tax estimate with a delivery mileage log and app-by-app payouts.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most tutors is <strong>January 15, 2027</strong>, for money earned from September through December 2026.</p>
+
+<h2>Why tutoring income is taxed as a business</h2>
+<p>Most tutors who find students on their own or through a tutoring marketplace are independent contractors. Nothing is withheld from what you're paid, you report it on Schedule C, and you owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after costs. If you expect to owe $1,000 or more for the year after any withholding, the IRS expects payments as you go, four times a year. If a tutoring company puts you on payroll and sends a W-2, that pay goes under "A regular job" in the calculator instead.</p>
+
+<h2>Which tax forms to expect</h2>
+<p>Starting with 2026 payments, a business that pays you $2,000 or more as a contractor generally sends a 1099-NEC by early February. Payment processors and apps send a 1099-K only once payments pass $20,000 across more than 200 transactions, though some states set a lower line. Families who pay you privately don't send forms at all. Platforms handle this differently, so check the tax documents section of your tutor account in late January.</p>
+<p>Outschool, for example, says its teachers are independent contractors and that it does not directly provide tax forms. Payment goes through PayPal, which sends a 1099-K only to those who pass that threshold. If you don't get one, Outschool suggests asking PayPal for a "Payments received" report for the year, and your Detailed Stats page in Outschool shows basic earnings too.</p>
+<p>Whatever arrives, compare it with your own records. If a form shows the amount before the platform kept its fee, report that larger figure as income and claim the fee as an expense, so you're taxed only on what you kept. Income with no form is still taxable. Our <a href="../1099-forms-for-gig-workers-2027/">guide to 1099 forms</a> explains which form shows what.</p>
+
+<h2>Costs tutors can deduct</h2>
+<p>Ordinary costs of tutoring are generally deductible: platform or marketplace fees, a background check you paid for, test-prep books, workbooks and printed materials, a whiteboard, drawing tablet, webcam or headset for online sessions, video-call and scheduling software, a website or listing fees, and the work share of your internet and phone. Tutors who travel to students' homes or a library can deduct those miles at 72.5 cents a mile for January to June 2026 and 76 cents from July 1; our <a href="../mileage-calculator/">mileage calculator</a> shows what they're worth.</p>
+<p>A home office can count if you have space used regularly and only for your tutoring business, such as a spare room or a desk corner nothing else happens in. The kitchen table you also eat at doesn't qualify. The simplified method is $5 a square foot, up to 300 square feet; our <a href="../home-office-deduction-calculator/">home office deduction calculator</a> compares it with the regular method.</p>
+
+<h2>A worked example</h2>
+<p>Lena is single and works a $45,000 office job with $3,800 of federal income tax withheld for 2026. Evenings and weekends she tutors online, and students paid $18,000 in all. The platform kept $3,600 in fees. She spent $300 on books and materials and $240 on software, and she uses a 150-square-foot spare room only for tutoring, worth $750 under the simplified home office method. Her 2025 tax was $5,200, and she hasn't made any estimated payments.</p>
+<ol>
+<li>Expenses are $4,890, so tutoring profit is $13,110.</li>
+<li>Self-employment tax on that profit is $1,852.</li>
+<li>Her income tax is $4,390, after the $16,100 standard deduction and a qualified business income deduction of about $2,437.</li>
+<li>Her total federal tax is $6,242. Paying at least last year's $5,200 avoids the underpayment penalty. Withholding covers $3,800, so about $1,400 by January 15, 2027 is enough. She will still owe $2,442 in total by April.</li>
+</ol>
+<p>Because she sent nothing earlier in the year, a small penalty may already apply for the earlier deadlines; paying by January 15 stops it from growing. Next year she could set aside part of each payout, or ask her employer to withhold a little more from her paychecks instead.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; you may qualify if your work is on the Treasury list of tipped occupations, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse does the tutoring on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li><li><a href="https://support.outschool.com/en/articles/1461892-tax-reporting-primer" rel="noopener">Outschool Help: Tax reporting primer</a></li><li><a href="https://www.irs.gov/publications/p334" rel="noopener">IRS Publication 334: Tax Guide for Small Business</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction" rel="noopener">IRS: Simplified option for home office deduction</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with Wyzant, Varsity Tutors, Outschool or any other app.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>

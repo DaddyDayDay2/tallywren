@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photographer Tax Calculator 2026 &amp; 2027 (Self-Employed &amp; Side Gig) | Tallywren</title>
+<meta name="description" content="Free tax calculator for self-employed and side-gig photographers in the US. Enter your session fees, gear, software and miles to see your self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/photographer-tax-calculator/">
+<meta property="og:title" content="Photographer tax calculator">
+<meta property="og:description" content="Free tax calculator for self-employed and side-gig photographers in the US. Enter your session fees, gear, software and miles to see your self-employment tax and the estimated payment due January 15, 2027.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/photographer-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photographer tax calculator","url":"https://tallywren.net/photographer-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-work="photography work">
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Photographer tax calculator</h1>
+<p class="lead">For US photographers who work for themselves, full time or on the side: weddings, portraits, events, real estate, product or stock. Enter what clients paid you, what you spent on gear and software, and the miles you drove to shoots, and see your tax and how much to send the IRS by the next deadline. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Photography income, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">Everything clients paid you this year: session and wedding fees, deposits and retainers you got to keep, print and album sales, licensing and stock sales. Count card and app payments before processing fees, and put the fees under "Other work costs". Include shoots you still expect to be paid for this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Parking and tolls</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Other work costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Other costs: cameras, lenses and lighting, memory cards and drives, editing software and gallery hosting, your website, insurance, card processing fees, prints and albums you sell, the work share of your phone. Enter your miles to shoots above; not gas or car repairs, because the mileage rate already covers those.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your photography income to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Parking, tolls and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Photography profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+    <p class="k" style="margin:12px 0 0">Save it in the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-photographer-tax-calculator-result" rel="noopener">Tracker Lite</a>, or the <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-photographer-tax-calculator-result" rel="noopener">Side-Gig Tax Kit</a> ($22).</p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-photographer-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-photographer-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-photographer-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each payout to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-photographer-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/mileage-log-car-expense-tracker?ref=tallywren-photographer-tax-calculator-rel" rel="noopener">Gig Driver Tax Tracker</a> ($12), the same tax estimate with a delivery mileage log and app-by-app payouts.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most photographers is <strong>January 15, 2027</strong>, for money earned from September through December 2026.</p>
+
+<h2>Why photographers pay tax as a business</h2>
+<p>If you set your own prices, use your own camera and choose your clients, you are self-employed, even if photography is a weekend side gig. Nobody withholds tax from your session fees. You report the income on Schedule C and owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after costs. Self-employment tax starts once your profit for the year reaches $400. If you expect to owe $1,000 or more for the year after any withholding, the IRS expects payments as you go, four times a year. If a studio sets your hours and pays you a wage, you are an employee for that work and get a W-2 instead.</p>
+
+<h2>1099 forms, and the income that has none</h2>
+<p>Starting with 2026 payments, a business client that pays you $2,000 or more in a year generally sends a 1099-NEC. Couples and families who book you for a wedding or portrait session usually send nothing, because people paying for personal services don't file one. Card processors and payment apps may send a 1099-K, but only once payments pass $20,000 across more than 200 transactions, though some states set a lower threshold. The 1099-K shows the gross amount, before fees and refunds, so report the gross and deduct the fees. All of it is taxable with or without a form; your booking or invoicing software's yearly report is the easiest way to total it. Our <a href="../1099-forms-for-gig-workers-2027/">guide to 1099 forms</a> explains which form shows what.</p>
+<p>Wedding deposits count in the year you receive them, under the cash method most solo photographers use. A retainer paid in October 2026 for a June 2027 wedding is 2026 income, unless you refund it.</p>
+
+<h2>Cameras, lenses and other gear</h2>
+<p>Gear is usually a photographer's biggest cost, and you don't have to spread it over years. Under the IRS de minimis safe harbor, you can deduct any item or invoice of $2,500 or less in the year you buy it, which covers most lenses, flashes and many camera bodies. You choose it by attaching a short election statement to your return each year. A more expensive item, such as a $4,000 camera body, can usually be deducted in full in the year you start using it with Section 179 instead. If you also use the gear for personal photos, deduct only the business share.</p>
+<p>Other common costs: memory cards and hard drives, editing software and presets, cloud backup, online gallery hosting, your website and domain, business and equipment insurance, props and backdrops, studio rent, prints, albums and frames you sell to clients, second-shooter fees, card processing fees, and the work share of your phone. If you edit at home in a space used only for the business, our <a href="../home-office-deduction-calculator/">home office calculator</a> shows what it's worth.</p>
+<p>Driving to shoots, venues, client meetings and the print lab counts at 72.5 cents a mile for January to June 2026 and 76 cents from July 1. A simple log with the date, places and miles is what the IRS expects you to keep; our <a href="../mileage-calculator/">mileage calculator</a> splits a yearly total across the July 1 rate change.</p>
+
+<h2>A worked example</h2>
+<p>Jordan is single, works a $48,000 office job with $3,600 of federal income tax withheld for 2026, and shoots weddings and portraits on weekends. Clients paid them $16,000. They bought a $1,800 camera body and a $1,200 lens, spent $600 on editing software, gallery hosting and their website, $350 on insurance and $450 in card fees, and drove 900 miles to shoots from January to June and 1,100 after. Their 2025 tax was $4,900, and they haven't sent any estimated payments.</p>
+<ol>
+<li>Mileage: 900 &times; $0.725 plus 1,100 &times; $0.76 is $1,489. Both gear purchases are under $2,500 each, so with the de minimis election all costs come to $5,889 and photography profit is $10,112.</li>
+<li>Self-employment tax on that profit is $1,429.</li>
+<li>Their income tax, on the job and the photography together, is $4,482 after the $16,100 standard deduction and a qualified business income deduction of about $1,879.</li>
+<li>Their total federal tax is $5,911. Paying at least last year's $4,900 avoids the underpayment penalty, and $3,600 is already withheld from their paycheck, so about $1,300 by January 15, 2027 is enough. They will owe $2,311 in total beyond withholding by April.</li>
+</ol>
+<p>Because nothing was paid earlier in the year, a small penalty may already apply; paying by January 15 keeps it small. For 2027, raising the withholding at the day job with a new Form W-4 is an easy alternative to quarterly payments, since withholding counts as paid evenly through the year.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; you may qualify if your work is on the Treasury list of tipped occupations, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse does the photography on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li><li><a href="https://www.irs.gov/publications/p334" rel="noopener">IRS Publication 334: Tax Guide for Small Business</a></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations" rel="noopener">IRS: Tangible property regulations (de minimis safe harbor)</a></li><li><a href="https://www.irs.gov/publications/p946" rel="noopener">IRS Publication 946: How to Depreciate Property (Section 179)</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with any camera brand, gallery service or booking platform or any other app.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>
