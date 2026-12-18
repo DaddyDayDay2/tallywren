@@ -19,7 +19,7 @@
     $('q1').textContent = mi(r.rows[0].miles); $('r1').textContent = usd(r.rows[0].amount);
     $('q2').textContent = mi(r.rows[1].miles); $('r2').textContent = usd(r.rows[1].amount);
     $('t26').textContent = usd(r.total2026);
-    $('row27').hidden = !r.usesPlaceholder; $('ph').hidden = !r.usesPlaceholder;
+    $('row27').hidden = !(r.rows[2].miles > 0); $('ph').hidden = !r.usesPlaceholder;
     $('q3').textContent = mi(r.rows[2].miles); $('r3').textContent = usd(r.rows[2].amount);
   }
   $('form').addEventListener('input', render);

@@ -21,7 +21,7 @@
     return {
       income: income, miles: miles, mileage: mileage, other: other, expenses: expenses,
       profit: Math.round((income - expenses) * 100) / 100,
-      placeholderRate: +input.year === 2027 && miles > 0
+      placeholderRate: +input.year === 2027 && miles > 0 && !Miles.PERIODS['2027'].official
     };
   }
   return { profit: profit };

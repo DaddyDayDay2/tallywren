@@ -34,7 +34,7 @@
       miles2026: sum(['2026a', '2026b'], 'miles'), miles2027: sum(['2027'], 'miles'),
       total2026: total2026, total2027: total2027,
       total: Math.round((total2026 + total2027) * 100) / 100,
-      usesPlaceholder: rows[2].miles > 0
+      usesPlaceholder: rows[2].miles > 0 && !rows[2].official
     };
   }
   // Split one 2026 total evenly by calendar days between two dates (inclusive), ISO strings.
