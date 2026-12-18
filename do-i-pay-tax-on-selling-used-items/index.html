@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do I Pay Tax on Selling Used Items? Free Checker (eBay, Poshmark, Facebook) | Tallywren</title>
+<meta name="description" content="Sold old clothes, a couch or a phone online? Enter what you paid and what it sold for to see whether you owe any tax. Selling at a loss is usually tax-free; a profit is a capital gain. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/do-i-pay-tax-on-selling-used-items/">
+<meta property="og:title" content="Do I pay tax on selling my used stuff?">
+<meta property="og:description" content="Enter what you paid and what each item sold for. See what's taxable and what isn't. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/do-i-pay-tax-on-selling-used-items/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.itm{margin:0 0 14px}.itm .two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.chk{display:flex;gap:8px;align-items:center;margin:4px 0 0;font-size:15px}.chk input{width:18px;height:18px}
+#res td{text-align:left;white-space:normal}#res th{text-align:left;width:40%}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Used item sale tax checker","url":"https://tallywren.net/do-i-pay-tax-on-selling-used-items/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I pay tax on selling my used stuff for less than I paid?","acceptedAnswer":{"@type":"Answer","text":"No. If you sell a personal item, like clothes or furniture you used, for less than you paid, there's no taxable gain. You also can't deduct the loss."}},
+{"@type":"Question","name":"What if I sell something for more than I paid?","acceptedAnswer":{"@type":"Answer","text":"The profit is a capital gain and is taxable. It's long-term if you owned the item for more than a year. Gains on collectibles such as coins, art and trading cards can be taxed at up to 28%."}},
+{"@type":"Question","name":"What if I buy things to resell?","acceptedAnswer":{"@type":"Answer","text":"Then it's a business, not personal sales. You report the profit on Schedule C and may owe self-employment tax."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Do I pay tax on selling my used stuff?</h1>
+<p class="lead">For people clearing out closets on eBay, Poshmark, Mercari, Facebook Marketplace or at a yard sale. Selling your own things for <strong>less than you paid</strong> isn't taxable. A <strong>profit</strong> is. Enter each item to see which is which. Estimate only, not tax advice.</p>
+<noscript><p class="note">The checker needs JavaScript. The rules below work without it.</p></noscript>
+
+<form id="form" autocomplete="off"><div id="items"></div>
+<p style="margin:4px 0 24px"><button type="button" class="btn" id="add" style="border:0;font:inherit;font-weight:600;cursor:pointer">+ Add another item</button></p></form>
+
+<section class="card" aria-label="Your result">
+  <div id="empty"><p class="k">Your result</p><p>Enter what you paid and what an item sold for.</p></div>
+  <div id="out" hidden aria-live="polite">
+    <p class="k">Result</p><p class="big" id="big"></p><p class="k" id="sub"></p>
+    <table class="rows"><tbody id="res"></tbody></table>
+  </div>
+</section>
+
+<div class="info cta">
+  <p><strong>Buying things to resell?</strong> That's a business. The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-used-items-track" data-gumroad="side-gig-tax-tracker">Side-Gig Tax Tracker</a> (Excel + Google Sheets) logs sales, item costs, fees and shipping, and estimates what to set aside for taxes. $12, one-time. See also the <a href="../ebay-reseller-tax-calculator/">eBay reseller tax calculator</a>.</p>
+  <p class="rel">Record-keeping tool only, not tax advice.</p>
+</div>
+
+<div class="prose">
+<h2>The rule in one paragraph</h2>
+<p>Things you bought for your own use (clothes, furniture, a phone, a bike) usually sell for less than you paid. That loss isn't taxable income, and you can't deduct it either. If an item sells for <strong>more</strong> than you paid, after selling fees and shipping, the profit is a <strong>capital gain</strong> and goes on your return. It's long-term if you owned the item more than a year, which usually means a lower rate. Gains on collectibles, such as coins, art, sports cards and comics, can be taxed at up to 28%.</p>
+
+<h2>What if I got a 1099-K?</h2>
+<p>Payment apps and marketplaces send a 1099-K when you're paid more than $20,000 in more than 200 sales in a year (<a href="../will-i-get-a-1099-k/">check yours</a>). The form shows the gross amount, not your profit. If it includes personal items sold at a loss, you still show them on your return so the numbers match, with no tax on them. The IRS explains how on its <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k">What to do with Form 1099-K</a> page.</p>
+
+<h2>When it's a business instead</h2>
+<p>If you buy items in order to resell them (thrift flipping, retail arbitrage, wholesale), you're running a business. Report the profit on Schedule C. Self-employment tax may apply. Use the <a href="../ebay-reseller-tax-calculator/">eBay reseller</a> or <a href="../poshmark-seller-tax-calculator/">Poshmark seller</a> tax calculators.</p>
+
+<h2>Common questions</h2>
+<h3>I don't remember what I paid. What now?</h3>
+<p>Use your best honest estimate, and keep anything that backs it up: an old receipt, an order email, a bank statement. For most used clothes and household items the sale price is clearly lower than the original price.</p>
+<h3>Can a loss on one item cancel a gain on another?</h3>
+<p>No. Losses on personal items can't be deducted, so they don't reduce gains on other items.</p>
+<h3>Does a yard sale count?</h3>
+<p>Same rules: selling your own things at a loss isn't taxable, whether in person or online.</p>
+
+<h2>Related tools</h2>
+<ul>
+<li><a href="../will-i-get-a-1099-k/">Will I get a 1099-K?</a></li>
+<li><a href="../self-employed-tax-checklist-january-2027/">January 2027 tax checklist</a></li>
+<li><a href="../1099-forms-for-gig-workers-2027/">1099 forms for gig workers in 2027</a></li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k">IRS: What to do with Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc409">IRS: Topic 409, Capital gains and losses</a></li>
+</ul>
+<p>Last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/useditems.js"></script>
+<script src="../assets/useditems-ui.js"></script>
+</body>
+</html>
