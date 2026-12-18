@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quarterly estimated tax calculator | Tallywren</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://daddydayday2.github.io/tallywren/quarterly-tax-calculator/">
+<base target="_blank">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+body{background:transparent;font-size:16px}
+.embed{max-width:none;padding:10px}
+.embed-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin:0 2px 10px;font-size:14px;color:var(--soft)}
+.embed-bar strong{color:var(--ink);font-size:16px}
+.embed-bar a{font-weight:600;white-space:nowrap}
+.embed .calc{gap:12px}
+.embed .card{padding:16px}
+.embed .f{margin:0 0 12px}
+.embed .f small{display:none}
+.embed .f label{font-size:14px}
+.embed input[type=text],.embed select{min-height:40px;padding:7px 10px}
+.embed .check{font-size:14px;margin-bottom:12px}
+.embed .big{font-size:36px}
+.embed .rows{font-size:14px}
+.embed .result{position:sticky;top:8px}
+@media(max-width:760px){.embed .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.embed .calc{grid-template-columns:minmax(0,1fr)}.embed .result{position:static}}
+</style>
+</head>
+<body>
+<main class="wrap embed">
+<p class="embed-bar"><strong>Quarterly estimated tax calculator</strong><span>Estimate only, not tax advice. <a href="https://daddydayday2.github.io/tallywren/quarterly-tax-calculator/" target="_blank" rel="noopener">Powered by Tallywren</a></span></p>
+<noscript><p class="note">The calculator needs JavaScript.</p></noscript>
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="profit">Self-employment profit, full year</label><input type="text" inputmode="decimal" id="profit" placeholder="$" aria-describedby="h1"><small id="h1">Gig and freelance income minus business expenses. Include what you still expect to earn. Driving for work? The <a href="https://daddydayday2.github.io/tallywren/mileage-calculator/">mileage calculator</a> works out that expense.</small></div>
+  <div class="f"><label for="wages">Your W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0"></div>
+  <div class="f" id="spouseRow" hidden><label for="spouseWages">Spouse's W-2 wages, full year</label><input type="text" inputmode="decimal" id="spouseWages" placeholder="$0"></div>
+  <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="h2"><small id="h2">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+  <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+  <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="h3"><small id="h3">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+  <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  <details><summary>More income, deductions and credits</summary>
+    <div class="f"><label for="otherIncome">Other taxable income</label><input type="text" inputmode="decimal" id="otherIncome" placeholder="$0" aria-describedby="h4"><small id="h4">Interest, unemployment, short-term gains. Taxed here at ordinary rates.</small></div>
+    <div class="f"><label for="adjustments">Self-employed health insurance and retirement contributions</label><input type="text" inputmode="decimal" id="adjustments" placeholder="$0"></div>
+    <div class="f"><label for="itemized">Itemized deductions</label><input type="text" inputmode="decimal" id="itemized" placeholder="Blank = standard deduction"></div>
+    <div class="f"><label for="credits">Tax credits</label><input type="text" inputmode="decimal" id="credits" placeholder="$0" aria-describedby="h5"><small id="h5">For example the child tax credit.</small></div>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your self-employment profit to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden></p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr id="rowAddl"><th scope="row">Additional Medicare tax</th><td id="rAddl"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="full" style="margin-top:16px"></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+  </div>
+</section>
+</div>
+<p class="k" style="margin:10px 2px 0;font-size:13px">Federal only. Your numbers stay in your browser and are never sent anywhere.</p>
+</main>
+<script src="../../assets/tax.js"></script>
+<script src="../../assets/calculator.js"></script>
+</body>
+</html>
