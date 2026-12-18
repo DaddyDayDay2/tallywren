@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do I Need to Send a 1099-NEC? Free Checker for 2026 Payments | Tallywren</title>
+<meta name="description" content="Paid a contractor, cleaner, landscaper or freelancer in 2026? Check who needs a 1099-NEC under the new $2,000 threshold, which payments are exempt, and the February 1, 2027 deadline. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/do-i-need-to-send-a-1099-nec/">
+<meta property="og:title" content="Do I need to send a 1099-NEC? (2026 payments)">
+<meta property="og:description" content="List the people you paid in 2026 and see who needs a 1099-NEC under the new $2,000 threshold. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/do-i-need-to-send-a-1099-nec/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.payee{margin:0 0 14px}
+#res strong.yes{color:var(--warn)}#res strong.no{color:var(--brand)}
+#res small{color:var(--soft);font-size:15px;line-height:1.45}
+#res th{width:34%;vertical-align:top;text-align:left}#res td{text-align:left}
+.addrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 24px}
+.addrow button{border:0;font:inherit;font-weight:600;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"1099-NEC checker for payers","url":"https://tallywren.net/do-i-need-to-send-a-1099-nec/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the 1099-NEC threshold for 2026?","acceptedAnswer":{"@type":"Answer","text":"For payments made in 2026, a business sends a 1099-NEC to a contractor it paid $2,000 or more during the year, up from $600. For 2027 payments the threshold is $2,100."}},
+{"@type":"Question","name":"When is the 1099-NEC due for 2026 payments?","acceptedAnswer":{"@type":"Answer","text":"Monday, February 1, 2027, both to the contractor and to the IRS. The usual January 31 date falls on a Sunday."}},
+{"@type":"Question","name":"Do I send a 1099-NEC if I paid by credit card or PayPal?","acceptedAnswer":{"@type":"Answer","text":"No. Payments made by credit or debit card, or as a business payment through a payment app like PayPal or Venmo, are reported by the payment company on Form 1099-K. Leave them out of your 1099-NEC total."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Do I need to send a 1099-NEC?</h1>
+<p class="lead">For small businesses, landlords, churches and nonprofits that paid contractors in 2026. List who you paid and see who needs a form under the new <strong id="thr">$2,000</strong> threshold. Forms are due <strong id="due">Monday, February 1, 2027</strong>. Estimate only, not tax advice.</p>
+<noscript><p class="note">The checker needs JavaScript. The rules below work without it.</p></noscript>
+
+<form id="form" autocomplete="off">
+  <div class="card" style="margin:0 0 14px"><div class="f" style="max-width:340px;margin:0"><label for="year">Payments made in</label><select id="year"><option value="2026" selected>2026 (forms due Feb 1, 2027)</option><option value="2027">2027 (forms due Jan 31, 2028)</option></select></div></div>
+  <div id="payees"></div>
+  <div class="addrow"><button type="button" class="btn" id="add">+ Add another payee</button><span class="k">One box per person or company. Add up everything you paid them in the year.</span></div>
+</form>
+
+<section class="card" aria-label="Your results">
+  <div id="empty"><p class="k">Your results</p><p>Enter what you paid someone to see whether they need a 1099.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k">Result</p><p class="big" id="big"></p><p class="k" id="when"></p></div>
+    <table class="rows"><tbody id="res"></tbody></table>
+    <p class="k" id="w9" hidden style="margin-top:16px">For each form you'll need the payee's legal name, address and taxpayer ID number. Ask them for a <a href="https://www.irs.gov/forms-pubs/about-form-w-9">Form W-9</a> now if you don't have one. You can file 1099s with the IRS for free through <a href="https://www.irs.gov/filing/e-file-information-returns-with-iris">IRIS</a>, the IRS's online filing system.</p>
+  </div>
+</section>
+
+<div class="prose">
+<h2>The rule in one paragraph</h2>
+<p>If your business (or rental property) paid someone who isn't your employee <strong>$2,000 or more in 2026</strong> for services, you send them a Form 1099-NEC and file a copy with the IRS by <strong>February 1, 2027</strong>. The One Big Beautiful Bill Act raised this threshold from $600, starting with payments made in 2026. It rises with inflation after that: <strong>$2,100 for 2027</strong>.</p>
+
+<h2>Who's left out</h2>
+<ul>
+<li><strong>Card and app payments.</strong> If you paid by credit or debit card, or as a business ("goods and services") payment through PayPal, Venmo or a similar app, the payment company reports it on Form 1099-K. Don't count it. Zelle, checks, cash and bank transfers do count.</li>
+<li><strong>Corporations.</strong> Payments to C or S corporations (including LLCs that elected corporate tax treatment) are usually exempt. Exceptions: legal fees to attorneys and law firms, and medical or health care payments, still get a form.</li>
+<li><strong>Goods only.</strong> Buying merchandise, supplies or inventory isn't reported. If a bill mixes parts and labor, the whole amount is generally reported.</li>
+<li><strong>Personal payments.</strong> A homeowner paying a plumber for their own house doesn't send a 1099. It has to be for your trade, business or rental activity.</li>
+<li><strong>Employees.</strong> Wages go on a W-2, not a 1099.</li>
+</ul>
+
+<h2>Rent and other payments</h2>
+<p>Rent you pay for an office, storage or equipment, and some other payments, go on Form 1099-MISC instead of the 1099-NEC, with the same $2,000 threshold for 2026. Attorneys' gross proceeds (for example, a settlement paid to a lawyer) still use a $600 threshold on the 1099-MISC. The checker above handles services and rent; see the IRS instructions for anything unusual.</p>
+
+<h2>A worked example</h2>
+<p>A small church paid three people in 2026:</p>
+<ol>
+<li>The lawn service, a sole proprietor, got $2,400 by check. <strong>Send a 1099-NEC</strong>: $2,400 is over $2,000.</li>
+<li>The sound technician got $1,500 by check. <strong>No form</strong>: under the 2026 threshold (under the old $600 rule they would have needed one).</li>
+<li>A cleaning company paid $3,000 on the church credit card. <strong>No form from the church</strong>: the card company reports it.</li>
+</ol>
+<p>The church files one 1099-NEC, by February 1, 2027.</p>
+
+<h2>Common questions</h2>
+<h3>Do I count what I paid in 2026 or what I was billed?</h3>
+<p>What you actually paid during the calendar year. A December 2026 invoice you paid in January 2027 counts toward 2027.</p>
+<h3>What if I already collected W-9s from people under $2,000?</h3>
+<p>Keep them. You don't need to send a form, but a W-9 on file makes next year easier if you pay them more. Sending a form you didn't need to send isn't required, so check with whoever does your books before you do.</p>
+<h3>Do contractors still owe tax if they don't get a form?</h3>
+<p>Yes. The threshold only decides whether you send a form. The person you paid reports all of their income either way. If you were paid as a contractor yourself, see <a href="../1099-forms-for-gig-workers-2027/">which 1099s arrive in 2027</a>.</p>
+<h3>What happens if I miss the deadline?</h3>
+<p>The IRS charges a penalty per form that grows the later you file, so file even if you're late. If you file 10 or more information returns in total, you have to file them electronically.</p>
+
+<h2>Related tools</h2>
+<ul>
+<li><a href="../offering-count-sheet/">Offering count sheet</a> for church counting teams</li>
+<li><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a></li>
+<li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/pub/irs-pdf/i1099mec.pdf">IRS: Instructions for Forms 1099-MISC and 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return">IRS: Am I required to file a Form 1099 or other information return?</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+</ul>
+<p>Figures last checked December 18, 2026.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/payer1099.js"></script>
+<script src="../assets/payer1099-ui.js"></script>
+</body>
+</html>
