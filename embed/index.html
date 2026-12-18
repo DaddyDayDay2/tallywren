@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free calculators to embed on your site | Tallywren</title>
+<meta name="description" content="Add a free tax, mileage or pricing calculator to your blog, newsletter or community site. Copy one line of HTML. No sign-up, no tracking, nothing to pay.">
+<link rel="canonical" href="https://tallywren.net/embed/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.emb{margin:16px 0 0;max-width:760px}.emb h3{margin:0 0 4px;font-size:20px}.emb h3 a{color:var(--brand);text-decoration:none}.emb h3 a:hover{text-decoration:underline}
+.emb .k{margin:0}.emb .acts{margin:10px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.emb textarea{display:block;margin-top:10px;width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px;resize:vertical}
+.emb .btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Free calculators to embed on your site</h1>
+<p class="lead">Running a blog, newsletter or community site for freelancers, drivers or pool owners? Paste one of these calculators into a post. They're free and there's no sign-up. Your readers' numbers stay in their browser.</p>
+<div class="prose">
+<p>Each embed is a small iframe that grows to fit its content (the short script in the code does that; if your site strips scripts, the calculator still works and scrolls inside its box). It shows a "Powered by Tallywren" link and the note that results are estimates only, not tax advice. The calculators are updated when IRS rates and limits change, so your post stays current.</p>
+</div>
+<h2>Tax and income calculators</h2>
+<section class="card emb" id="quarterly-tax-calculator">
+<h3><a href="../quarterly-tax-calculator/">Quarterly estimated tax calculator</a></h3>
+<p class="k">Find out how much federal tax to send the IRS by the next deadline, for tax years 2026 and 2027.</p>
+<p class="acts"><a href="quarterly-tax-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c0" class="sr">Embed code for the Quarterly estimated tax calculator</label>
+<textarea id="c0" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/quarterly-tax-calculator/&quot; title=&quot;Quarterly estimated tax calculator&quot; width=&quot;100%&quot; height=&quot;720&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/quarterly-tax-calculator/&quot;&gt;Quarterly tax calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c0">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="self-employment-tax-calculator">
+<h3><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></h3>
+<p class="k">See the 15.3% Social Security and Medicare tax on your freelance or gig profit, and the half you can deduct.</p>
+<p class="acts"><a href="self-employment-tax-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c1" class="sr">Embed code for the Self-employment tax calculator</label>
+<textarea id="c1" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/self-employment-tax-calculator/&quot; title=&quot;Self-employment tax calculator&quot; width=&quot;100%&quot; height=&quot;560&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/self-employment-tax-calculator/&quot;&gt;Self-employment tax calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c1">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="mileage-calculator">
+<h3><a href="../mileage-calculator/">Mileage deduction calculator</a></h3>
+<p class="k">Turn your 2026 business miles into a deduction at the IRS standard rates, including the July 1 rate change.</p>
+<p class="acts"><a href="mileage-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c2" class="sr">Embed code for the Mileage deduction calculator</label>
+<textarea id="c2" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/mileage-calculator/&quot; title=&quot;Mileage deduction calculator&quot; width=&quot;100%&quot; height=&quot;600&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/mileage-calculator/&quot;&gt;Mileage deduction calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c2">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="standard-mileage-vs-actual-expenses-calculator">
+<h3><a href="../standard-mileage-vs-actual-expenses-calculator/">Standard mileage vs actual expenses calculator</a></h3>
+<p class="k">Drivers: compare the 2026 per-mile rate with your real gas, repairs, insurance and depreciation to pick the bigger deduction.</p>
+<p class="acts"><a href="standard-mileage-vs-actual-expenses-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c3" class="sr">Embed code for the Standard mileage vs actual expenses calculator</label>
+<textarea id="c3" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/standard-mileage-vs-actual-expenses-calculator/&quot; title=&quot;Standard mileage vs actual expenses calculator&quot; width=&quot;100%&quot; height=&quot;980&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/standard-mileage-vs-actual-expenses-calculator/&quot;&gt;Standard mileage vs actual expenses calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c3">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="home-office-deduction-calculator">
+<h3><a href="../home-office-deduction-calculator/">Home office deduction calculator</a></h3>
+<p class="k">Work from home? Compare the simplified $5-per-square-foot method with the regular method and see which saves more.</p>
+<p class="acts"><a href="home-office-deduction-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c4" class="sr">Embed code for the Home office deduction calculator</label>
+<textarea id="c4" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/home-office-deduction-calculator/&quot; title=&quot;Home office deduction calculator&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/home-office-deduction-calculator/&quot;&gt;Home office deduction calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c4">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="qbi-deduction-calculator">
+<h3><a href="../qbi-deduction-calculator/">QBI deduction calculator</a></h3>
+<p class="k">Estimate the 20% qualified business income deduction on your gig or freelance profit, with the new $400 minimum.</p>
+<p class="acts"><a href="qbi-deduction-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c5" class="sr">Embed code for the QBI deduction calculator</label>
+<textarea id="c5" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/qbi-deduction-calculator/&quot; title=&quot;QBI deduction calculator&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/qbi-deduction-calculator/&quot;&gt;QBI deduction calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c5">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="1099-vs-w2-calculator">
+<h3><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a></h3>
+<p class="k">Compare a salary with contract pay after tax and benefits, and see the 1099 rate you need to break even.</p>
+<p class="acts"><a href="1099-vs-w2-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c6" class="sr">Embed code for the 1099 vs W-2 calculator</label>
+<textarea id="c6" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/1099-vs-w2-calculator/&quot; title=&quot;1099 vs W-2 calculator&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/1099-vs-w2-calculator/&quot;&gt;1099 vs W-2 calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c6">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="solo-401k-vs-sep-ira-calculator">
+<h3><a href="../solo-401k-vs-sep-ira-calculator/">Solo 401(k) vs SEP-IRA calculator</a></h3>
+<p class="k">See the most you can put away for 2026 in each self-employed retirement plan, catch-ups included.</p>
+<p class="acts"><a href="solo-401k-vs-sep-ira-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c7" class="sr">Embed code for the Solo 401(k) vs SEP-IRA calculator</label>
+<textarea id="c7" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/solo-401k-vs-sep-ira-calculator/&quot; title=&quot;Solo 401(k) vs SEP-IRA calculator&quot; width=&quot;100%&quot; height=&quot;720&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/solo-401k-vs-sep-ira-calculator/&quot;&gt;Solo 401(k) vs SEP-IRA calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c7">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="freelance-hourly-rate-calculator">
+<h3><a href="../freelance-hourly-rate-calculator/">Freelance hourly rate calculator</a></h3>
+<p class="k">Start from the pay you want to keep and work back to the hourly rate to charge, after tax and expenses.</p>
+<p class="acts"><a href="freelance-hourly-rate-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c8" class="sr">Embed code for the Freelance hourly rate calculator</label>
+<textarea id="c8" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/freelance-hourly-rate-calculator/&quot; title=&quot;Freelance hourly rate calculator&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/freelance-hourly-rate-calculator/&quot;&gt;Freelance hourly rate calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c8">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="gig-profit-per-mile-calculator">
+<h3><a href="../gig-profit-per-mile-calculator/">Gig profit per mile calculator</a></h3>
+<p class="k">Is this delivery offer worth taking? Payout, miles and minutes in; real profit per mile and per hour out.</p>
+<p class="acts"><a href="gig-profit-per-mile-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c9" class="sr">Embed code for the Gig profit per mile calculator</label>
+<textarea id="c9" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/gig-profit-per-mile-calculator/&quot; title=&quot;Gig profit per mile calculator&quot; width=&quot;100%&quot; height=&quot;600&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/gig-profit-per-mile-calculator/&quot;&gt;Gig profit per mile calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c9">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<h2>Pool calculators</h2>
+<section class="card emb" id="pool-chlorine-calculator">
+<h3><a href="../pool-chlorine-calculator/">Pool chlorine calculator</a></h3>
+<p class="k">How many ounces of liquid chlorine or bleach to add to reach your target free chlorine.</p>
+<p class="acts"><a href="pool-chlorine-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c10" class="sr">Embed code for the Pool chlorine calculator</label>
+<textarea id="c10" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/pool-chlorine-calculator/&quot; title=&quot;Pool chlorine calculator&quot; width=&quot;100%&quot; height=&quot;560&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/pool-chlorine-calculator/&quot;&gt;Pool chlorine calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c10">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card emb" id="pool-salt-calculator">
+<h3><a href="../pool-salt-calculator/">Pool salt calculator</a></h3>
+<p class="k">For saltwater pools: gallons and salt readings in, pounds and 40-lb bags of salt to add out.</p>
+<p class="acts"><a href="pool-salt-calculator/" target="_blank" rel="noopener">Preview the embed</a></p>
+<label for="c11" class="sr">Embed code for the Pool salt calculator</label>
+<textarea id="c11" readonly rows="5">&lt;iframe src=&quot;https://tallywren.net/embed/pool-salt-calculator/&quot; title=&quot;Pool salt calculator&quot; width=&quot;100%&quot; height=&quot;560&quot; style=&quot;border:0;max-width:980px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://tallywren.net/pool-salt-calculator/&quot;&gt;Pool salt calculator&lt;/a&gt; by Tallywren&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){if((e.origin===&quot;https://tallywren.net&quot;||e.origin===&quot;https://daddydayday2.github.io&quot;)&amp;&amp;e.data&amp;&amp;e.data.tallywren===&quot;height&quot;)document.querySelectorAll(&quot;iframe&quot;).forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+&quot;px&quot;})})&lt;/script&gt;</textarea>
+<p class="acts"><button type="button" class="btn" data-copy="c11">Copy code</button> <span class="k" role="status" aria-live="polite"></span></p>
+</section>
+<div class="prose" style="margin-top:32px"><p>Something wrong, or want a calculator that isn't here? <a href="https://github.com/DaddyDayDay2/tallywren/issues">Tell us</a>.</p></div>
+</main>
+<footer><div class="wrap">Tallywren makes record-keeping tools and calculators. Results are estimates only, not tax advice. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script>document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.getAttribute("data-copy")),m=b.nextElementSibling;t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){m.textContent="Copied."},function(){try{document.execCommand("copy");m.textContent="Copied."}catch(e){m.textContent="Press Ctrl+C to copy."}})})});</script>
+</body>
+</html>

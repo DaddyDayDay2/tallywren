@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poshmark Seller Tax Calculator 2026 &amp; 2027 (Quarterly Taxes for Resellers) | Tallywren</title>
+<meta name="description" content="Free Poshmark tax calculator for resellers. Enter your sales, Poshmark fees and cost of goods to see your profit, self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/poshmark-seller-tax-calculator/">
+<meta property="og:title" content="Poshmark seller tax calculator">
+<meta property="og:description" content="Sales, fees and costs in, next IRS payment out. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/poshmark-seller-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Poshmark seller tax calculator","url":"https://tallywren.net/poshmark-seller-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-work="Poshmark closet">
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Poshmark seller tax calculator</h1>
+<p class="lead">For US Poshmark sellers who buy clothing, shoes and accessories to resell, full time or on the side. Enter your sales, your fees and what the items cost you, and see your profit, your tax and how much to send the IRS by the next deadline. Also flip on eBay? See the <a href="../ebay-reseller-tax-calculator/">eBay reseller tax calculator</a>. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Poshmark sales, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">The price buyers paid for your items, before Poshmark's fee, across Poshmark and any other apps you resell on. Leave out shipping the buyer paid for Poshmark's label, sales tax, and personal items you sold for less than you paid (see below). Include what you still expect to sell this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Fees and supplies</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Cost of items and other</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Fees: Poshmark's selling fee on each sale, plus any postage you paid yourself (upgraded labels, discounted shipping offers) and shipping supplies. Other costs: what you paid for the items you sold this year, cleaning and repairs, photo gear and the work share of your phone. Sourcing trips and post office drop-offs count as business miles above.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your Poshmark sales to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Fees, product and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Reselling profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-poshmark-seller-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-poshmark-seller-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-poshmark-seller-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each sale to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your profit into a percentage to save.</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-poshmark-seller-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/lirguq?ref=tallywren-poshmark-seller-tax-calculator-rel" rel="noopener">1099 Income Tracker Spreadsheet 2026</a> ($6), a list of payments by payer and 1099 form type, for matching your 1099-K.</p><p class="rel" data-rel="carmethod">Deciding how to deduct your car? Our <a href="../standard-mileage-vs-actual-expenses-calculator/">standard mileage vs actual expenses calculator</a> compares both methods with your numbers.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most Poshmark sellers is <strong>January 15, 2027</strong>, for sales from September through December 2026.</p>
+
+<h2>Reselling is a business; cleaning out your closet isn't</h2>
+<p>If you buy clothes, shoes or bags to sell at a profit, from thrift stores, outlets, clearance racks or wholesale lots, the IRS treats it as a business. Poshmark keeps its fee and releases the rest to you with nothing held back for tax, so you owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after costs. If you expect to owe $1,000 or more for the year after any withholding from a job, the IRS expects payments as you go, four times a year.</p>
+<p>Selling your own worn clothes is different. Most personal items sell for less than you paid, so there's no profit and nothing to tax, even if the sales show up on a 1099-K. A personal item sold for more than you paid is a capital gain, not self-employment income. Leave those sales out of this calculator, and keep a note of what you paid for anything valuable.</p>
+
+<h2>Your 1099-K, and why it can look too big</h2>
+<p>Poshmark asks US sellers for their tax details and sends Form 1099-K to those who pass the IRS reporting threshold, early in the year. Starting with 2026 payments, a 1099-K is only required once sales pass $20,000 across more than 200 transactions, though some states set a lower threshold, so many closets get no form at all. Resale income is still taxable, so use your Poshmark sales history to find the year's total.</p>
+<p>The gross amount on a 1099-K is before Poshmark's fee and can include amounts that never reached you, such as shipping the buyer paid. Report the gross figure, then subtract returns and claim the fees and the cost of what you sold, so you're only taxed on what you actually made. Sales tax Poshmark collected and paid to the state isn't your income.</p>
+
+<h2>Costs Poshmark sellers can deduct</h2>
+<p>The biggest one is the cost of goods sold: what you paid for each piece you sold this year, plus cleaning, steaming or repairs to get it ready. Inventory still hanging on your rack at year end is generally counted the year it sells, so record what you paid for each item or bag. Poshmark's selling fees, any postage you covered yourself, mailers, tape and tissue, a steamer, photo lighting, a clothing rack and the work share of your phone are business expenses too. Sourcing trips to thrift stores and sales, and drop-offs at the post office, count as business miles at the IRS rate.</p>
+
+<h2>A worked example</h2>
+<p>Jess and Sam are married and file jointly for 2026. Sam has an $80,000 job with $7,000 of federal income tax withheld. Jess resells clothing on Poshmark: $16,000 of sales, $3,200 of Poshmark fees, $5,500 paid for the items she sold and $300 of mailers and supplies. She drove 600 miles sourcing and shipping, half of them before July. Their 2025 tax was $7,500.</p>
+<ol>
+<li>Mileage is worth $446, so expenses total $9,446 and reselling profit is $6,555.</li>
+<li>Self-employment tax on that profit is $926.</li>
+<li>The profit also raises their income tax: $5,825 instead of $5,240 on Sam's job alone.</li>
+<li>Their total federal tax is $6,751. Sam's withholding of $7,000 already covers it, so there's nothing to send by January 15, 2027, and they're on track for a refund of about $249.</li>
+</ol>
+<p>The closet adds about $1,511 of federal tax, roughly 23% of its profit. Here the paycheck withholding absorbed it, but if Jess's sales double next year it won't; raising Sam's withholding is the simplest fix, because withholding counts as paid evenly through the year.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; most sellers don't receive tips, so it rarely applies, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse does the reselling on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with Poshmark or any other marketplace.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>

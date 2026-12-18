@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whatnot Seller Tax Calculator 2026 &amp; 2027 (Quarterly Taxes for Live Sellers) | Tallywren</title>
+<meta name="description" content="Free Whatnot tax calculator for live sellers. Enter your sales, Whatnot fees and cost of goods to see your profit, self-employment tax and the estimated payment due January 15, 2027.">
+<link rel="canonical" href="https://tallywren.net/whatnot-seller-tax-calculator/">
+<meta property="og:title" content="Whatnot seller tax calculator">
+<meta property="og:description" content="Sales, fees and costs in, next IRS payment out. Free, and your numbers stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/whatnot-seller-tax-calculator/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Whatnot seller tax calculator","url":"https://tallywren.net/whatnot-seller-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-work="Whatnot selling">
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Whatnot seller tax calculator</h1>
+<p class="lead">For US sellers running live shows on Whatnot, from trading cards and collectibles to sneakers and vintage, full time or on the side. Enter your sales, your fees and what the items cost you, and see your profit, your tax and how much to send the IRS by the next deadline. Also list on eBay? See the <a href="../ebay-reseller-tax-calculator/">eBay reseller tax calculator</a>. Estimate only, not tax advice.</p>
+<noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
+
+<div class="calc">
+<form class="card" id="form" autocomplete="off">
+  <div class="two">
+    <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
+    <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
+  </div>
+  <div class="f"><label for="payouts">Whatnot sales, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">What buyers paid for your items, before Whatnot's fees, across Whatnot and any other places you sell. Leave out shipping the buyer paid for Whatnot's label and sales tax the platform collected. Include what you still expect to sell this year.</small></div>
+  <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
+  <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
+  <div class="two" style="row-gap:0">
+    <div class="f"><label for="parkingTolls">Fees and shipping</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Cost of items and other</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+  </div>
+  <p class="k" style="margin:-8px 0 16px">Fees: Whatnot's commission and payment processing fees on each sale, plus any shipping you covered yourself and shipping supplies. Your Whatnot payout records total the fees. Other costs: what you paid for the cards, collectibles or goods you sold this year, giveaway items, and your streaming setup: lights, camera, phone share. Trips to card shows and suppliers count as business miles above.</p>
+  <details><summary>A regular job, payments already made, last year's tax</summary>
+    <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
+    <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
+    <div class="f"><label for="paid">Estimated payments already made for <span class="y">2026</span></label><input type="text" inputmode="decimal" id="paid" placeholder="$0"></div>
+    <div class="f"><label for="priorTax">Total tax for <span class="py">2025</span></label><input type="text" inputmode="decimal" id="priorTax" placeholder="Leave blank if unsure" aria-describedby="ht"><small id="ht">Form 1040, line 24. This can lower the payment you need to make. Enter 0 only if you had no tax at all.</small></div>
+    <label class="check"><input type="checkbox" id="priorHighIncome"><span>My <span class="py">2025</span> adjusted gross income was over <span id="agi">$150,000</span></span></label>
+  </details>
+</form>
+
+<section class="card result" aria-label="Your estimate">
+  <div id="empty"><p class="k">Your estimate</p><p>Enter your Whatnot sales to see your next payment.</p></div>
+  <div id="out" hidden>
+    <div aria-live="polite"><p class="k" id="headline"></p><p class="big" id="big"></p><p class="k" id="why"></p></div>
+    <p class="note" id="behind" hidden>This includes catching up on earlier <span class="y">2026</span> deadlines. You may owe a small penalty for those periods. Paying sooner keeps it lower.</p>
+    <p class="note" id="placeholder" hidden>The 2027 mileage rate isn't out yet. We use 76 cents a mile until the IRS announces it.</p>
+    <table class="rows"><tbody>
+      <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
+      <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
+      <tr><th scope="row">Fees, product and other costs</th><td id="pOther"></td></tr>
+      <tr class="sum"><th scope="row">Selling profit</th><td id="pProfit"></td></tr>
+      <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
+      <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
+      <tr class="sum"><th scope="row">Total federal tax, <span class="y">2026</span></th><td id="rTotal"></td></tr>
+      <tr><th scope="row">Withheld and already paid</th><td id="rPaid"></td></tr>
+      <tr class="sum"><th scope="row" id="lBal">Still to pay for the year</th><td id="rBal"></td></tr>
+    </tbody></table>
+    <p class="k" id="setAside" style="margin-top:16px" hidden></p>
+    <p style="margin:16px 0 0"><a href="https://www.irs.gov/payments" rel="noopener">Pay at IRS.gov</a></p>
+  </div>
+  <div data-affiliate="flyfin" hidden></div>
+</section>
+</div>
+
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-whatnot-seller-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-whatnot-seller-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-whatnot-seller-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each sale to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your profit into a percentage to save.</p></div>
+
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-whatnot-seller-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/lirguq?ref=tallywren-whatnot-seller-tax-calculator-rel" rel="noopener">1099 Income Tracker Spreadsheet 2026</a> ($6), a list of payments by payer and 1099 form type, for matching your 1099-K.</p><p class="rel" data-rel="carmethod">Deciding how to deduct your car? Our <a href="../standard-mileage-vs-actual-expenses-calculator/">standard mileage vs actual expenses calculator</a> compares both methods with your numbers.</p></div>
+
+<div class="prose">
+<h2>Payment deadlines</h2>
+<div class="scroll"><table class="data"><thead><tr><th scope="col">Money earned</th><th scope="col">2026 tax year</th><th scope="col">2027 tax year</th></tr></thead><tbody>
+<tr><td>January to March</td><td>April 15, 2026</td><td>April 15, 2027</td></tr>
+<tr><td>April and May</td><td>June 15, 2026</td><td>June 15, 2027</td></tr>
+<tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
+<tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
+</tbody></table></div>
+<p>The next one for most Whatnot sellers is <strong>January 15, 2027</strong>, for sales from September through December 2026.</p>
+
+<h2>Why Whatnot sellers pay tax as a business</h2>
+<p>Selling regularly on Whatnot to make money, whether card breaks, collectible auctions or sneaker drops, is a business in the IRS's eyes. Whatnot pays out your sales minus its commission and processing fees with nothing held back for tax, so you owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after costs. If you expect to owe $1,000 or more for the year after any withholding from a job, the IRS expects payments as you go, four times a year.</p>
+<p>Live selling moves a lot of money for a thin margin. A seller can run $100,000 through the app and keep a fraction of it as profit, which is why this calculator asks for what the items cost you, not just sales.</p>
+
+<h2>Your 1099-K, and why it can look too big</h2>
+<p>Whatnot asks US sellers for their tax details and sends Form 1099-K to those who pass the IRS reporting threshold, early in the year. Starting with 2026 payments, a 1099-K is only required once sales pass $20,000 across more than 200 transactions, though some states set a lower threshold. Busy live sellers pass 200 sales quickly, so expect one if your sales top $20,000. The income is taxable either way; use your Whatnot payout records to find the year's total.</p>
+<p>The gross amount on a 1099-K is before Whatnot's fees and refunds, so it's far more than your profit. Report the gross figure, subtract refunds, then claim the fees and the cost of what you sold, so you're only taxed on what you actually made. Sales tax Whatnot collected and paid to the state isn't your income.</p>
+
+<h2>Costs Whatnot sellers can deduct</h2>
+<p>The biggest one is the cost of goods sold: what you paid for the cards, sealed product, collectibles or other items you sold this year. Stock still in your boxes at year end is generally counted the year it sells, so record what you paid for each item or lot. Items you give away during a show to build the audience are a business cost too. Whatnot's commission and processing fees, shipping you covered, top loaders, mailers and other supplies, grading fees for cards you sold, and your streaming setup (lights, a camera or a phone mount, plus the work share of your internet and phone) are deductible. If you stream from a space used only for the business, our <a href="../home-office-deduction-calculator/">home office deduction calculator</a> compares both methods. Trips to card shows and suppliers count as business miles.</p>
+
+<h2>A worked example</h2>
+<p>Tyler is single and sells sports cards on Whatnot full time in 2026; it's his only income. He expects $120,000 of sales, $13,000 of Whatnot fees, shipping and supplies, and $80,000 for the cards and sealed boxes he sold, including giveaways. He drove 2,000 miles to card shows, half of them before July. His 2025 tax was $2,500, his 2025 income was under $150,000, and he has sent the IRS $3,000 in estimated payments this year.</p>
+<ol>
+<li>Mileage is worth $1,485, so expenses total $94,485 and selling profit is $25,515.</li>
+<li>Self-employment tax on that profit is $3,605.</li>
+<li>After half of that, the $16,100 standard deduction and the 20% qualified business income deduction, his taxable income is about $6,090, so income tax is $609.</li>
+<li>His total federal tax is $4,214. Paying last year's $2,500 avoids the penalty, and his $3,000 already covers that, so nothing is due January 15, 2027. He'll owe the remaining $1,214 when he files by April 15.</li>
+</ol>
+<p>The tax is only about 4% of sales but 17% of profit. If Tyler sets aside a slice of each payout, it should be a share of profit: a big buying month can wipe out a month of sales.</p>
+
+<h2>Paying the right amount: the safe harbor</h2>
+<p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
+
+<h2>What this calculator leaves out</h2>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; most sellers don't receive tips, so it rarely applies, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse runs the shows on a joint return.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/businesses/gig-economy-tax-center">IRS: Gig economy tax center</a></li>
+<li><a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS: Standard mileage rates</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS: Estimated taxes</a></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">IRS: About Form 1099-NEC</a></li>
+<li><a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS: Understanding your Form 1099-K</a></li>
+<li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li>
+</ul>
+<p>Figures last checked December 17, 2026. Not affiliated with Whatnot or any other marketplace.</p>
+</div>
+</main>
+<footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script src="../assets/tax.js"></script>
+<script src="../assets/mileage.js"></script>
+<script src="../assets/driver.js"></script>
+<script src="../assets/driver-ui.js"></script>
+<script src="../assets/affiliate-config.js"></script>
+<script src="../assets/affiliate.js"></script>
+</body>
+</html>

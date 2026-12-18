@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Etsy Seller Tax Calculator 2026 &amp; 2027 (Quarterly Taxes for Etsy Shops) | Tallywren</title>
-<meta name="description" content="Free Etsy seller tax calculator. Enter your sales, Etsy fees and materials to see your shop profit, self-employment tax and the estimated payment due January 15, 2027.">
+<title>Etsy Seller Tax Calculator 2026 &amp; 2027 (Quarterly Taxes for Shops) | Tallywren</title>
+<meta name="description" content="Free Etsy tax calculator for sellers. Enter your sales, fees, materials and postage to see your self-employment tax and the estimated payment due January 15, 2027.">
 <link rel="canonical" href="https://tallywren.net/etsy-seller-tax-calculator/">
-<meta property="og:title" content="Etsy seller tax calculator">
-<meta property="og:description" content="Sales, fees and costs in, next IRS payment out. Free, and your numbers stay in your browser.">
+<meta property="og:title" content="Etsy tax calculator for sellers">
+<meta property="og:description" content="Payouts and miles in, next IRS payment out. Free, and your numbers stay in your browser.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/etsy-seller-tax-calculator/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Etsy seller tax calculator","url":"https://tallywren.net/etsy-seller-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
@@ -15,7 +15,7 @@
 <header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
 <main class="wrap">
 <h1>Etsy seller tax calculator</h1>
-<p class="lead">For US Etsy sellers of handmade goods, vintage, printables and craft supplies, full time or on the side. Enter your sales, your Etsy fees and what the items cost you, and see your shop profit, your tax and how much to send the IRS by the next deadline. Also sell on eBay? See the <a href="../ebay-reseller-tax-calculator/">eBay reseller tax calculator</a>. Estimate only, not tax advice.</p>
+<p class="lead">For makers and sellers running an Etsy shop as a side business or full time. Enter your sales, your fees, materials and postage, and any driving for the shop, and see your tax and how much to send the IRS by the next deadline. Estimate only, not tax advice.</p>
 <noscript><p class="note">The calculator needs JavaScript. The rules and deadlines below work without it.</p></noscript>
 
 <div class="calc">
@@ -24,14 +24,14 @@
     <div class="f"><label for="year">Tax year</label><select id="year"><option>2026</option><option>2027</option></select></div>
     <div class="f"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married, joint return</option><option value="mfs">Married, separate return</option><option value="hoh">Head of household</option></select></div>
   </div>
-  <div class="f"><label for="payouts">Etsy sales, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">What buyers paid for your items and shipping, before Etsy's fees, across all your shops and any craft fairs or your own site. Leave out sales tax that Etsy collected and paid to the state. Include what you still expect to sell this year.</small></div>
+  <div class="f"><label for="payouts">Etsy sales, full year</label><input type="text" inputmode="decimal" id="payouts" placeholder="$" aria-describedby="hp"><small id="hp">Your total sales for the year, shipping charged to buyers included, but not sales tax Etsy collected for the state. Enter Etsy's fees separately under "Other work costs". Include what you still expect to sell this year.</small></div>
   <div class="f"><label for="milesA" id="lMilesA">Business miles, January 1 to June 30, 2026</label><input type="text" inputmode="decimal" id="milesA" placeholder="0 miles" aria-describedby="hMilesA"><small id="hMilesA">At 72.5 cents a mile. The rate rose to 76 cents on July 1.</small></div>
   <div class="f" id="milesBRow"><label for="milesB">Business miles, July 1 to December 31, 2026</label><input type="text" inputmode="decimal" id="milesB" placeholder="0 miles" aria-describedby="hMilesB"><small id="hMilesB">At 76 cents a mile.</small></div>
   <div class="two" style="row-gap:0">
-    <div class="f"><label for="parkingTolls">Etsy fees and postage</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0" aria-describedby="hFees"><small id="hFees">Listing, transaction and payment processing fees, Etsy Ads and Offsite Ads, and shipping labels. Your Etsy monthly statements total these.</small></div>
-    <div class="f"><label for="otherExpenses">Materials and other costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
+    <div class="f"><label for="parkingTolls">Parking and tolls</label><input type="text" inputmode="decimal" id="parkingTolls" placeholder="$0"></div>
+    <div class="f"><label for="otherExpenses">Other work costs</label><input type="text" inputmode="decimal" id="otherExpenses" placeholder="$0"></div>
   </div>
-  <p class="k" style="margin:-8px 0 16px">Other costs: materials and packaging for the items you sold, tools and supplies, software, and the work share of your phone and internet. Trips to the post office or for supplies count as business miles above.</p>
+  <p class="k" style="margin:-8px 0 16px">Other costs: Etsy fees, materials for the items you sold, postage and packaging, Etsy Ads, tools and the work share of your phone. Not gas or car repairs, because the mileage rate already covers those.</p>
   <details><summary>A regular job, payments already made, last year's tax</summary>
     <div class="f"><label for="wages">W-2 wages, full year</label><input type="text" inputmode="decimal" id="wages" placeholder="$0" aria-describedby="hw"><small id="hw">From any regular job. On a joint return, include your spouse's wages here too.</small></div>
     <div class="f"><label for="withholding">Federal income tax withheld, full year</label><input type="text" inputmode="decimal" id="withholding" placeholder="$0" aria-describedby="hh"><small id="hh">From pay stubs, projected to December 31. Leave out Social Security and Medicare.</small></div>
@@ -50,7 +50,7 @@
     <table class="rows"><tbody>
       <tr><th scope="row">App payouts</th><td id="pIncome"></td></tr>
       <tr><th scope="row" id="pMilesLabel">Mileage</th><td id="pMiles"></td></tr>
-      <tr><th scope="row">Fees, product and other costs</th><td id="pOther"></td></tr>
+      <tr><th scope="row">Parking, tolls and other costs</th><td id="pOther"></td></tr>
       <tr class="sum"><th scope="row">Shop profit</th><td id="pProfit"></td></tr>
       <tr><th scope="row">Income tax</th><td id="rIncome"></td></tr>
       <tr><th scope="row">Self-employment tax</th><td id="rSe"></td></tr>
@@ -65,9 +65,9 @@
 </section>
 </div>
 
-<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-etsy-seller-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-etsy-seller-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-etsy-seller-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each sale to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your profit into a percentage to save.</p></div>
+<div class="info" data-box="tax-kit"><p><strong>Tax season kit for side gigs.</strong> The <a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-etsy-seller-tax-calculator" rel="noopener">Side-Gig Tax Kit</a> ($22, Excel + Google Sheets) bundles a tax tracker, a mileage log and a quarterly tax calculator in spreadsheets you keep. Your next estimated payment is due January 15, 2027 (<a href="../q4-estimated-tax-due-january-15-2027/">what to pay</a>). Just the tracker? The <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-etsy-seller-tax-calculator" rel="noopener">Side-Gig Tax Tracker</a> is $12 on its own. Or try the free <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker-lite?ref=tallywren-etsy-seller-tax-calculator" rel="noopener">Tracker Lite</a> first (income, mileage and self-employment tax on one tab).</p><p class="rel">Not sure how much of each payout to keep back? Our <a href="../how-much-to-set-aside-for-taxes/">set-aside calculator</a> turns your income into a percentage to save.</p></div>
 
-<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-etsy-seller-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/jrxvok?ref=tallywren-etsy-seller-tax-calculator-rel" rel="noopener">Product Pricing Calculator Spreadsheet for Handmade Sellers</a> ($7), materials, time and Etsy fees per item, with a price at the margin you want.</p><p class="rel" data-rel="carmethod">Deciding how to deduct your car? Our <a href="../standard-mileage-vs-actual-expenses-calculator/">standard mileage vs actual expenses calculator</a> compares both methods with your numbers.</p></div>
+<div class="info"><p><strong>Want to track this all year?</strong> Our <a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-etsy-seller-tax-calculator-track" rel="noopener">Side-Gig Tax Tracker</a> ($12, Excel + Google Sheets) logs income, expenses and mileage and shows what to pay by each due date.</p><p class="rel">Related spreadsheet: <a href="https://cedarandledger.gumroad.com/l/iwsxte?ref=tallywren-etsy-seller-tax-calculator-rel" rel="noopener">Self-Employed Tax Spreadsheet Bundle</a> ($19), mileage, 1099 income and expense logs in one bundle.</p><p class="rel" data-rel="carmethod">Deciding how to deduct your car? Our <a href="../standard-mileage-vs-actual-expenses-calculator/">standard mileage vs actual expenses calculator</a> compares both methods with your numbers.</p></div>
 
 <div class="prose">
 <h2>Payment deadlines</h2>
@@ -77,35 +77,33 @@
 <tr><td>June to August</td><td>September 15, 2026</td><td>September 15, 2027</td></tr>
 <tr><td>September to December</td><td>January 15, 2027</td><td>January 18, 2028</td></tr>
 </tbody></table></div>
-<p>The next one for most Etsy sellers is <strong>January 15, 2027</strong>, for sales from September through December 2026.</p>
+<p>The next one for most Etsy sellers is <strong>January 15, 2027</strong>, for money earned from September through December 2026.</p>
 
 <h2>Why Etsy sellers pay tax as a business</h2>
-<p>If you sell on Etsy regularly to make money, the IRS treats your shop as a business, even a small one run on evenings and weekends. Etsy deposits your sales minus its fees with nothing held back for tax, so you owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after your costs. If you expect to owe $1,000 or more for the year after any withholding from a job, the IRS expects payments as you go, four times a year.</p>
-<p>Tax is on profit, not sales. A shop that sold $14,000 of goods may only have made half of that once fees, postage and materials come out, which is why this calculator asks for each.</p>
+<p>If you sell things you make or source to earn money, your Etsy shop is a business, and its profit is taxed like any self-employed income. Etsy deposits your sales minus its fees with nothing held back for tax. You owe income tax plus self-employment tax (15.3% on most of your profit) on what's left after costs. If you expect to owe $1,000 or more for the year after any withholding, the IRS expects payments as you go, four times a year. Selling a few personal things for less than you paid isn't a business and isn't taxable income.</p>
 
 <h2>Your 1099-K, and why it can look too big</h2>
-<p>Etsy asks US sellers for their tax details and sends Form 1099-K to those who pass the IRS reporting threshold, early in the year. Starting with 2026 payments, a 1099-K is only required once sales pass $20,000 across more than 200 transactions, though some states set a lower threshold, so many shops get no form at all. The income is still taxable, so use your Etsy monthly statements or the sold orders download to find the year's total.</p>
-<p>The gross amount on a 1099-K counts shipping buyers paid and is before Etsy's fees and refunds, so it's more than reached your bank. Report the gross figure as sales, then subtract refunds and claim the fees and postage as expenses, so you aren't taxed on money you never kept. Sales tax that Etsy collected and paid to the state isn't your income.</p>
+<p>Etsy sends Form 1099-K to US sellers who pass the reporting threshold, and you can find it in your shop's tax forms early in the year. Starting with 2026 payments, a 1099-K is only required once payments pass $20,000 across more than 200 transactions, though some states set a lower threshold, so many shops get no form at all. The income is still taxable, so use your shop's yearly sales and fee reports to find the totals.</p>
+<p>The gross amount on a 1099-K is before Etsy's fees and can include shipping buyers paid and orders you later refunded. Report your gross sales as income, then claim fees, refunds and postage as costs, so you aren't taxed on money you never kept.</p>
 
-<h2>Costs Etsy sellers can deduct</h2>
-<p>Etsy's listing, transaction and payment processing fees, Etsy Ads, Offsite Ads fees and shipping labels are business expenses. So is the cost of the goods you sold: materials, blanks and packaging for handmade items, or what you paid for vintage pieces. Materials you bought for items you haven't sold yet are generally counted when those items sell, so keep a simple record of what each batch cost. Tools, equipment, software, photography props, craft fair booth fees and the work share of your phone and internet count too, and if you work from a space used only for the shop, our <a href="../home-office-deduction-calculator/">home office deduction calculator</a> compares both methods. Driving to the post office or to buy supplies counts as business miles.</p>
-<p>If you sell a few things now and then with no real aim to profit, that's a hobby: the income is still taxable but the costs aren't deductible, and there's no self-employment tax. This calculator assumes a business.</p>
+<h2>Costs sellers can deduct</h2>
+<p>Etsy's listing fees, transaction fees, payment processing fees and Etsy Ads are business expenses. So are the materials that went into the items you sold, packaging, postage and shipping labels, and tools, equipment and software for the shop. Strictly, materials and the cost of items you resell are cost of goods sold: count what went into items sold this year, and carry unsold stock into next year. Driving to the post office, a supply store or a craft fair counts as business miles at 72.5 cents a mile for January to June 2026 and 76 cents from July 1. If you make or store products in space used only for the shop, a home office deduction may apply; our <a href="../home-office-deduction-calculator/">home office deduction calculator</a> compares both methods.</p>
 
 <h2>A worked example</h2>
-<p>Priya is single and works a $45,000 job with $4,000 of federal income tax withheld for 2026. She also runs an Etsy shop selling hand-poured candles: $14,000 of sales including shipping, $3,100 of Etsy fees and shipping labels, and $3,400 of wax, jars, wicks and packaging. She drove 400 miles for supplies and post office runs, 150 of them before July. She hasn't made estimated payments.</p>
+<p>Nora is single and works a $45,000 job with $3,400 of federal income tax withheld for 2026. Her Etsy shop of handmade jewelry sold $14,000 including shipping. She paid $1,700 in Etsy fees and ads, $2,600 for the materials in what she sold, $1,500 in postage and packaging, and $400 for tools and her phone. She drove 300 miles for the shop from January to June and 300 after.</p>
 <ol>
-<li>Mileage is worth $299, so expenses total $6,799 and shop profit is $7,201.</li>
-<li>Self-employment tax on that profit is $1,018.</li>
-<li>The profit also raises her income tax: $3,862 instead of $3,220 on the job alone.</li>
-<li>Her total federal tax is $4,880. Withholding covers $4,000, leaving $880. That's under $1,000, so she won't owe an underpayment penalty if she pays it by April 15, 2027, though sending it by January 15 means no surprise in April.</li>
+<li>Mileage: 300 &times; $0.725 plus 300 &times; $0.76 is $446. With the other $6,200 of costs, expenses are $6,646 and shop profit is about $7,355.</li>
+<li>Self-employment tax on that profit is $1,039.</li>
+<li>The profit also raises her income tax: $3,876 instead of $3,220 on the job alone.</li>
+<li>Her total federal tax is $4,915. Withholding covers $3,400. To reach the 90% safe harbor of $4,424 she should send about $1,024 by January 15, 2027, or $1,515 to owe nothing in April.</li>
 </ol>
-<p>The shop adds about $1,660 of federal tax: roughly 12% of sales, but 23% of profit. Saving a quarter of each month's profit, rather than a slice of sales, keeps a growing shop ahead of its tax bill.</p>
+<p>The shop adds about $1,695 of federal tax, roughly 12% of Nora's sales but 23% of her profit. Setting aside a share of each deposit, or raising the withholding at her job, covers it.</p>
 
 <h2>Paying the right amount: the safe harbor</h2>
 <p>You avoid the underpayment penalty if your on-time payments and any withholding add up to the smaller of 90% of this year's tax or 100% of last year's total tax (110% if last year's adjusted gross income was over $150,000). Enter last year's tax in the calculator to see whether the second rule lets you pay less. You'll still owe any remaining balance when you file in April.</p>
 
 <h2>What this calculator leaves out</h2>
-<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; most sellers don't receive tips, so it rarely applies, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse runs the shop on a joint return.</p>
+<p>It covers federal tax only, not state tax. It doesn't apply the new deduction for qualified tips that runs from 2025 through 2028; you may qualify if your work is on the Treasury list of tipped occupations, and it lowers income tax but not self-employment tax, so your real bill may be a little lower. It also leaves out credits such as the earned income tax credit and the child tax credit, and it assumes one spouse runs the shop on a joint return.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -117,7 +115,7 @@
 <li><a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions">IRS: One, Big, Beautiful Bill provisions (tips deduction, 1099 thresholds)</a></li>
 <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 (2026 brackets and deductions)</a></li>
 </ul>
-<p>Figures last checked December 17, 2026. Not affiliated with Etsy or any other marketplace.</p>
+<p>Figures last checked December 17, 2026. Not affiliated with Etsy or any other app.</p>
 </div>
 </main>
 <footer><div class="wrap">Estimate only, not tax advice. Your numbers stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
