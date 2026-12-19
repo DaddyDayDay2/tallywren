@@ -1,0 +1,36 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven players, two courts | Tallywren pickleball</title>
+<style>
+body{max-width:42rem;margin:1em auto;padding:0 4%;color:#133e38;font:1.1rem/1.45 system-ui}
+h1{font:bold 1.85em Georgia;margin:.5em 0}select,button{font:inherit;padding:.45em;background:white;color:#133e38;border:1px solid;border-radius:.3em}
+button{background:#133e38;color:white}table{width:100%;border-collapse:collapse;text-align:center;margin-top:1em;font-variant-numeric:tabular-nums}
+th,td{padding:.65em .15em;border-bottom:1px solid #9fbab4}thead{background:#163f39;color:white}tbody tr:nth-child(even){background:#eff6ed}a{color:#164878}
+@media(max-width:440px){table{font-size:.9rem}button{display:block;margin-top:.6em}}
+@media print{button{display:none}thead{color:black;background:white}}
+</style>
+<body>
+<h1>Eight booked. Seven arrived.</h1>
+<p>Keep your roster numbers. Choose who’s missing before you start. Play doubles on court one and singles on court two. Switch together on a timer.</p>
+<label>Absent player <select id="absent">
+<option>1</option><option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>7</option><option selected>8</option>
+</select></label> <button onclick="window.print()">Print schedule</button>
+<table><thead><tr><th>Rd</th><th>Doubles</th><th>Singles</th><th>Rest</th></tr></thead><tbody></tbody></table>
+<p>Everyone plays four doubles games with four different partners, plays singles twice and rests once. For doubles only, the singles pair also sits out. Some breaks will then be back to back.</p>
+<p>All eight came? <a href="https://tallywren.net/printables/pickleball-8-players/">Get the free eight-player draw.</a></p>
+<p>Hosting regularly? <a href="https://www.etsy.com/listing/4644003704?utm_source=seven_no_show">Our $8 doubles scheduler on Etsy</a> calculates standings for groups of 4 to 16. Keep these optional singles games separate.</p>
+<small>Tallywren · AI-assisted schedule · No names required</small>
+<script>
+const missing=document.querySelector('select'),body=document.querySelector('tbody');
+function redraw(){
+ const players=[1,2,3,4,5,6,7,8].filter(n=>n!==Number(missing.value));
+ body.replaceChildren();
+ for(let i=0;i<7;i++){
+  const [a,b,c,d,e,f,g]=[0,1,2,4,3,5,6].map(k=>players[(k+i)%7]);
+  const row=body.insertRow();
+  for(const value of [i+1,a+' + '+b+' vs '+c+' + '+d,e+' vs '+f,g])row.insertCell().textContent=value
+ }
+}
+missing.onchange=redraw;redraw()
+</script></body></html>

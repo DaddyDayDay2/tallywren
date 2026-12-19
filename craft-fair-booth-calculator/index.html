@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craft fair booth fee calculator | Tallywren</title>
+<meta name="description" content="How many items must you sell to cover booth fees, travel, supplies and your time? Try a free craft fair break-even calculator with a worked tote bag example.">
+<link rel="canonical" href="https://tallywren.net/craft-fair-booth-calculator/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf7ed;color:#193d35;font:17px/1.48 system-ui,sans-serif}
+main{width:min(94%,900px);margin:32px auto;padding:0 10px}
+header{display:flex;justify-content:space-between;border-bottom:2px solid;padding-bottom:10px;align-items:center;font-size:14px}
+header a{font:bold 23px Georgia;color:inherit;text-decoration:none}
+h1{font: bold clamp(2.2rem,5vw,3.65rem)/1.03 Georgia;letter-spacing:-.04em;margin:28px 0 14px}
+p{max-width:76ch}form{background:white;border:1px solid #c6d2cb;border-radius:18px;overflow:hidden;margin:24px 0}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;padding:24px}
+label{display:flex;justify-content:space-between;gap:.5em;align-items:center;font-size:16px;font-weight:550}
+input{font:inherit;width:6em;text-align:right;padding:.55em;border:1px solid #789389;border-radius:7px;color:#123d31;background:#f9fbfa}a{color:#0a6351}
+output{display:block;padding:20px 24px;background:#173e36;color:white;font-size:19px;font-weight:550;overflow-wrap:anywhere}
+aside{background:#fbe4be;padding:18px 22px;border-radius:12px}
+small{display:block;font-size:14px;padding:16px 0}
+@media(max-width:800px){section{grid-template-columns:1fr;padding:16px;gap:10px}main{margin:18px auto}output{padding:16px}header{font-size:12px}}
+</style>
+<body><main><header><a href="/">Tallywren</a>Craft fair booth calculator</header>
+<h1>How many sales cover your booth?</h1>
+<p>Start with 24 totes. A $24 tote leaves $11 after a $5 blank, $2 transfer, 78¢ bag, 15 minutes of work at $18 an hour and a 3% payment fee. Try your own numbers below.</p>
+<form id="job"><section>
+<label>Price per item ($)<input value="24"></label>
+<label>Materials and packing per item ($)<input value="7.78"></label>
+<label>Minutes to make one<input value="15"></label>
+<label>Pay for your time ($/hour)<input value="18"></label>
+<label>Payment fee (%)<input value="3"></label>
+<label>Booth and travel ($)<input value="115"></label>
+<label>Hours at market<input value="6"></label>
+<label>Items available<input value="24"></label>
+</section><output aria-live="polite"></output>
+</form>
+<p><b>Worked example.</b> Allow $95 for the table, $20 for travel and $108 for six hours selling. Sell 20 and you’re $3 short. Sell 21 and you’re $8 ahead.</p>
+<p>Estimate only. One product, reusable unsold stock, no tax or other costs. Each sale covers its own production costs first. This measures earnings after valuing your time. Cash needed to make all your stock may be higher.</p>
+<aside>Comparing several products? <a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=tallywren-booth">Our $7 pricing workbook</a> compares costs and prices for up to 30 products. Use this free page for booth costs.</aside>
+<small>Tallywren · AI-assisted example · Calculations stay on this page</small>
+</main><script>
+const f=document.querySelector('#job'),out=f.querySelector('output'),fields=[...f.querySelectorAll('input')];
+fields.forEach((e,i)=>{e.type='number';e.required=true;e.min=0;e.max=i===4?100:100000;e.step=i===7?1:0.01});
+function calculate(){
+ if(!f.checkValidity()){out.value='Fill all fields with valid nonnegative numbers. Use whole items and fees up to 100%.';return}
+ const [price,cost,min,wage,fee,table,hours,n]=fields.map(e=>e.valueAsNumber);
+ const cents=x=>Math.round((x+1e-9)*100);
+ const margin=cents(price)-cents(cost)-cents(min*wage/60)-cents(price*fee/100);
+ const fixed=cents(table)+cents(hours*wage);
+ const usd=x=>(x/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+ if(margin<=0){out.value='Each sale leaves '+usd(margin)+'. Review price and unit costs before booking.';return}
+ const count=Math.ceil(fixed/margin);
+ out.value=usd(margin)+' per sale toward '+usd(fixed)+'. Break even at '+count+' sales. '+(n<count?'Stock falls short by '+(count-n)+'. ':'')+'After costs and time at '+n+' sold: '+usd(n*margin-fixed)+'.';
+}
+f.onsubmit=e=>e.preventDefault();
+f.oninput=calculate;calculate()
+</script></body></html>
