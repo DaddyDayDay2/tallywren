@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free lantern pattern worksheet for preschool | Tallywren</title>
+<meta name="description" content="Finish four repeating lantern patterns. Tap a shape or print one black-and-white page for Letter or A4. Includes a teacher answer key on screen.">
+<link rel="canonical" href="https://tallywren.net/printables/lantern-patterns/">
+<style>
+*{box-sizing:border-box}
+body{background:#fff9ef;margin:auto;padding:16px;max-width:860px;color:#163e41;font:17px/1.45 system-ui}
+nav,aside,section,.run,.choices{display:flex;align-items:center}
+nav{justify-content:space-between;font-weight:bold}
+a{color:#005e5d}
+h1{font:700 clamp(30px,5vw,48px)/1.1 Georgia;margin:24px 0 8px}
+p{margin:6px 0}
+aside{margin:18px 0;gap:10px;align-items:flex-start;flex-direction:column}
+button{font:inherit;color:inherit;border:2px solid;border-radius:10px;padding:8px 14px;background:white;font-weight:650;cursor:pointer}
+#print{background:#125856;color:white;border-color:#125856}
+article{background:white;padding:0 2%;border:1px solid #d8cebc;border-radius:18px}
+section{gap:1%;padding:18px 0}
+section+section{border-top:1px dashed #a6b8b6}
+b{width:4%;text-align:center}
+.run{width:65%}
+svg,.blank{width:16.666%;display:block}
+.blank{text-align:center;font:bold 28px Georgia;border-bottom:2px solid}
+.choices{border-left:2px solid #9eb6af;padding-left:2%;width:29%;gap:5%}
+.choices button{padding:2%;width:47%;border-color:#a4bdb9}
+button svg{width:100%}
+.choices button[aria-pressed=true]{border-color:#006357;background:#d0f3df;outline:2px solid #006357}
+button:focus-visible{outline:3px solid #c34c18!important}
+details,footer{margin:18px 0}
+summary{cursor:pointer;font-weight:bold}
+output{margin-left:10px}
+.paper{display:none}
+@media screen and (max-width:540px){
+section{flex-wrap:wrap}
+b{width:7%}.run{width:92%}.choices{margin:12px 0 0 auto;width:100%;justify-content:flex-end;border:0}
+.choices:before{content:"Pick one"}.choices button{width:20%;padding:1%}
+}
+@page{margin:14mm}
+@media print{
+body{padding:0;background:white;color:black;max-width:none}
+nav,aside,footer,details,.screen{display:none}
+.paper{display:block}
+article{border:none;padding:0}
+section{height:44mm}
+.choices button[aria-pressed],.choices button:focus-visible{outline:none!important;border:none;background:white!important}
+.choices,section+section{border-color:black}
+.blank{font-size:0}.blank:after{content:"?";font-size:28px}
+}
+</style>
+<nav><a href="../../">Tallywren</a><a href="../">All printables</a></nav>
+<p class="paper">Name _____________________________</p>
+<h1>Which lantern comes next?</h1>
+<p>Say the shapes in order. <span class="screen">Tap the lantern that comes next, or print this free worksheet.</span><span class="paper">Circle one of the two lanterns on the right to finish each row.</span></p>
+<aside>
+<button id="print" onclick="window.print()">Print worksheet</button>
+<div>For a paper lantern craft, see <a href="https://www.etsy.com/listing/4644403888?utm_source=tallywren-lantern-patterns">our Lunar New Year activity pack on Etsy</a>. This free worksheet is a separate activity.</div>
+</aside>
+<noscript>Enable JavaScript to draw the lanterns before printing.</noscript>
+<article></article>
+<footer><button id="reset">Start over</button><output aria-live="polite"></output></footer>
+<details><summary>Teacher answer key</summary><ol></ol></details>
+<script>
+const shapes = {
+ A:['round','<circle cx="36" cy="49" r="28"/><ellipse cx="36" cy="49" rx="14" ry="28"/>'],
+ B:['tall','<rect x="19" y="19" width="34" height="60" rx="6"/><path d="M19 31h34M19 67h34"/>'],
+ C:['diamond','<path d="M36 17 66 49 36 81 6 49Z M22 33h28M22 65h28"/>']
+};
+function draw(id){
+ return `<svg viewBox="0 0 72 106" aria-hidden="true"><g stroke="currentColor" fill="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M36 3V17M36 81V92M36 92l-5 10M36 92v10M36 92l5 10"/>
+ ${shapes[id][1]}<path d="M25 15h22v6H25zM25 77h22v6H25z"/></g></svg>`
+}
+const feedback=document.querySelector('output');
+const rows=[['ABABA','BA','B','AB'],['AABAA','CB','B','AAB'],['ABBAB','BA','B','ABB'],['ABCAB','AC','C','ABC']];
+rows.forEach(([seq,options,key,repeat],i)=>{
+ const row=document.createElement('section');
+ row.innerHTML=`<b>${i+1}</b><div class="run" role="img" aria-label="${[...seq].map(x=>shapes[x][0]).join(', ')}, what comes next?">${[...seq].map(draw).join('')}<span class="blank">?</span></div><div class="choices"></div>`;
+ const choices=row.lastElementChild;
+ for(const id of options){
+  const btn=document.createElement('button');
+  btn.setAttribute('aria-label',`Row ${i+1}, ${shapes[id][0]} lantern`);
+  btn.setAttribute('aria-pressed','false');
+  btn.innerHTML=draw(id);
+  btn.onclick=()=>{
+   for(const sibling of choices.children) sibling.setAttribute('aria-pressed',String(sibling===btn));
+   feedback.textContent='Row '+(i+1)+(id===key?' ✓ Correct!':' — Try again.');
+   btn.setAttribute('aria-label',`Row ${i+1}, ${shapes[id][0]} lantern, ${id===key?'correct':'try again'}`);
+   btn.title=feedback.textContent;
+   row.querySelector('.blank').textContent=id===key?'✓':'×';
+   btn.style.background=id===key?'':'#ffe1d8';
+   for(const sibling of choices.children) if(sibling!==btn) sibling.style.background='';
+  };
+  choices.append(btn);
+ }
+ document.querySelector('article').append(row);
+ document.querySelector('ol').insertAdjacentHTML('beforeend',`<li>${shapes[key][0]} (${options[0]===key?'left':'right'}) · ${repeat} repeats</li>`);
+});
+document.querySelector('#reset').onclick=()=>location.reload();
+</script>
+</html>

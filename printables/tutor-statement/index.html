@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free tutoring payment log and family statement | Tallywren</title>
+<meta name="description" content="Calculate tutoring charges from lesson times and payments. Print a free blank or completed monthly family statement for one student.">
+<link rel="canonical" href="https://tallywren.net/printables/tutor-statement/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153d38;background:#f7f5ed;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1000px,94%);margin:24px auto}
+nav,.actions,.example,aside,.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a{color:#116054;text-underline-offset:3px;font-weight:650}
+nav a:first-child{font:bold 24px Georgia;text-decoration:none}
+h1{font: bold clamp(32px,5vw,50px)/1.08 Georgia;margin:28px 0 8px;letter-spacing:-.03em}
+p{margin:6px 0}
+.example{background:#e0eee4;border-left:5px solid #227363;margin:20px 0;padding:16px 22px;border-radius:4px 14px 14px 4px}
+.example strong{font: bold 26px Georgia}
+small{display:block;text-transform:uppercase;font-weight:750;letter-spacing:.1em;font-size:12px}
+.example div:nth-child(2){font-variant-numeric:tabular-nums}
+aside{background:#fff0c9;padding:14px 20px;border-radius:12px}
+article{background:white;padding:26px;border-radius:16px;border:1px solid #d5dfd6;margin:18px 0}
+button{font:inherit;font-weight:650;border-radius:8px;border:1px solid #125649;background:white;color:#125649;padding:10px 15px;cursor:pointer}
+button:first-child{background:#125649;color:white}
+button:hover{box-shadow:0 0 0 3px #abcdbc}
+.actions{justify-content:start;gap:8px}
+.meta,.lesson{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.meta{margin:20px 0}
+.lesson{grid-template-columns:1fr 1.45fr 1.45fr .75fr 1.1fr 1.05fr 1.1fr;gap:8px;padding:7px 0;border-bottom:1px solid #dae2dd;align-items:center}
+label,.heading{font-size:14px;font-weight:650;min-width:0}
+input,output{display:block;width:100%;min-width:0;font:16px/1.35 system-ui;color:#153d38;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+input{background:#fafbf8;border:1px solid #9eafa7;border-radius:6px;padding:8px 6px;height:42px}
+input:focus{outline:3px solid #e6b340}
+input[aria-invalid=true]{border:2px solid #ac361b}
+.lesson label span{position:absolute;clip-path:inset(50%)}
+.summary{margin-top:20px;background:#edf5ef;padding:16px 22px;border-radius:10px}
+.summary output{font-size:23px;font-weight:700}
+#error{color:#992b16;font-weight:650}
+footer,article p{font-size:14px;color:#405e57;margin-top:14px}
+.paper{display:none}
+@media screen and (max-width:850px){
+.lesson{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0}
+.heading{display:none}
+.lesson label span{position:static;clip-path:none;display:block}
+.lesson label:last-child{grid-column:span 3}
+.lesson label:nth-child(2),.lesson label:nth-child(3){grid-column:span 1}
+}
+@media screen and (max-width:550px){
+article,.example,aside{padding:14px}
+.meta,.lesson{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.meta label:last-child,.lesson label:first-child,.lesson label:last-child{grid-column:span 2}
+.lesson{border-top:2px solid #367164}
+.actions button{flex:auto;font-size:15px;padding:10px}
+.summary{padding:12px}
+.summary output{font-size:19px}
+.example{font-size:14px}
+}
+@page{margin:14mm}
+@media print{
+body{background:white;color:black;font:11pt Arial}
+main,article{width:100%;margin:0;padding:0;border:none}
+nav,.example,aside,.actions,.screen,input,#error{display:none!important}
+.paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+h1{font-size:26pt;margin:0 0 4mm;border-top:4pt solid;padding-top:4mm}
+.meta label{border-bottom:1px solid}
+.meta .paper{min-height:10mm;padding-top:3mm}
+.lesson{grid-template-columns:1fr 1.2fr 1.2fr .85fr 1.15fr 1.15fr 1.2fr;gap:0;padding:0;border:none}
+.lesson label,.heading div{border:1px solid #777;padding:2mm 1mm;min-height:11mm;font:10pt Arial}
+.heading div{min-height:8mm;font-weight:bold}
+output,.paper{font:10pt Arial;color:black}
+.summary{padding:0;display:block;margin:5mm 0 4mm auto;width:65%}
+.summary div{display:flex;justify-content:space-between;border-bottom:1px solid;padding:3mm 0}
+.summary output{width:auto;font-size:11pt}
+footer,article p{font:10pt/1.4 Arial;color:black}
+body.blank .paper.value,body.blank output{visibility:hidden}
+}
+</style>
+<main>
+<nav><a href="/">Tallywren</a><a href="/printables/">Free printables</a></nav>
+<h1>Tutoring statement</h1>
+<p class="screen">Reconcile one student’s lessons for the month. Print a copy for the family or take a blank sheet to class.</p>
+<section class="example">
+<div><small>Worked example</small><b>Student A · $40/hour</b></div>
+<div>Dec 8 · 4–4:45 pm · $30 charged · $30 paid<br>Dec 15 · 4–5 pm · $40 charged · $0 paid</div>
+<div><small>$70 billed − $30 paid</small><strong>$40 due</strong></div>
+</section>
+<aside><a href="https://cedarandledger.gumroad.com/l/tutoring-log-billing?ref=tutor-statement" rel="noreferrer">Track all your students in our $8 tutoring workbook ↗</a><span>Rates, minutes and balances on Gumroad</span></aside>
+<article>
+<div class="actions"><button id="filled">Print statement</button><button id="blank">Print blank</button></div>
+<p class="screen">Use a code instead of a name. Entries stay on this page and disappear on reload. Use same-day times and USD.</p>
+<p class="paper">Monthly family statement · One student · USD</p>
+<div class="meta">
+<label>Student code<input maxlength="14" placeholder="A"></label>
+<label>Month and year<input maxlength="18" placeholder="December 2026"></label>
+<label>Hourly rate ($)<input id="rate" inputmode="decimal" maxlength="7" placeholder="40.00"></label>
+</div>
+<div id="rows"></div>
+<p id="error" role="alert"></p>
+<div class="summary" aria-live="polite">
+<div>Total charges<output id="charges"></output></div>
+<div>Payments applied<output id="payments"></output></div>
+<div><b>Balance</b><output id="balance"></output></div>
+</div>
+<p>For each lesson, multiply minutes by the hourly rate and divide by 60. Round each charge to the nearest cent. Subtract payments from charges. A negative balance means a credit. Check receipts before sharing.</p>
+</article>
+<footer>Tallywren.net · Created with AI assistance</footer>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const titles = ['Date','Start','End','Minutes','Charge','Paid ($)','Receipt ref.'];
+const fields = ['<input maxlength="9" placeholder="Dec 8">','<input class="start" type="time">','<input class="end" type="time">','<output></output>','<output></output>','<input class="paid" inputmode="decimal" maxlength="8">','<input maxlength="12">'];
+$('#rows').innerHTML = '<div class="lesson heading" aria-hidden="true">'+titles.map(t=>'<div>'+t+'</div>').join('')+'</div>'+
+  Array.from({length:8},(_,i)=>'<div class="lesson" role="group" aria-label="Lesson '+(i+1)+'">'+fields.map((f,j)=>'<label><span>'+titles[j]+'</span>'+f+'</label>').join('')+'</div>').join('');
+const inputs = [...document.querySelectorAll('input')];
+for(const input of inputs){
+  input.autocomplete='off';
+  input.spellcheck=false;
+  const copy=document.createElement('div');
+  copy.className='paper value';
+  input.after(copy);
+}
+const money = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const cents = s => /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s.trim()) ? Math.round(Number(s)*100) : NaN;
+function update(){
+  for(const input of inputs){
+    input.removeAttribute('aria-invalid');
+    input.nextElementSibling.textContent=input.value;
+  }
+  let charges=0, paid=0, error='';
+  function flag(input,message){
+    input.setAttribute('aria-invalid','true');
+    error ||= message;
+  }
+  const rate=cents($('#rate').value);
+  if($('#rate').value && !Number.isFinite(rate)) flag($('#rate'),'Enter a nonnegative hourly rate with up to two decimal places.');
+  document.querySelectorAll('.lesson:not(.heading)').forEach((row,i)=>{
+    const [date,start,end,payment,ref]=row.querySelectorAll('input');
+    const [minutes,charge]=row.querySelectorAll('output');
+    minutes.value=charge.value='';
+    if(![date,start,end,payment,ref].some(el=>el.value || el.validity.badInput)) return;
+    const duration=(end.valueAsNumber-start.valueAsNumber)/60000;
+    const amount=cents(payment.value||'0');
+    const prefix='Lesson '+(i+1)+' — ';
+    if(!Number.isFinite(amount)) flag(payment,prefix+'enter a positive payment or zero, with up to two decimal places.');
+    else paid+=amount;
+    if(!(duration>0)) flag(start.value?end:start,prefix+'enter both times with the end later than the start.');
+    else{
+      minutes.value=duration;
+      if(!Number.isFinite(rate)) flag($('#rate'),'Enter the hourly rate to calculate charges.');
+      else{
+        const cost=Math.round(duration*rate/60);
+        charge.value=money(cost);
+        charges+=cost;
+      }
+    }
+  });
+  $('#error').textContent=error;
+  $('#charges').value=error?'—':money(charges);
+  $('#payments').value=error?'—':money(paid);
+  $('#balance').value=error?'—':money(charges-paid);
+  return !error;
+}
+document.addEventListener('input',update);
+$('#filled').onclick=()=>{if(update()) window.print(); else $('[aria-invalid=true]').focus()};
+$('#blank').onclick=()=>{document.body.classList.add('blank');window.print()};
+window.addEventListener('afterprint',()=>document.body.classList.remove('blank'));
+update();
+</script>
+</html>
