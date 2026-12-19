@@ -284,5 +284,14 @@
     <enclosure url="https://tallywren.net/pins/house-cleaner-tax-calculator.png" type="image/png" length="222032"/>
     <media:content url="https://tallywren.net/pins/house-cleaner-tax-calculator.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
+  <item>
+    <title>Cake order deposit example: $85 lemon cake, $30 paid, $55 due at pickup</title>
+    <link>https://tallywren.net/cake-order-form/</link>
+    <guid isPermaLink="true">https://tallywren.net/cake-order-form/</guid>
+    <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+    <description>A Saturday-pickup lemon cake costs $85. The customer paid a $30 deposit when ordering, so $55 is due at pickup. Fill in the free cake order form to see the balance as you type, or print a blank copy for phone and market orders. The page also links to our optional paid cake pricing calculator. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/pins/cake-order-form.png" type="image/png" length="112218"/>
+    <media:content url="https://tallywren.net/pins/cake-order-form.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
 </channel>
 </rss>
