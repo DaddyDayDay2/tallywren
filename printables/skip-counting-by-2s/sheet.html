@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 816px; height: 1056px; background: #fff; color: #1c2430; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    padding: 42px 48px 40px;
+    display: flex;
+    flex-direction: column;
+  }
+  h1 { font-size: 40px; letter-spacing: -0.03em; line-height: 1; }
+  .sub { margin-top: 8px; font-size: 18px; color: #3d4654; }
+  .name {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .line { display: inline-block; width: 280px; border-bottom: 2px solid #1c2430; transform: translateY(-3px); }
+  h2 { margin: 22px 0 8px; font-size: 18px; }
+  .row { display: flex; gap: 10px; margin-top: 10px; }
+  .n, .blank {
+    width: 108px;
+    height: 72px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .n { background: #e7f2eb; border: 2px solid #1f4d3a; }
+  .blank { background: #fff; border: 3px dashed #8a8172; }
+  .pick { display: flex; gap: 10px; margin-top: 10px; }
+  .pick span {
+    width: 72px;
+    height: 72px;
+    border: 3px solid #1c2430;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .more { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+  .start {
+    width: 108px;
+    height: 72px;
+    border-radius: 10px;
+    border: 2px solid #1f4d3a;
+    background: #e7f2eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+  }
+  .write {
+    width: 108px;
+    height: 72px;
+    border-bottom: 3px solid #1c2430;
+  }
+  .foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #5c6570;
+  }
+  .brand { font-weight: 800; color: #1c2430; }
+</style>
+</head>
+<body>
+  <h1>Count by 2s</h1>
+  <p class="sub">Fill in the empty boxes. Ages 5 to 7. Count by twos only.</p>
+  <div class="name"><span>Name <i class="line"></i></span><span>Date <i class="line"></i></span></div>
+  <h2>Write the missing numbers</h2>
+  <div class="row"><div class="n">2</div><div class="n">4</div><div class="blank"></div><div class="n">8</div><div class="blank"></div><div class="n">12</div></div>
+  <div class="row"><div class="blank"></div><div class="n">16</div><div class="n">18</div><div class="blank"></div><div class="n">22</div><div class="n">24</div></div>
+  <div class="row"><div class="n">10</div><div class="blank"></div><div class="n">14</div><div class="n">16</div><div class="blank"></div><div class="n">20</div></div>
+  <div class="row"><div class="n">20</div><div class="n">22</div><div class="blank"></div><div class="n">26</div><div class="n">28</div><div class="blank"></div></div>
+  <div class="row"><div class="blank"></div><div class="n">8</div><div class="blank"></div><div class="n">12</div><div class="n">14</div><div class="blank"></div></div>
+  <div class="row"><div class="n">26</div><div class="blank"></div><div class="n">30</div><div class="blank"></div><div class="n">34</div><div class="n">36</div></div>
+  <h2>Circle each number that belongs in a count by 2s</h2>
+  <div class="pick"><span>3</span><span>4</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>14</span></div>
+  <h2>Start at 40. Count on by 2s.</h2>
+  <div class="more"><div class="start">40</div><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+  <div class="foot"><div class="brand">Tallywren</div><div>Free classroom worksheet. Made with AI help.</div></div>
+</body>
+</html>
