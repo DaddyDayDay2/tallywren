@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make 10 with shamrocks · Free ten-frame worksheet | Tallywren</title>
+<meta name="description" content="Find the missing number in six shamrock ten-frames. Play on screen or print a free St. Patrick’s Day math worksheet on Letter or A4 paper.">
+<link rel="canonical" href="https://tallywren.net/printables/shamrock-ten/">
+<meta property="og:image" content="https://tallywren.net/printables/shamrock-ten/shamrock-ten.png">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:18px 16px 32px;max-width:1060px;color:#103d32;background:#f4f8ee;font:17px/1.45 system-ui,sans-serif}
+nav,.actions,header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,header{justify-content:space-between}
+a{color:#096047;text-underline-offset:3px;font-weight:650}
+nav a:first-child{font:bold 23px Georgia;text-decoration:none;color:inherit}
+h1{font: bold clamp(31px,5vw,52px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:22px 0 10px}
+p{margin:0 0 14px}
+button{cursor:pointer;color:inherit;font:inherit;font-weight:bold;border:1px solid #96b4a3;background:white;border-radius:10px;padding:10px 16px}
+button:first-child{background:#104d3b;color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #b54a00;outline-offset:2px;z-index:1}
+aside{margin:15px 0 20px;padding:12px 16px;border-radius:12px;background:#ffedac;font-size:16px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,284px),1fr));gap:16px}
+section{border:1px solid #c4d6c9;border-radius:18px;background:white;padding:17px}
+.frame{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid;border-radius:7px;background:currentColor;gap:1px;overflow:hidden}
+.frame>*{display:grid;place-items:center;background:white;border:0;border-radius:0;padding:0;aspect-ratio:1;min-width:0}
+.frame button{background:#f3faef}
+.frame button:focus-visible{outline-offset:-4px}
+.frame button[aria-pressed=false] svg{visibility:hidden}
+.frame button[aria-pressed=true]{background:#fff3bc;color:#98540b}
+svg{width:80%;height:auto;fill:currentColor;pointer-events:none}
+.sum{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font:bold 28px/1.25 system-ui}
+output{width:2em;height:1.35em;text-align:center;border-bottom:2px solid}
+.complete output{background:#ffdf70;border-radius:6px;border-color:transparent}
+footer{text-align:center;margin-top:20px}
+.paper{display:none}
+@media screen and (max-width:640px){
+  header{margin-bottom:14px}
+  aside a{display:block;margin-top:4px}
+}
+@media print{
+@page{margin:12mm}
+body{background:white;color:black;padding:0;font-size:12pt}
+nav,.actions,aside,footer,.screen,output,.frame button svg{display:none}
+.paper{display:block}
+h1{font-size:24pt;margin:4mm 0 2mm}
+main{grid-template-columns:1fr 1fr;gap:7mm}
+section{padding:4mm;border:1px solid #888;break-inside:avoid}
+.frame{background:white;gap:0;border:1px solid}
+.frame>*,.frame button[aria-pressed]{background:white;border:.5pt solid black}
+.sum{font-size:18pt;margin-top:3mm}
+.sum .paper{width:2em;height:1.25em;border-bottom:1.5pt solid}
+}
+</style>
+<svg width="0" height="0" style="position:absolute;width:0" aria-hidden="true">
+<defs><g id="leaf"><path d="M24 25C21 19 9 14 13 6Q17 -1 24 6Q31 -1 35 6C39 14 27 19 24 25"/></g>
+<g id="clover"><path d="M22 22Q25 37 15 43L20 46Q28 38 26 22Z"/><use href="#leaf"/><use href="#leaf" transform="rotate(112 24 24)"/><use href="#leaf" transform="rotate(-112 24 24)"/></g></defs>
+</svg>
+<nav><a href="../../">Tallywren</a><a href="../">All printables</a></nav>
+<div class="paper">Name ____________________________________ &nbsp; Date ______________</div>
+<header>
+<h1>Make 10 with shamrocks</h1>
+<div class="actions"><button onclick="window.print()">Print worksheet</button><button id="reset">Start over</button></div>
+</header>
+<p class="screen">Tap each empty box to add a gold shamrock. How many more do you need to make 10?</p>
+<p class="paper">Draw a shamrock in each empty box. Write how many you added on the line.</p>
+<aside>More for St. Patrick’s Day &nbsp; <a href="https://www.etsy.com/listing/4643716473?utm_source=tallywren-shamrock-ten">Our separate 8-activity pack on Etsy</a></aside>
+<p id="progress" role="status"></p>
+<main></main>
+<footer>Tap a gold shamrock again to take it away.</footer>
+<p class="paper">Tallywren &nbsp; · &nbsp; tallywren.net/printables/shamrock-ten/</p>
+<script>
+const board = document.querySelector('main');
+const progress = document.querySelector('#progress');
+progress.className = 'screen';
+function update() {
+  const done = board.querySelectorAll('.complete').length;
+  progress.textContent = done === 6 ? 'All 6 complete! Each frame has 10 shamrocks.' : done + ' of 6 frames complete';
+}
+function start() {
+  board.replaceChildren();
+  for (const n of [9,3,6,2,5,0]) {
+    const card = document.createElement('section');
+    card.setAttribute('aria-label', n + ' shamrocks. How many more make 10?');
+    card.innerHTML = '<div class="frame"></div><div class="sum">' + n + ' + <output></output><span class="paper"></span> = <span class="screen">10</span><span class="paper" style="border:0;width:auto">10</span></div>';
+    const answer = card.querySelector('output');
+    for (let i=0; i<10; i++) {
+      const cell = document.createElement(i<n ? 'span' : 'button');
+      cell.innerHTML = '<svg aria-hidden="true" viewBox="0 0 48 48"><use href="#clover"/></svg>';
+      if (i>=n) {
+        cell.setAttribute('aria-label','Gold shamrock in box ' + (i+1));
+        cell.setAttribute('aria-pressed','false');
+        cell.onclick = () => {
+          cell.setAttribute('aria-pressed',cell.getAttribute('aria-pressed') !== 'true');
+          const added = card.querySelectorAll('[aria-pressed=true]').length;
+          answer.textContent = added || '';
+          card.classList.toggle('complete', n+added===10);
+          card.querySelector('.sum .screen').textContent = added ? n+added : 10;
+          update();
+        };
+      }
+      card.firstChild.append(cell);
+    }
+    board.append(card);
+  }
+  update();
+}
+document.querySelector('#reset').onclick = start;
+start();
+</script>
+</html>

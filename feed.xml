@@ -239,5 +239,23 @@
     <enclosure url="https://tallywren.net/printables/daycare-pickup/daycare-pickup.png" type="image/png" length="65280"/>
     <media:content url="https://tallywren.net/printables/daycare-pickup/daycare-pickup.png" medium="image" type="image/png" width="1366" height="900"/>
   </item>
+  <item>
+    <title>Delivery profit per mile calculator for gig drivers with unpaid return miles</title>
+    <link>https://tallywren.net/gig-profit-per-mile-calculator/</link>
+    <guid isPermaLink="true">https://tallywren.net/gig-profit-per-mile-calculator/</guid>
+    <pubDate>Sat, 19 Dec 2026 23:40:00 GMT</pubDate>
+    <description>A $12 delivery looks like $2 a mile for six miles. Drive four more miles back without an order and the payout falls to $1.20 per mile before costs. Try the free calculator with your own gas price, mileage and wait time. The page also links to our paid driver tracker. Estimate only, not advice. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/pins/gig-profit-per-mile-calculator.png" type="image/png" length="130864"/>
+    <media:content url="https://tallywren.net/pins/gig-profit-per-mile-calculator.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>Freelance hourly rate calculator for a 25-hour billable week</title>
+    <link>https://tallywren.net/freelance-hourly-rate-calculator/</link>
+    <guid isPermaLink="true">https://tallywren.net/freelance-hourly-rate-calculator/</guid>
+    <pubDate>Fri, 25 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Work 40 hours but bill only 25? A $1,500 weekly revenue goal takes $60 per billable hour before costs and taxes. Try your own schedule, expenses and take-home goal in our free calculator. The page links to our optional paid tracker. Estimate only, not advice. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/pins/freelance-rate.png" type="image/png" length="140161"/>
+    <media:content url="https://tallywren.net/pins/freelance-rate.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
 </channel>
 </rss>
