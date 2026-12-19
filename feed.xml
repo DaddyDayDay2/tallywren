@@ -221,5 +221,14 @@
     <enclosure url="https://tallywren.net/pins/gopuff-driver-tax-calculator.png" type="image/png" length="116215"/>
     <media:content url="https://tallywren.net/pins/gopuff-driver-tax-calculator.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
+  <item>
+    <title>Free printable daily business mileage log</title>
+    <link>https://tallywren.net/printables/mileage-log/</link>
+    <guid isPermaLink="true">https://tallywren.net/printables/mileage-log/</guid>
+    <pubDate>Sat, 19 Dec 2026 23:18:00 GMT</pubDate>
+    <description>Keep a blank sheet in the car for ten trips. Write down the date, destination, business purpose and odometer readings. Print the free PDF without signing up. An optional weekly log is available on Etsy. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/printables/mileage-log/mileage-log.png" type="image/png" length="24004"/>
+    <media:content url="https://tallywren.net/printables/mileage-log/mileage-log.png" medium="image" type="image/png" width="816" height="1056"/>
+  </item>
 </channel>
 </rss>

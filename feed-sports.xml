@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>Tallywren sports printables</title>
+  <link>https://tallywren.net/printables/</link>
+  <description>Printable activities from Tallywren.</description>
+  <language>en-us</language>
+<item>
+    <title>Free 8-player pickleball schedule for two courts</title>
+    <link>https://tallywren.net/printables/pickleball-8-players/</link>
+    <guid isPermaLink="true">https://tallywren.net/printables/pickleball-8-players/</guid>
+    <pubDate>Sat, 19 Dec 2026 23:18:00 GMT</pubDate>
+    <description>Print one page for seven rounds of doubles. Assign eight numbers, switch partners each round and write down all 14 scores. The free sheet links to our optional $8 spreadsheet for automatic standings. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/printables/pickleball-8-players/pickleball-8-players.png" type="image/png" length="163736"/>
+    <media:content url="https://tallywren.net/printables/pickleball-8-players/pickleball-8-players.png" medium="image" type="image/png" width="1632" height="2112"/>
+  </item>
+</channel>
+</rss>
