@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free fridge and freezer temperature log (printable, one month) | Tallywren</title>
+<meta name="description" content="A free one-page monthly temperature log for one fridge or freezer. AM and PM readings, your own limit, out-of-range readings flagged, and a corrective action column. Fill it on screen or print it blank.">
+<link rel="canonical" href="https://tallywren.net/printables/fridge-temp-log/">
+<meta property="og:title" content="Free fridge and freezer temperature log (printable, one month)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/fridge-temp-log/">
+<meta property="og:image" content="https://tallywren.net/printables/fridge-temp-log/fridge-temp-log.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#153f36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,94%);margin:24px auto 40px}
+header,.sum,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #abbdb4;padding-bottom:12px}
+a{color:inherit;text-underline-offset:4px;font-weight:650}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+header span,small{font-size:14px}
+h1,h2{font:normal clamp(34px,5vw,52px)/1.1 Georgia,serif;margin:26px 0 8px;letter-spacing:-.025em}
+h2{font-size:26px;margin:0}
+p{margin:6px 0}
+section{margin:22px 0;background:white;border-radius:16px;border:1px solid #c8d1cb;overflow:hidden}
+.bar{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 22px;padding:18px 24px;align-items:center}
+.bar label{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}
+#unit{width:11em}#limit{width:5em}
+button,input,select{font:inherit;border:1px solid #849d93;min-height:40px;border-radius:7px;color:inherit;background:white;padding:5px 8px}
+button{font-weight:650;cursor:pointer;padding-inline:16px;min-height:44px}
+button:hover{background:#e1efe9}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2675b3;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-top:1px solid #e3e9e5;padding:3px 8px;text-align:left}
+thead th{background:#edf3ee;font-size:14px;padding-block:9px}
+tbody th{font-weight:650;width:4.5em}
+td input{width:100%;min-width:0;min-height:34px}
+td.t{width:8.5em}td.i{width:5.5em}
+td.hot input{border:2px solid #ae351d;background:#fbeeea}
+.paper{display:none}
+.sum{background:#153f36;color:white;padding:16px 24px}
+.sum strong{font-size:20px}
+.sum button{background:#f4c65a;color:#153f36;border-color:transparent}
+.sum button:hover{background:#ffdc82}
+.sum .btns{display:flex;gap:10px;flex-wrap:wrap}
+.sum .ghost{background:transparent;color:white;border:1px solid #9fbcb1}
+.sum .ghost:hover{background:#1f5246}
+.note{padding:12px 24px;font-size:14px;border-top:1px solid #dae2de}
+aside{background:#f5ebd1;border-radius:12px;padding:18px 24px}
+footer{margin-top:18px;font-size:14px}
+@media screen and (max-width:790px){
+main{width:92%;margin-top:14px}
+.bar{grid-template-columns:1fr;padding:16px}
+.bar label{justify-content:space-between}
+.bar label input,.bar label select{width:58%!important}
+th,td{padding:3px 4px}
+thead th{font-size:12px}
+td.t{width:auto}
+td.i,th.i,td.c,th.c{display:none}
+.sum,.note,aside{padding:16px}
+.sum .btns,.sum button{width:100%}
+}
+@page{size:letter;margin:.4in}
+@media print{
+body{color:#111;background:white;font:9pt Arial,sans-serif}
+main{margin:0;width:100%}
+header span,button,aside,.intro,#statusbar,select{display:none}
+header a{font-size:13pt}
+h1{font-size:17pt;margin:3pt 0}
+section{border:1.5px solid #222;border-radius:0;margin:0}
+.bar{padding:5pt 8pt;gap:4pt 20pt}
+.bar input{border:0;border-bottom:1px solid #555;border-radius:0;min-height:0;height:14pt;padding:0 2pt}
+.bar .paper{display:inline-block;border-bottom:1px solid #555;min-width:7em}
+th,td{border:1px solid #999;padding:0 4pt;height:17.6pt}
+thead th{background:#e8e8e8;padding:2pt 4pt;font-size:8.5pt}
+td input{border:0;min-height:0;height:15pt;padding:0;background:none!important}
+td.hot input{font-weight:700;text-decoration:underline}
+input:placeholder-shown{color:transparent}
+input::placeholder{color:transparent}
+.note{padding:4pt 8pt;font-size:8pt}
+footer{font-size:7.5pt;margin-top:4pt}
+.blank input{color:transparent}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable</span></header>
+<h1>Fridge and freezer temperature log</h1>
+<p class="intro">One unit, one month, AM and PM readings on a single page. Type readings on screen and anything warmer than your limit is flagged, or print a blank sheet for the fridge door.</p>
+<p class="intro"><small>Temperatures in °F. Nothing you type is saved or sent anywhere.</small></p>
+<form id="f" autocomplete="off" onsubmit="return false">
+<section aria-label="Monthly temperature log">
+<div class="bar">
+<label>Unit <input id="unit" maxlength="24" placeholder="e.g. Walk-in cooler"></label>
+<label>Month <input id="month" maxlength="16" placeholder="e.g. January 2027"></label>
+<label>Type <select id="type"><option value="41">Fridge / cooler</option><option value="0">Freezer</option></select><span class="paper">Fridge / Freezer</span></label>
+<label>Max °F <input id="limit" type="number" step="1" value="41"></label>
+</div>
+<table>
+<thead><tr><th>Day</th><th class="t">AM °F</th><th class="i">Init.</th><th class="t">PM °F</th><th class="i">Init.</th><th class="c">Corrective action</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="note">Write what you did if a reading is over the limit (adjusted the thermostat, moved food, called for service) and recheck. Your state or local health code and your own food safety plan set the limits; the 41°F default is the FDA Food Code cold-holding limit.</p>
+<div class="sum" id="statusbar"><div><strong id="status" aria-live="polite"></strong><div id="detail" aria-live="polite"></div></div><div class="btns"><button class="ghost" type="button" id="blank">Print blank sheet</button><button type="button" id="print">Print this month</button></div></div>
+</section>
+</form>
+<aside>
+<div><h2>Logging more than one fridge?</h2><p>Our 110-page printable set adds hot and cold holding, two-stage cooling, receiving and thermometer calibration logs.</p></div>
+<a href="https://www.etsy.com/listing/4644407474?utm_source=tallywren-fridge-temp-log">See the $4.99 food temperature log set on Etsy →</a>
+</aside>
+<footer>Record-keeping form, not food safety, legal or compliance advice. Your health code comes first. Created with AI assistance.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),rows=$('#rows');
+for(let d=1;d<=31;d++){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<th>'+d+'</th><td class="t"><input type="number" step="0.1" inputmode="decimal" placeholder="—" aria-label="Day '+d+' AM temperature"></td><td class="i"><input maxlength="4" aria-label="Day '+d+' AM initials"></td><td class="t"><input type="number" step="0.1" inputmode="decimal" placeholder="—" aria-label="Day '+d+' PM temperature"></td><td class="i"><input maxlength="4" aria-label="Day '+d+' PM initials"></td><td class="c"><input maxlength="60" aria-label="Day '+d+' corrective action"></td>';
+  rows.append(tr);
+}
+$('#type').addEventListener('change',()=>{$('#limit').value=$('#type').value;update()});
+function update(){
+  $('.paper').textContent=document.body.classList.contains('blank')?'Fridge / Freezer':$('#type').selectedOptions[0].text;
+  const lim=parseFloat($('#limit').value);let n=0,hot=[];
+  rows.querySelectorAll('td.t').forEach((td,i)=>{
+    const v=td.firstChild.value;const over=v!==''&&!isNaN(lim)&&parseFloat(v)>lim;
+    td.classList.toggle('hot',over);
+    if(v!=='')n++;
+    if(over)hot.push('Day '+(Math.floor(i/2)+1)+(i%2?' PM':' AM')+' '+v+'°F');
+  });
+  $('#status').textContent=!Number.isFinite(lim)?'Enter a maximum temperature to check readings.':hot.length?hot.length+' reading'+(hot.length>1?'s':'')+' over '+lim+'°F':n+' reading'+(n===1?'':'s')+' logged, none over the limit';
+  $('#detail').textContent=hot.length?hot.join('; ')+'. Note the corrective action and recheck.':'';
+}
+document.addEventListener('input',update);
+update();
+$('#print').onclick=()=>window.print();
+$('#blank').onclick=()=>{
+  const saved=[...document.querySelectorAll('#f input')].map(i=>[i,i.value]);
+  document.body.classList.add('blank');
+  saved.forEach(([i])=>i.value='');update();
+  window.print();
+  document.body.classList.remove('blank');
+  saved.forEach(([i,v])=>i.value=v);update();
+};
+</script>
+</body>
+</html>

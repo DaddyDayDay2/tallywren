@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printable rent payment ledger for one unit | Tallywren</title>
+<meta name="description" content="Track 12 months of rent due, payments and differences for one rental unit. Print a blank ledger or total your entries in your browser.">
+<link rel="canonical" href="https://tallywren.net/printables/rent-ledger/">
+<meta property="og:image" content="https://tallywren.net/printables/rent-ledger/rent-ledger.png">
+<meta property="og:title" content="Free printable rent payment ledger">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#203956;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:22px auto}
+header,.bar,aside,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:1px solid #bbcfc9}
+a{color:#075f53;font-weight:700;text-underline-offset:4px}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+h1,h2{font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:24px 0 10px}
+h2{font-size:24px;margin:0}
+p{margin:5px 0}
+section{background:white;border:1px solid #b8cac6;border-radius:14px;overflow:hidden;margin:18px 0}
+button,input{font:inherit;border:1px solid #95a7af;border-radius:6px;min-height:42px;color:inherit;background:white;padding:6px 9px}
+input{width:100%;min-width:0;font-variant-numeric:tabular-nums}
+button{font-weight:bold;cursor:pointer;padding-inline:16px}
+#print{background:#087565;color:white;border-color:transparent}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #2782b3;outline-offset:1px}
+.bar,aside{padding:16px 20px}
+.bar label{display:flex;align-items:center;gap:10px;font-weight:600}
+#unit{width:135px}
+#year{width:85px}
+.line{display:grid;grid-template-columns:.6fr 1fr 1fr 1.1fr 1.15fr 1.1fr;align-items:center;gap:12px;padding:7px 20px;border-top:1px solid #d6e0e3}
+.line label{min-width:0}
+.line label span,.paper{display:none}
+.head,#totals{font-weight:bold;background:#203956;color:white;padding-block:12px}
+.line>:last-child{text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}
+#totals{background:#e1f1ec;color:#104439;font-variant-numeric:tabular-nums}
+#totals b:nth-child(4){grid-column:6}
+aside{background:#e0eee9;border-radius:12px}
+footer,header span{font-size:14px}
+footer{margin-top:16px}
+#error{color:#923720;font-weight:bold}
+#error:not(:empty){padding:12px 20px}
+[aria-invalid=true]{border:2px solid #a13a1a}
+@media screen and (max-width:860px){
+main{width:92%}
+.bar,aside{padding:14px}
+.actions{width:100%}
+button{flex:auto}
+.head{display:none}
+.line:not(.head){grid-template-columns:1fr 1fr;padding:14px;gap:8px}
+.line label span,#totals span{display:block;font-size:14px;font-weight:500}
+.line strong{grid-column:1/-1}
+.line output{grid-column:1/-1}
+.line output:before{content:"Difference  ";font-weight:400}
+#totals b:nth-child(4){grid-column:auto;text-align:left}
+#totals b{overflow-wrap:anywhere}
+}
+@media screen and (min-width:861px){#totals span{display:none}}
+@page{margin:.45in}
+@media print{
+body{background:white;color:#111;font:10pt Arial,sans-serif}
+main{width:100%;margin:0}
+header span,.actions,input,aside,.screen,#error,#totals span{display:none}
+.paper,.line label .paper{display:block}
+header a{font-size:16pt;color:black}
+h1{font-size:24pt;margin:14pt 0}
+section{border:1px solid #444;border-radius:0}
+.bar{padding:10pt;justify-content:start;gap:50pt}
+.line{grid-template-columns:.65fr 1fr 1fr 1fr 1.15fr 1.15fr;gap:0;padding:0;align-items:stretch;border-color:#888}
+.head,#totals{color:black;background:white;padding:0}
+.line>*{display:flex;align-items:center;justify-content:center;text-align:center;min-height:35pt;padding:3px;overflow-wrap:anywhere}
+.line>*+*{border-left:1px solid #888}
+#totals b:nth-child(4){grid-column:6}
+footer{font-size:9pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable · 12 months</span></header>
+<h1>Rent payment ledger</h1>
+<p class="screen">Use one sheet per unit. For split payments, enter the monthly total and the latest payment date.</p>
+<p>Difference = rent due − paid. A negative amount means payments exceeded rent for that month.</p>
+<p class="screen">Blank amounts count as zero. Use a short unit code and receipt reference. Leave out names and bank details.</p>
+<section aria-label="Rent ledger">
+<div class="bar">
+<label>Unit <input id="unit" maxlength="10" autocomplete="off" placeholder="e.g. B2"><span class="paper"></span></label>
+<label>Year <input id="year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off"><span class="paper"></span></label>
+<div class="actions"><button id="blank">Print blank</button><button id="print">Print entries</button></div>
+</div>
+<div class="line head" aria-hidden="true"><span>Month</span><span>Rent due ($)</span><span>Paid ($)</span><span>Date paid</span><span>Reference</span><span>Difference</span></div>
+<div id="rows"></div>
+<div id="totals" class="line"><b>Total</b><b><span>Rent due</span><output></output></b><b><span>Paid</span><output></output></b><b><span>Difference</span><output></output></b></div>
+<div role="alert" id="error"></div>
+</section>
+<aside><div><h2>Managing more than one unit?</h2><p>Our landlord spreadsheet tracks rent and expenses across up to 10 properties.</p></div>
+<a href="https://www.etsy.com/listing/4644412031?utm_source=tallywren-rent-ledger" rel="noreferrer" target="_blank">View the paid tracker on Etsy →</a></aside>
+<footer><span class="screen">Entries stay in this tab and clear on reload. </span>For record keeping only. Created with AI assistance.</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const money=cents=>(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const labels=['Rent due ($)','Paid ($)','Date paid','Reference'];
+get('year').value=new Date().getFullYear();
+for(const month of 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')){
+  const row=document.createElement('div');
+  row.className='line';
+  row.innerHTML='<strong>'+month+'</strong>'+labels.map((label,i)=>
+    '<label><span>'+label+'</span><input autocomplete="off" aria-label="'+month+' '+label+'" '+
+    (i<2?'inputmode="decimal" maxlength="12"':i===2?'type="date"':'maxlength="12" spellcheck="false"')+
+    '><span class="paper"></span></label>').join('')+'<output></output>';
+  get('rows').append(row);
+}
+function render(blank=false){
+  let due=0,paid=0,invalid=false;
+  for(const input of document.querySelectorAll('input')){
+    input.nextElementSibling.textContent=blank||!input.value?(input.closest('.bar')?'____________':''):input.value;
+    input.removeAttribute('aria-invalid');
+    if(!input.validity.valid){invalid=true;input.setAttribute('aria-invalid','true')}
+  }
+  for(const row of get('rows').children){
+    const [d,p]=Array.from(row.querySelectorAll('input[inputmode=decimal]'),input=>{
+      const value=input.value.trim();
+      if(!value)return 0;
+      if(!/^(?:\d{1,7}(?:\.\d{0,2})?|\.\d{1,2})$/.test(value)){
+        invalid=true;input.setAttribute('aria-invalid','true');return NaN;
+      }
+      return Math.round(Number(value)*100);
+    });
+    due+=d;paid+=p;
+    const used=Array.from(row.querySelectorAll('input[inputmode=decimal]')).some(x=>x.value.trim());
+    row.querySelector('output').textContent=blank?'':!used?'—':Number.isFinite(d-p)?money(d-p):'Check';
+  }
+  document.querySelectorAll('#totals output').forEach((el,i)=>el.textContent=blank?'':invalid?'—':money([due,paid,due-paid][i]));
+  get('error').textContent=invalid?'Check highlighted fields. Use a four-digit year, complete dates and amounts from 0 to 9999999.99 without commas or currency symbols.':'';
+}
+document.addEventListener('input',()=>render());
+get('blank').onclick=()=>{render(true);window.print()};
+get('print').onclick=()=>{
+  const bad=document.querySelector('[aria-invalid=true]');
+  if(bad){bad.focus();return}
+  window.print();
+};
+window.addEventListener('afterprint',()=>render());
+render();
+</script>
+</body>
+</html>

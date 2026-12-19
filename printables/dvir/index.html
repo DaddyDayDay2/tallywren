@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free DVIR form: driver vehicle inspection report (printable) | Tallywren</title>
+<meta name="description" content="A free one-page driver vehicle inspection report for pre-trip or post-trip checks. Truck and trailer items, remarks, driver signature and repair certification. Fill it on screen or print it blank.">
+<link rel="canonical" href="https://tallywren.net/printables/dvir/">
+<meta property="og:title" content="Free DVIR form: driver vehicle inspection report (printable)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/dvir/">
+<meta property="og:image" content="https://tallywren.net/printables/dvir/dvir.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#153f36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,94%);margin:24px auto 40px}
+header,.sum,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #abbdb4;padding-bottom:12px}
+a{color:inherit;text-underline-offset:4px;font-weight:650}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+header span,small{font-size:14px}
+h1,h2{font:normal clamp(34px,5vw,52px)/1.1 Georgia,serif;margin:26px 0 8px;letter-spacing:-.025em}
+h2{font-size:26px;margin:0}
+p{margin:6px 0}
+section{margin:22px 0;background:white;border-radius:16px;border:1px solid #c8d1cb;overflow:hidden}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;padding:18px 24px}
+.bar label,.bar fieldset{display:flex;align-items:center;gap:10px;font-weight:650;min-width:0}
+.bar input[type=text],.bar input[type=date],.bar input[type=time]{flex:1;min-width:0}
+fieldset{border:0;margin:0;padding:0}
+fieldset label{font-weight:650;display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+button,input{font:inherit;border:1px solid #849d93;min-height:44px;border-radius:7px;color:inherit;background:white;padding:7px 10px}
+button{font-weight:650;cursor:pointer;padding-inline:16px}
+button:hover{background:#e1efe9}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2675b3;outline-offset:2px}
+input[type=checkbox]{appearance:none;width:24px;height:24px;min-height:0;padding:0;border:2px solid #6c867c;border-radius:4px;margin:0;cursor:pointer;display:inline-grid;place-content:center;flex:none;color:#153f36}
+input[type=checkbox]:checked::after{content:"";width:12px;height:12px;background:currentColor;border-radius:2px}
+.def:checked{color:#b0361d;border-color:#b0361d}
+.hint{padding:10px 24px;border-top:1px solid #dae2de;font-size:14px;background:#fbfcfb}
+.lists{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dae2de}
+.list+.list{border-left:1px solid #dae2de}
+.item,.lh{display:flex;align-items:center;gap:12px;padding:7px 24px;border-top:1px solid #edf1ee;cursor:pointer}
+.lh{background:#edf3ee;font-size:14px;font-weight:700;border-top:0;padding-block:10px;cursor:default}
+.item.bad{background:#fbeeea}
+.dot{color:#5b7069;font-size:12px;width:10px}
+.notes{padding:14px 24px;border-top:1px solid #dae2de}
+.notes label{font-weight:650;display:block;margin-bottom:6px}
+textarea{width:100%;font:inherit;min-height:72px;border:1px solid #849d93;border-radius:7px;padding:8px 10px;color:inherit}
+.paperlines,.typed,.sign{display:none}
+.sum{background:#153f36;color:white;padding:18px 24px}
+.sum strong{font-size:20px}
+.sum button{background:#f4c65a;color:#153f36;border-color:transparent}
+.sum button:hover{background:#ffdc82}
+.sum .btns{display:flex;gap:10px;flex-wrap:wrap}
+.sum .ghost{background:transparent;color:white;border:1px solid #9fbcb1}
+.sum .ghost:hover{background:#1f5246}
+aside{background:#f5ebd1;border-radius:12px;padding:18px 24px}
+footer{margin-top:18px;font-size:14px}
+@media screen and (max-width:790px){
+main{width:92%;margin-top:14px}
+.bar{grid-template-columns:1fr;padding:16px}
+.bar label{justify-content:space-between}
+.bar input[type=text],.bar input[type=date],.bar input[type=time]{flex:0 0 58%}
+.lists{grid-template-columns:1fr}
+.list+.list{border-left:0;border-top:1px solid #dae2de}
+.item,.lh,.hint{padding-inline:16px}
+.notes,.sum,aside{padding:16px}
+.sum .btns,.sum button{width:100%}
+}
+.rep{display:none}
+.verdict{padding:14px 24px;border-top:1px solid #dae2de;display:flex;gap:10px 28px;flex-wrap:wrap}
+.verdict label{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+@page{size:letter;margin:.45in}
+@media print{
+body{color:#111;background:white;font:10pt Arial,sans-serif}
+main{margin:0;width:100%}
+header span,button,aside,.intro,textarea,.sum .btns,#statusbar{display:none}
+header a{font-size:14pt}
+h1{font-size:18pt;margin:4pt 0 4pt}
+section{border:1.5px solid #222;border-radius:0;margin:0}
+.bar{padding:7pt 10pt;gap:5pt 16pt}
+.bar input[type=text],.bar input[type=date],.bar input[type=time]{border:0;border-bottom:1px solid #555;border-radius:0;min-height:0;padding:0 2pt;height:16pt}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{display:none}
+input:invalid,.blank input[type=date],.blank input[type=time]{color:transparent}
+.hint{padding:4pt 10pt;font-size:8.5pt;background:white}
+.item,.lh{padding:2pt 10pt;gap:8pt}
+.lh{background:#e8e8e8}
+.item.bad{background:none}
+input[type=checkbox]{width:12pt;height:12pt;border:1.2px solid #333;color:#111!important}
+input[type=checkbox]:checked::after{width:6.5pt;height:6.5pt}
+.notes{padding:5pt 10pt}
+.paperlines{display:block;border-bottom:1px solid #777;height:15pt}
+.notes .typed{display:block;white-space:pre-wrap}
+.blank .notes .typed{display:none}
+.notes .typed:not(:empty)+.paperlines{display:none}
+.verdict{padding:4pt 10pt;border-top:1px solid #777}
+.sign{display:flex;gap:18pt;padding:2pt 10pt 6pt}
+.sign span{flex:1;border-bottom:1px solid #555;padding-top:14pt;font-size:9pt}
+.sign span.d{flex:0 0 26%}
+.rep{display:block!important;padding:6pt 10pt 0;border-top:1.5px solid #222;font-weight:700}
+footer{font-size:8pt;margin-top:6pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable</span></header>
+<h1>Driver vehicle inspection report (DVIR)</h1>
+<p class="intro">A one-page pre-trip or post-trip report for a truck or tractor and trailer. Tick only the items that are defective, then print it, or print a blank sheet for the cab.</p>
+<p class="intro"><small>Nothing you type is saved or sent anywhere.</small></p>
+<form id="f" autocomplete="off" onsubmit="return false">
+<section aria-label="Driver vehicle inspection report">
+<div class="bar">
+<fieldset><label><input type="checkbox" name="trip">Pre-trip</label><label><input type="checkbox" name="trip">Post-trip</label></fieldset>
+<label>Date <input type="date" required></label>
+<label>Carrier <input type="text" maxlength="40"></label>
+<label>Time <input type="time" required></label>
+<label>Location <input type="text" maxlength="40"></label>
+<label>Odometer <input type="text" maxlength="12" inputmode="numeric"></label>
+<label>Truck / tractor no. <input type="text" maxlength="16"></label>
+<label>Trailer no.(s) <input type="text" maxlength="30"></label>
+</div>
+<p class="hint">Tick the box only if the item is DEFECTIVE. Leave items your vehicle does not have blank.</p>
+<div class="lists">
+<div class="list" id="truck"><div class="lh">TRUCK / TRACTOR</div></div>
+<div class="list" id="trailer"><div class="lh">TRAILER(S)</div></div>
+</div>
+<div class="verdict"><label><input type="checkbox" id="ok">Condition of the above vehicle is satisfactory</label><label><input type="checkbox" id="bad">Defects found (describe below)</label></div>
+<div class="notes"><label for="notes">Remarks</label><textarea id="notes"></textarea><div class="typed" id="notesP"></div><div class="paperlines"></div><div class="paperlines"></div><div class="paperlines"></div></div>
+<div class="sign"><span>Driver signature</span><span class="d">Date</span></div>
+<div class="rep">Repair certification &nbsp;&nbsp; <span style="font-weight:400"><input type="checkbox"> Above defects corrected &nbsp;&nbsp; <input type="checkbox"> Not needed for safe operation</span></div>
+<div class="sign"><span>Mechanic / carrier signature</span><span class="d">Date</span></div>
+<div class="sign"><span>Next driver reviewed</span><span class="d">Date</span></div>
+<div class="sum" id="statusbar"><div><strong id="status" aria-live="polite"></strong><div id="detail" aria-live="polite"></div></div><div class="btns"><button class="ghost" type="button" id="blank">Print blank sheet</button><button type="button" id="print">Print this report</button></div></div>
+</section>
+</form>
+<aside>
+<div><h2>Need a book of these?</h2><p>Our printable DVIR book has 160 reports plus a vehicle register, a defect and repair summary and a one-page guide to the rules.</p></div>
+<a href="https://www.etsy.com/listing/4644407558?utm_source=tallywren-dvir">See the $4.99 DVIR book on Etsy →</a>
+</aside>
+<footer>Record-keeping form, not compliance or legal advice. Follow your carrier's own procedures. Created with AI assistance.</footer>
+</main>
+<script>
+const T=[['Service brakes',1],['Parking brake',1],['Steering mechanism',1],['Lights and reflectors',1],['Tires',1],['Horn',1],['Windshield wipers',1],['Rear-vision mirrors',1],['Coupling devices',1],['Wheels and rims',1],['Emergency equipment',1],['Air lines and compressor'],['Engine / fluid levels'],['Exhaust'],['Fuel tank and cap'],['Suspension and frame'],['Windshield and windows'],['Fifth wheel']];
+const R=[['Trailer brake connections',1],['Brakes',1],['Lights and reflectors',1],['Tires',1],['Wheels and rims',1],['Coupling (kingpin, apron)',1],['Landing gear'],['Doors and hinges'],['Suspension and frame'],['Tarp / straps / load'],['Reefer unit']];
+for(const [id,list,pre] of [['truck',T,'Truck'],['trailer',R,'Trailer']]){
+  const box=document.getElementById(id);
+  for(const [name,reg] of list){
+    const l=document.createElement('label');
+    l.className='item';
+    l.innerHTML='<input type="checkbox" class="def" aria-label="'+pre+': '+name+' defective"><span>'+name+'</span>';
+    box.append(l);
+  }
+}
+const $=s=>document.querySelector(s);
+function update(){
+  const bad=[...document.querySelectorAll('.item')].filter(l=>{const c=l.querySelector('input').checked;l.classList.toggle('bad',c);return c}).map(l=>l.closest('.list').id==='truck'?'Truck: '+l.lastChild.textContent:'Trailer: '+l.lastChild.textContent);
+  if(bad.length){$('#bad').checked=true;$('#ok').checked=false}
+  $('#status').textContent=bad.length?bad.length+' defect'+(bad.length>1?'s':'')+' ticked':'No defects ticked';
+  $('#detail').textContent=bad.length?bad.join('; '):'Tick "satisfactory" if the whole vehicle passed.';
+  $('#notesP').textContent=$('#notes').value;
+}
+$('#ok').addEventListener('change',()=>{if($('#ok').checked)$('#bad').checked=false});
+$('#bad').addEventListener('change',()=>{if($('#bad').checked)$('#ok').checked=false});
+document.addEventListener('input',update);document.addEventListener('change',update);
+update();
+$('#print').onclick=()=>window.print();
+$('#blank').onclick=()=>{
+  const saved=[...document.querySelectorAll('#f input')].map(i=>[i,i.type==='checkbox'?i.checked:i.value]);
+  document.body.classList.add('blank');
+  saved.forEach(([i])=>{if(i.type==='checkbox')i.checked=false;else i.value=''});
+  window.print();
+  document.body.classList.remove('blank');
+  saved.forEach(([i,v])=>{if(i.type==='checkbox')i.checked=v;else i.value=v});
+  update();
+};
+</script>
+</body>
+</html>
