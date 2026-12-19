@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>Tallywren household records</title>
+  <link>https://tallywren.net/printables/</link>
+  <description>Printable activities from Tallywren.</description>
+  <language>en-us</language>
+<item>
+    <title>Weekly nanny timesheet with break deductions</title>
+    <link>https://tallywren.net/printables/nanny-hours/</link>
+    <guid isPermaLink="true">https://tallywren.net/printables/nanny-hours/</guid>
+    <pubDate>Sat, 19 Dec 2026 23:18:00 GMT</pubDate>
+    <description>Enter start and end times and unpaid breaks for seven days. Print a blank or completed timesheet. A paid payroll log is optional. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/printables/nanny-hours/nanny-hours.png" type="image/png" length="179279"/>
+    <media:content url="https://tallywren.net/printables/nanny-hours/nanny-hours.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+</channel>
+</rss>

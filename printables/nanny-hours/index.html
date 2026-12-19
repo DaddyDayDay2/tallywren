@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free weekly nanny timesheet and hours calculator | Tallywren</title>
+<meta name="description" content="Add up seven days of nanny hours with unpaid breaks. Print a blank weekly timesheet or your completed hours on one page.">
+<link rel="canonical" href="https://tallywren.net/printables/nanny-hours/">
+<meta property="og:title" content="Free weekly nanny timesheet and hours calculator">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/nanny-hours/">
+<meta property="og:image" content="https://tallywren.net/printables/nanny-hours/nanny-hours.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#153f36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,94%);margin:24px auto 40px}
+header,.bar,.sum,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #abbdb4;padding-bottom:12px}
+a{color:inherit;text-underline-offset:4px;font-weight:650}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+header span,small{font-size:14px}
+h1,h2{font:normal clamp(34px,5vw,52px)/1.1 Georgia,serif;margin:26px 0 8px;letter-spacing:-.025em}
+h2{font-size:26px;margin:0}
+p{margin:6px 0}
+section{margin:22px 0;background:white;border-radius:16px;border:1px solid #c8d1cb;overflow:hidden}
+.bar,.sum,aside{padding:18px 24px}
+.bar label{display:flex;align-items:center;gap:12px;font-weight:650}
+button,input{font:inherit;border:1px solid #849d93;min-height:44px;border-radius:7px;color:inherit;background:white;padding:7px 10px}
+button{font-weight:650;cursor:pointer;padding-inline:16px}
+button:hover{background:#e1efe9}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2675b3;outline-offset:2px}
+.sum{background:#153f36;color:white}
+.sum button{background:#f4c65a;color:#153f36;border-color:transparent}
+.sum button:hover{background:#ffdc82}
+output{font-size:23px;font-weight:700;margin-left:12px}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr .8fr;align-items:center;gap:8px 18px;padding:9px 24px;border-top:1px solid #dae2de}
+.head{font-size:14px;background:#edf3ee;font-weight:650;padding-block:12px}
+.row input{width:100%;min-width:0}
+.row label{min-width:0}
+.row label span,.paper,.blankText{display:none}
+b,.head div:last-child{text-align:right}
+b,output{font-variant-numeric:tabular-nums}
+.error{grid-column:1/-1;color:#922f16;font-weight:600;font-size:14px}
+.error:empty{display:none}
+[aria-invalid=true]{border:2px solid #ae351d}
+aside{background:#f5ebd1;border-radius:12px}
+footer{margin-top:18px;font-size:14px}
+@media screen and (max-width:790px){
+main{width:92%;margin-top:14px}
+.bar,.sum,aside{padding:16px;gap:12px}
+.bar label{justify-content:space-between;width:100%}
+button{width:100%}
+.head{display:none}
+.row:not(.head){padding:16px;grid-template-columns:1fr 1fr;gap:10px}
+.row label span{display:block;font-size:14px;margin-bottom:4px}
+strong{grid-column:1/-1}
+b{align-self:end;line-height:44px}
+.row input{padding:6px;font-size:16px}
+.sum div{display:flex;justify-content:space-between;align-items:center;width:100%}
+output{font-size:19px}
+}
+@page{margin:.5in}
+@media print{
+body{color:#111;background:white;font:11pt Arial,sans-serif}
+main{margin:0;width:100%}
+header span,button,input,aside,.intro,.error,.bar label,.blank b,.blank strong,.blank output{display:none}
+header a{font-size:16pt}
+h1{font-size:28pt}
+section{border:1px solid #555;border-radius:0}
+.row{grid-template-columns:1.15fr 1fr 1fr 1fr .9fr;gap:0;padding:0;border-color:#777}
+.row>*:not(.error){padding:8px 4px;min-height:58pt;display:flex;align-items:center;justify-content:center;text-align:center}
+.row>*+*{border-left:1px solid #999}
+.head>*{min-height:38pt!important}
+.row .blankText{display:none}
+.row .paper,.bar .paper{display:block}
+.blank .row .blankText{display:flex}
+.blank .row strong,.blank .row b,.blank .row .paper{display:none}
+.sum,.bar{color:#111;background:white;border-top:1px solid #555;padding:14pt}
+.sum div{width:100%}
+output{float:right;font-size:14pt}
+footer{font-size:10pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable</span></header>
+<h1>Weekly nanny timesheet</h1>
+<p class="intro">Choose the first day of your week. Enter one shift per day and leave days off empty.</p>
+<p class="intro"><small>Use same-day shifts only. For example, 8:15 AM to 4:45 PM with a 30-minute break counts as 8 hours.</small></p>
+<section aria-label="Weekly hours">
+<div class="bar">
+<label>Week of <input type="date" id="week"></label>
+<span class="paper" id="range"></span>
+<button id="blank">Print blank sheet</button>
+</div>
+<div class="row head" aria-hidden="true"><div>Date</div><div>Start</div><div>End</div><div>Unpaid break (min)</div><div>Hours</div></div>
+<div id="days"></div>
+<div class="sum"><div>Weekly total <output id="total" aria-live="polite"></output></div><button id="print">Print this week</button></div>
+</section>
+<aside>
+<div><h2>Keeping records across weeks?</h2><p>Track hours and payments together in our nanny payroll log.</p></div>
+<a href="https://www.etsy.com/listing/4644404666?utm_source=tallywren-nanny-hours">View the paid log on Etsy →</a>
+</aside>
+<footer>Estimates only. Entries stay in this tab and clear on reload. Created with AI assistance.</footer>
+</main>
+<script>
+const week = document.querySelector('#week'), days = document.querySelector('#days');
+const total = document.querySelector('#total'), range = document.querySelector('#range');
+const today = new Date();
+today.setDate(today.getDate() - (today.getDay()+6)%7);
+week.valueAsDate = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+const fields = ['Start','End','Unpaid break (min)'];
+for (let i=0; i<7; i++) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = '<strong></strong><span class="blankText">____ / ____</span>' +
+    fields.map((name,j)=>'<label><span>'+name+'</span><input autocomplete="off" aria-describedby="err'+i+'" '+
+      (j===2?'type="number" min="0" step="1" placeholder="0"':'type="time"')+'><span class="paper"></span></label>').join('')+
+    '<b></b><span class="blankText"></span><div class="error" id="err'+i+'"></div>';
+  days.append(row);
+}
+const duration = mins => Math.floor(mins/60)+'h '+String(mins%60).padStart(2,'0')+'m';
+function update(){
+  let minutes=0, invalid=false;
+  const date=week.valueAsDate;
+  week.setCustomValidity(date?'':'Choose a week start date.');
+  range.textContent='Week of '+(date?date.toLocaleDateString('en-US',{timeZone:'UTC'}):'__________');
+  for(const [i,row] of Array.from(days.children).entries()){
+    const day=date?date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric', timeZone:'UTC'}):'Day '+(i+1);
+    if(date)date.setUTCDate(date.getUTCDate()+1);
+    row.querySelector('strong').textContent=day;
+    const inputs=Array.from(row.querySelectorAll('input'));
+    const [start,end,pause]=inputs;
+    inputs.forEach((input,j)=>{
+      input.setAttribute('aria-label',day+' '+fields[j]);
+      input.removeAttribute('aria-invalid');
+      input.nextElementSibling.textContent=input.value;
+    });
+    const shift=(end.valueAsNumber-start.valueAsNumber)/60000;
+    const rest=Number(pause.value);
+    let error='', bad, result='—';
+    if(inputs.some(x=>x.value || x.validity.badInput)){
+      if(!start.validity.valid || !start.value){bad=start;error='Enter a start time.'}
+      else if(!end.validity.valid || !end.value){bad=end;error='Enter an end time.'}
+      else if(shift<=0){bad=end;error='End time must be later on the same day.'}
+      else if(!pause.validity.valid){bad=pause;error='Enter zero or more whole break minutes.'}
+      else if(rest>shift){bad=pause;error='Break exceeds the shift length.'}
+      else{minutes+=shift-rest;result=duration(shift-rest)}
+    }
+    if(bad){invalid=true;bad.setAttribute('aria-invalid','true')}
+    row.querySelector('.error').textContent=error;
+    row.querySelector('b').textContent=result;
+  }
+  total.textContent=invalid?'Check entries':duration(minutes);
+}
+document.addEventListener('input',update);
+update();
+document.querySelector('#blank').onclick=()=>{
+  document.body.classList.add('blank');
+  range.textContent='Week of ____________________';
+  window.print();
+};
+window.addEventListener('afterprint',()=>{document.body.classList.remove('blank');update()});
+document.querySelector('#print').onclick=()=>{
+  if(!week.reportValidity())return;
+  const invalid=days.querySelector('[aria-invalid=true]');
+  if(invalid){invalid.focus();return}
+  window.print();
+};
+</script>
+</body>
+</html>

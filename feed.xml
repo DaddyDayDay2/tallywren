@@ -230,5 +230,14 @@
     <enclosure url="https://tallywren.net/printables/mileage-log/mileage-log.png" type="image/png" length="24004"/>
     <media:content url="https://tallywren.net/printables/mileage-log/mileage-log.png" medium="image" type="image/png" width="816" height="1056"/>
   </item>
+  <item>
+    <title>Weekly late pickup log for home daycare providers</title>
+    <link>https://tallywren.net/printables/daycare-pickup/</link>
+    <guid isPermaLink="true">https://tallywren.net/printables/daycare-pickup/</guid>
+    <pubDate>Sat, 19 Dec 2026 23:29:00 GMT</pubDate>
+    <description>Track late minutes separately from billable minutes using your own grace period. Print a blank week or a completed log. Optional billing workbook on Etsy. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/printables/daycare-pickup/daycare-pickup.png" type="image/png" length="65280"/>
+    <media:content url="https://tallywren.net/printables/daycare-pickup/daycare-pickup.png" medium="image" type="image/png" width="1366" height="900"/>
+  </item>
 </channel>
 </rss>

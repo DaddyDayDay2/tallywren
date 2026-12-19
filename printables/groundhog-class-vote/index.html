@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groundhog Day class vote and printable bar graph | Tallywren</title>
+<meta name="description" content="Vote on whether the groundhog will see its shadow. Graph class predictions, compare the counts and print a completed or blank worksheet for February 2.">
+<link rel="canonical" href="https://tallywren.net/printables/groundhog-class-vote/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f8;color:#213450;font:17px/1.45 system-ui,sans-serif}
+main{width:min(880px,92%);margin:20px auto 36px}
+header,.line,aside,.controls,.choices,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a{color:#203956;font-weight:700;text-underline-offset:4px}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+header{font-size:15px;border-bottom:1px solid #bed0d8;padding:0 0 12px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(32px,4.6vw,46px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:8px 0}
+.hero{padding:16px 0}
+.hero svg{width:155px;flex:none}
+.hero strong{font-size:14px;letter-spacing:.09em;color:#315881;text-transform:uppercase}
+section{border:1px solid #c1d0db;background:white;border-radius:18px;padding:24px 30px}
+button{background:white;border:1px solid #879fb0;color:inherit;min-height:44px;font:650 16px system-ui;border-radius:9px;padding:8px 14px;cursor:pointer}
+button:enabled:hover{filter:brightness(.92)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #007468;outline-offset:3px}
+.choices button{flex:1;font-size:21px;min-height:62px;border:0}
+#shadow{background:#344e87;color:white}
+#sun{background:#ffc95c}
+.controls{margin:14px 0 22px}
+.controls span{font-weight:700}
+.chart{margin-bottom:22px}
+.track{height:42px;position:relative;border:1px solid #8fa3b4;background:#f5f8fa;margin:6px 0}
+.track:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent calc(100% - 1px),#23375744 0) 0 0 / var(--step) 100%}
+.fill{height:100%;background:#344e87}
+#yellow{background:#ffc95c}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:#415572;margin:0 -4px 16px}
+.chart .line{font-size:19px;font-weight:bold}
+.question{background:#eef4fa;padding:16px;border-radius:10px}
+#answer{display:block;margin-top:5px}
+.actions{margin:20px 0 0;justify-content:flex-end}
+#print{background:#213450;color:white}
+aside{margin:18px 0;background:#ffedc9;border-radius:12px;padding:18px 24px}
+aside a{flex:none}
+h2{font:700 22px Georgia,serif;margin-bottom:5px}
+footer{font-size:14px}
+.paper{display:none}
+@media screen and (max-width:680px){
+body{font-size:16px}
+section,aside{padding:15px}
+.hero{position:relative;padding-top:26px}
+.hero svg{width:72px;position:absolute;right:0;top:0}
+.hero strong{font-size:12px}
+h1{margin-top:16px}
+.choices button{font-size:17px;padding:6px}
+.controls,.pair,.choices{gap:7px}
+button{padding:7px 10px;font-size:15px}
+.actions,aside{flex-direction:column;align-items:stretch}
+aside a{align-self:start}
+}
+@page{margin:.55in}
+@media print{
+body{background:white;color:#111;font:13pt/1.4 Arial,sans-serif}
+main{margin:0;width:100%}
+.actions,.choices,aside,.controls .pair,.screen,#answer{display:none}
+.paper{display:block}
+.hero svg{width:112px}
+h1{font-size:28pt}
+section{padding:16pt;border:1px solid #555}
+.controls{margin-top:10pt}
+.track{height:54pt;border:1px solid #444;print-color-adjust:exact}
+.track:after{background:linear-gradient(to right,transparent calc(100% - 1px),#777 0) 0 0 / var(--step) 100%}
+.scale{margin-bottom:22pt}
+.question{background:white;padding:0}
+.write{height:40pt;border-bottom:1px solid #444}
+footer{margin-top:12pt;font-size:10pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Class vote · February 2</span></header>
+<div class="line hero">
+<div><strong>Groundhog Day</strong>
+<h1>Will the groundhog<br>see its shadow?</h1>
+<p class="screen">Tap once for each student’s prediction.</p>
+<p class="paper" id="instruction"></p></div>
+<svg aria-hidden="true" viewBox="0 0 160 140">
+<circle cx="114" cy="44" r="34" fill="#ffce65"/>
+<ellipse cx="80" cy="118" rx="77" ry="14" fill="#ccdfeb"/>
+<ellipse cx="79" cy="116" rx="60" ry="9" fill="#39516d"/>
+<g stroke="#56392d" stroke-width="3" fill="#ae7048">
+<circle cx="42" cy="48" r="14"/><circle cx="110" cy="48" r="14"/>
+<path d="M35 113 Q29 93 34 78 C27 22 118 20 119 76 Q126 91 118 113 Q75 124 35 113Z"/>
+<path d="M29 115 Q30 96 48 105 Q59 109 54 118Z M96 117 Q94 104 110 103 Q124 103 124 115Z"/>
+</g>
+<g fill="#302428"><circle cx="56" cy="67" r="5"/><circle cx="95" cy="67" r="5"/></g>
+<rect x="68" y="88" width="16" height="14" rx="3" fill="white" stroke="#58382c" stroke-width="2"/>
+<path d="M76 90V102" stroke="#58382c"/>
+<g fill="#ffe1af"><ellipse cx="65" cy="83" rx="15" ry="11"/><ellipse cx="87" cy="83" rx="15" ry="11"/></g>
+<path d="M66 76 Q76 71 86 76 Q76 91 66 76" fill="#302428"/>
+</svg>
+</div>
+<section aria-label="Prediction graph">
+<div class="choices"><button id="shadow">+ Shadow</button><button id="sun">+ No shadow</button></div>
+<div class="controls"><span id="count" aria-live="polite"></span><div class="pair"><button id="undo">Undo</button><button id="reset">Reset</button></div></div>
+<div class="chart">
+<div class="line">Shadow <span id="a"></span></div>
+<div class="track"><div class="fill" id="blue"></div></div>
+<div class="scale"></div>
+<div class="line">No shadow <span id="b"></span></div>
+<div class="track"><div class="fill" id="yellow"></div></div>
+<div class="scale"></div>
+</div>
+<div class="question"><strong>Which prediction got more votes? How many more?</strong>
+<span id="answer"></span><div class="paper write"></div>
+<p class="paper">Show your subtraction.</p><div class="paper write"></div></div>
+<div class="pair actions"><button id="blank">Print blank graph</button><button id="print">Print class results</button></div>
+</section>
+<aside><div><h2>Give each student a turn on paper</h2>
+<p>Our Groundhog Day pack includes a shadow guess and a draw-and-write activity.</p></div>
+<a href="https://www.etsy.com/listing/4644406250?utm_source=tallywren-class-vote">See the $1.99 pack on Etsy →</a></aside>
+<footer><span class="screen">No names needed. Votes clear on reload. </span>Created with AI assistance.</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const votes=[];
+function draw(blank=false){
+  const n=blank?0:votes.length;
+  const a=blank?0:votes.filter(Boolean).length,b=n-a;
+  const step=Math.max(5,Math.ceil(Math.max(a,b)/6));
+  const limit=step*6;
+  document.querySelector('.chart').style.setProperty('--step',100/limit+'%');
+  for(const el of document.querySelectorAll('.scale')){
+    el.replaceChildren();
+    for(let i=0;i<=6;i++){
+      const tick=document.createElement('span');
+      tick.textContent=i*step;
+      el.append(tick);
+    }
+  }
+  get('blue').style.width=100*a/limit+'%';
+  get('yellow').style.width=100*b/limit+'%';
+  get('a').textContent=blank?'______':a;
+  get('b').textContent=blank?'______':b;
+  get('count').textContent=blank?'Total votes  ______':n+(n===1?' vote':' votes');
+  const diff=Math.abs(a-b);
+  get('answer').textContent=!n?'Compare the bars after your class votes.':!diff?'It’s a tie! Both groups have '+a+'. The difference is 0.':
+    (a>b?'Shadow':'No shadow')+' leads by '+diff+(diff===1?' vote.':' votes.')+' '+Math.max(a,b)+' − '+Math.min(a,b)+' = '+diff;
+  get('instruction').textContent=blank?'Color one box per vote. Write each count above its bar.':'Each box stands for one vote. Compare the two bars.';
+  for(const id of ['undo','reset','print'])get(id).disabled=!n;
+}
+get('shadow').onclick=()=>{votes.push(true);draw()};
+get('sun').onclick=()=>{votes.push(false);draw()};
+get('undo').onclick=()=>{votes.pop();draw()};
+get('reset').onclick=()=>{if(confirm('Clear all votes for this class?')){votes.length=0;draw()}};
+get('blank').onclick=()=>{draw(true);window.print()};
+get('print').onclick=()=>window.print();
+window.addEventListener('afterprint',()=>draw());
+draw();
+</script>
+</body>
+</html>

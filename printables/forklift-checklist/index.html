@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free forklift daily inspection checklist (printable) | Tallywren</title>
+<meta name="description" content="A free one-page pre-shift forklift checklist with 22 OK / NG items, visual and operational checks, defect notes and a safe-to-operate line. Tick it on screen or print it blank.">
+<link rel="canonical" href="https://tallywren.net/printables/forklift-checklist/">
+<meta property="og:title" content="Free forklift daily inspection checklist (printable)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/forklift-checklist/">
+<meta property="og:image" content="https://tallywren.net/printables/forklift-checklist/forklift-checklist.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#153f36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,94%);margin:24px auto 40px}
+header,.sum,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #abbdb4;padding-bottom:12px}
+a{color:inherit;text-underline-offset:4px;font-weight:650}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+header span,small{font-size:14px}
+h1,h2{font:normal clamp(34px,5vw,52px)/1.1 Georgia,serif;margin:26px 0 8px;letter-spacing:-.025em}
+h2{font-size:26px;margin:0}
+p{margin:6px 0}
+section{margin:22px 0;background:white;border-radius:16px;border:1px solid #c8d1cb;overflow:hidden}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 22px;padding:18px 24px}
+.bar label,.bar fieldset{display:flex;align-items:center;gap:10px;font-weight:650;min-width:0}
+.bar input[type=text],.bar input[type=date]{flex:1;min-width:0}
+fieldset{border:0;margin:0;padding:0}
+.wide{grid-column:span 2}
+legend{float:left;margin-right:10px}
+fieldset label{font-weight:400;display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+button,input{font:inherit;border:1px solid #849d93;min-height:44px;border-radius:7px;color:inherit;background:white;padding:7px 10px}
+button{font-weight:650;cursor:pointer;padding-inline:16px}
+button:hover{background:#e1efe9}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2675b3;outline-offset:2px}
+input[type=radio],input[type=checkbox]{appearance:none;width:24px;height:24px;min-height:0;padding:0;border:2px solid #6c867c;border-radius:4px;margin:0;cursor:pointer;display:inline-grid;place-content:center;flex:none}
+input[type=radio]:checked::after,input[type=checkbox]:checked::after{content:"";width:12px;height:12px;background:currentColor;border-radius:2px}
+.ok:checked{color:#1d6b4f;border-color:#1d6b4f}
+.ng:checked{color:#b0361d;border-color:#b0361d}
+.lists{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dae2de}
+.list+.list{border-left:1px solid #dae2de}
+.item,.lh{display:grid;grid-template-columns:1fr 36px 36px;align-items:center;gap:6px;padding:7px 24px;border-top:1px solid #edf1ee}
+.lh{background:#edf3ee;font-size:14px;font-weight:700;border-top:0;padding-block:10px}
+.lh span{text-align:center}
+.item label{display:grid;place-items:center}
+.item.bad{background:#fbeeea}
+.notes{padding:14px 24px;border-top:1px solid #dae2de}
+.notes label{font-weight:650;display:block;margin-bottom:6px}
+textarea{width:100%;font:inherit;min-height:72px;border:1px solid #849d93;border-radius:7px;padding:8px 10px;color:inherit}
+.paperlines,.typed{display:none}
+#yes,#no{color:#153f36;vertical-align:middle}
+.sum{background:#153f36;color:white;padding:18px 24px}
+.sum strong{font-size:20px}
+.sum button{background:#f4c65a;color:#153f36;border-color:transparent}
+.sum button:hover{background:#ffdc82}
+.sum .btns{display:flex;gap:10px;flex-wrap:wrap}
+.sum .ghost{background:transparent;color:white;border:1px solid #9fbcb1}
+.sum .ghost:hover{background:#1f5246}
+.sign{display:none}
+aside{background:#f5ebd1;border-radius:12px;padding:18px 24px}
+footer{margin-top:18px;font-size:14px}
+@media screen and (max-width:790px){
+main{width:92%;margin-top:14px}
+.bar{grid-template-columns:1fr;padding:16px}
+.wide{grid-column:auto}
+fieldset{flex-wrap:wrap}
+.bar label{justify-content:space-between}
+.bar input[type=text],.bar input[type=date]{flex:0 0 58%}
+.lists{grid-template-columns:1fr}
+.list+.list{border-left:0;border-top:1px solid #dae2de}
+.item,.lh{padding-inline:16px}
+.notes,.sum,aside{padding:16px}
+.sum .btns,.sum button{width:100%}
+}
+@page{size:letter;margin:.5in}
+@media print{
+body{color:#111;background:white;font:10.5pt Arial,sans-serif}
+main{margin:0;width:100%}
+header span,button,aside,.intro,textarea,.sum .btns{display:none}
+header a{font-size:15pt}
+h1{font-size:22pt;margin:10pt 0 6pt}
+section{border:1.5px solid #222;border-radius:0;margin:0}
+.bar{grid-template-columns:1.2fr 1fr 1.2fr;padding:8pt 10pt;gap:6pt 14pt}
+.bar input[type=text],.bar input[type=date]{border:0;border-bottom:1px solid #555;border-radius:0;min-height:0;padding:0 2pt;height:18pt}
+.item,.lh{padding:5pt 10pt;grid-template-columns:1fr 24pt 24pt}
+#date::-webkit-calendar-picker-indicator{display:none}
+#date:invalid,.blank #date{color:transparent}
+.blank #statusbar{display:none}
+.notes .typed{display:block}
+.lh{background:#e8e8e8}
+.item.bad{background:none}
+input[type=radio],input[type=checkbox]{width:13pt;height:13pt;border:1.2px solid #333;color:#111!important}
+input[type=radio]:checked::after,input[type=checkbox]:checked::after{width:7pt;height:7pt}
+.notes{padding:6pt 10pt}
+.paperlines{display:block;border-bottom:1px solid #777;height:20pt}
+.notes .typed{white-space:pre-wrap;min-height:0}
+.sum{background:white;color:#111;padding:8pt 10pt;border-top:1px solid #777}
+.sum strong{font-size:12pt}
+.sign{display:flex;gap:20pt;padding:10pt 10pt 12pt}
+.sign span{flex:1;border-bottom:1px solid #555;padding-top:14pt;font-size:9.5pt}
+footer{font-size:8.5pt;margin-top:8pt}
+.blank .typed{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable</span></header>
+<h1>Forklift daily inspection checklist</h1>
+<p class="intro">A one-page pre-shift check with 22 OK / NG items. Tick it on screen and print it, or print a blank sheet for the clipboard.</p>
+<p class="intro"><small>Visual checks with the key off and forks lowered, then operational checks with the truck running in a clear area. Nothing you type is saved or sent anywhere.</small></p>
+<form id="f" autocomplete="off" onsubmit="return false">
+<section aria-label="Pre-shift forklift inspection">
+<div class="bar">
+<label>Date <input type="date" id="date" required></label>
+<fieldset><legend>Shift</legend><label><input type="checkbox" name="shift">1</label><label><input type="checkbox" name="shift">2</label><label><input type="checkbox" name="shift">3</label></fieldset>
+<label>Truck ID <input type="text" id="truck" maxlength="20"></label>
+<label>Hour meter <input type="text" id="hours" maxlength="12" inputmode="decimal"></label>
+<fieldset class="wide"><legend>Type</legend><label><input type="checkbox" name="fuel">Electric</label><label><input type="checkbox" name="fuel">LP</label><label><input type="checkbox" name="fuel">Gas/Diesel</label></fieldset>
+</div>
+<div class="lists">
+<div class="list" id="visual"><div class="lh"><div>VISUAL, key off</div><span>OK</span><span>NG</span></div></div>
+<div class="list" id="oper"><div class="lh"><div>OPERATIONAL, key on</div><span>OK</span><span>NG</span></div></div>
+</div>
+<div class="notes"><label for="notes">Defects / notes</label><textarea id="notes" placeholder="Write N/A items here too, e.g. LP tank: N/A (electric truck)"></textarea><div class="typed" id="notesP"></div><div class="paperlines"></div><div class="paperlines"></div></div>
+<div class="sum" id="statusbar"><div><strong id="status" aria-live="polite"></strong><div id="detail" aria-live="polite"></div></div><div class="btns"><button class="ghost" type="button" id="blank">Print blank sheet</button><button type="button" id="print">Print this check</button></div></div>
+<div class="sum"><div><b>Safe to operate?</b> &nbsp; <input type="checkbox" id="yes" aria-label="Safe: yes"> Yes &nbsp;&nbsp; <input type="checkbox" id="no" aria-label="Safe: no"> No → key out, tag it, tell supervisor, log the defect</div></div>
+<div class="sign"><span>Operator signature</span><span>Supervisor</span></div>
+</section>
+</form>
+<aside>
+<div><h2>Checking every shift, all year?</h2><p>Our printable log has 366 of these checks plus a truck register, defect and repair log and monthly review page.</p></div>
+<a href="https://www.etsy.com/listing/4644407360?utm_source=tallywren-forklift-checklist">See the $4.99 forklift inspection log on Etsy →</a>
+</aside>
+<footer>Record-keeping form, not compliance or legal advice. Your employer's procedures and the truck manufacturer's manual come first. Items follow OSHA's published sample daily checklists; skip items your truck doesn't have. Created with AI assistance.</footer>
+</main>
+<script>
+const V=['Fluid levels: oil, coolant, hydraulic','Leaks: hydraulic, battery, fuel','Tires: condition and pressure','Forks, top clip retaining pin and heel','Load backrest extension','Mast, chains, chain stops and hoses','Overhead guard and finger guards','Decals, warnings and capacity plate','Seat belt / operator restraint','Electric: battery, cables, restraint','LP: tank secure, valve, hose, no leak'];
+const O=['Accelerator and direction control','Service brake','Parking brake','Steering','Tilt control (forward and back)','Hoist and lowering control','Attachment control (if fitted)','Horn','Lights','Backup alarm / beacon (if fitted)','Gauges, hour meter, battery meter'];
+let n=0;
+for(const [id,list] of [['visual',V],['oper',O]]){
+  const box=document.getElementById(id);
+  for(const name of list){
+    const k='i'+(n++),d=document.createElement('div');
+    d.className='item';
+    d.innerHTML='<div id="'+k+'l">'+name+'</div><label><input type="radio" class="ok" name="'+k+'" value="ok" aria-label="'+name+': OK"></label><label><input type="radio" class="ng" name="'+k+'" value="ng" aria-label="'+name+': not good"></label>';
+    box.append(d);
+  }
+}
+const $=s=>document.querySelector(s);
+function update(){
+  let ok=0,bad=[];
+  document.querySelectorAll('.item').forEach(d=>{
+    const v=d.querySelector('input:checked');
+    d.classList.toggle('bad',!!v&&v.value==='ng');
+    if(v&&v.value==='ok')ok++;
+    if(v&&v.value==='ng')bad.push(d.firstChild.textContent);
+  });
+  const done=ok+bad.length;
+  $('#status').textContent=bad.length?bad.length+' item'+(bad.length>1?'s':'')+' not good':done===n?'All '+n+' items OK':done+' of '+n+' items checked';
+  $('#detail').textContent=bad.length?'Not good: '+bad.join('; '):done===n?'':'Skip anything your truck does not have and note it below.';
+  $('#notesP').textContent=$('#notes').value;
+  if(bad.length){$('#no').checked=true;$('#yes').checked=false}
+}
+$('#yes').addEventListener('change',()=>{if($('#yes').checked)$('#no').checked=false});
+$('#no').addEventListener('change',()=>{if($('#no').checked)$('#yes').checked=false});
+document.addEventListener('input',update);document.addEventListener('change',update);
+update();
+$('#print').onclick=()=>window.print();
+$('#blank').onclick=()=>{
+  const saved=[...document.querySelectorAll('#f input')].map(i=>[i,i.type==='radio'||i.type==='checkbox'?i.checked:i.value]);
+  document.body.classList.add('blank');
+  saved.forEach(([i])=>{if(i.type==='radio'||i.type==='checkbox')i.checked=false;else i.value=''});
+  const st=$('#status').textContent,dt=$('#detail').textContent;
+  $('#status').textContent='';$('#detail').textContent='';
+  window.print();
+  document.body.classList.remove('blank');
+  saved.forEach(([i,v])=>{if(i.type==='radio'||i.type==='checkbox')i.checked=v;else i.value=v});
+  update();
+};
+</script>
+</body>
+</html>

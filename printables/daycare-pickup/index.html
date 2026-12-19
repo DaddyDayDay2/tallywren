@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free weekly late-pickup log for home daycare | Tallywren</title>
+<meta name="description" content="Log late pickups for one child for one week. Enter your own closing time, grace minutes and rate, see billable minutes, and print one page.">
+<link rel="canonical" href="https://tallywren.net/printables/daycare-pickup/">
+<meta property="og:title" content="Free weekly late-pickup log for home daycare">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/daycare-pickup/">
+<meta property="og:image" content="https://tallywren.net/printables/daycare-pickup/daycare-pickup.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#153f36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,94%);margin:24px auto 40px}
+header,.bar,.sum,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #abbdb4;padding-bottom:12px}
+a{color:inherit;text-underline-offset:4px;font-weight:650}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+header span,small{font-size:14px}
+h1,h2{font:normal clamp(34px,5vw,52px)/1.1 Georgia,serif;margin:26px 0 8px;letter-spacing:-.025em}
+h2{font-size:26px;margin:0}
+p{margin:6px 0}
+section{margin:22px 0;background:white;border-radius:16px;border:1px solid #c8d1cb;overflow:hidden}
+.bar,.sum,aside{padding:18px 24px}
+.bar{justify-content:flex-start;gap:14px 22px}
+.bar label{display:flex;align-items:center;gap:10px;font-weight:650}
+.bar input{width:7.5em}
+.bar input[type=date],.bar input[type=time]{width:auto}
+button,input{font:inherit;border:1px solid #849d93;min-height:44px;border-radius:7px;color:inherit;background:white;padding:7px 10px}
+button{font-weight:650;cursor:pointer;padding-inline:16px}
+button:hover{background:#e1efe9}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2675b3;outline-offset:2px}
+#blank{margin-left:auto}
+.sum{background:#153f36;color:white}
+.sum button{background:#f4c65a;color:#153f36;border-color:transparent}
+.sum button:hover{background:#ffdc82}
+output{font-size:21px;font-weight:700;margin-left:10px}
+.sum .t{display:flex;gap:28px;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr 1fr;align-items:center;gap:8px 18px;padding:9px 24px;border-top:1px solid #dae2de}
+.head{font-size:14px;background:#edf3ee;font-weight:650;padding-block:12px}
+.row input{width:100%;min-width:0}
+.row label{min-width:0}
+.row label span,.paper,.blankText{display:none}
+.row b,.head div:nth-child(n+3){text-align:right}
+b,output{font-variant-numeric:tabular-nums}
+.error{grid-column:1/-1;color:#922f16;font-weight:600;font-size:14px}
+.error:empty{display:none}
+[aria-invalid=true]{border:2px solid #ae351d}
+.note{padding:14px 24px;border-top:1px solid #dae2de;font-size:14px;background:#fbfcfb}
+aside{background:#f5ebd1;border-radius:12px}
+footer{margin-top:18px;font-size:14px}
+@media screen and (max-width:790px){
+main{width:92%;margin-top:14px}
+.bar,.sum,aside,.note{padding:16px;gap:12px}
+.bar label{justify-content:space-between;width:100%}
+.bar input,.bar input[type=date],.bar input[type=time]{width:55%}
+#blank{margin-left:0}
+button{width:100%}
+.head{display:none}
+.row:not(.head){padding:16px;grid-template-columns:1fr 1fr;gap:10px}
+.row label span:first-child{display:block;font-size:14px;margin-bottom:4px}
+.row strong{grid-column:1/-1}
+.row b{text-align:left}
+.row b::before{content:attr(data-l);display:block;font-size:14px;font-weight:400}
+.row input{padding:6px;font-size:16px}
+.sum .t{width:100%;flex-direction:column;gap:4px}
+.sum .t div{display:flex;justify-content:space-between}
+output{font-size:19px}
+}
+@page{size:letter;margin:.5in}
+@media print{
+body{color:#111;background:white;font:11pt Arial,sans-serif}
+main{margin:0;width:100%}
+header span,button,input,aside,.intro,.error{display:none}
+header a{font-size:16pt}
+h1{font-size:26pt;margin-top:14pt}
+section{border:1px solid #555;border-radius:0;margin:12pt 0}
+.bar{padding:10pt 12pt;gap:6pt 24pt}
+.bar label{font-weight:700}
+.bar .paper{display:inline-block;min-width:7em;border-bottom:1px solid #555;font-weight:400}
+.row{grid-template-columns:1fr 1.2fr 1fr 1fr 1fr;gap:0;padding:0;border-color:#777}
+.row>*:not(.error){padding:6px 4px;min-height:48pt;display:flex;align-items:center;justify-content:center;text-align:center}
+.row>*+*{border-left:1px solid #999}
+.head>*{min-height:32pt!important}
+.bar .paper.line{display:none}
+.row .paper{display:block}
+.row>.blankText{display:none}
+.blank .row>.blankText{display:flex}
+.blank .row b,.blank .row .paper,.blank .bar .paper{display:none}
+.blank .bar .paper.line{display:inline-block}
+.blank #sumMin,.blank #sumFee{visibility:hidden}
+.sum{color:#111;background:white;border-top:1px solid #555;padding:12pt}
+.note{background:white;font-size:9.5pt;padding:8pt 12pt}
+footer{font-size:9pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable</span></header>
+<h1>Weekly late-pickup log</h1>
+<p class="intro">One sheet per child, Monday to Friday. Enter the closing time, grace minutes and per-minute rate you already use, then type each late pickup time.</p>
+<p class="intro"><small>Use a child code or initials, not a full name. Nothing you type is saved or sent anywhere.</small></p>
+<section aria-label="Late pickups for one week">
+<div class="bar">
+<label>Week of <input type="date" id="week"><span class="paper" id="weekP"></span><span class="paper line"></span></label>
+<label>Child code <input id="child" maxlength="12" autocomplete="off" placeholder="e.g. AB"><span class="paper" id="childP"></span><span class="paper line"></span></label>
+<label>Closing <input type="time" id="close" value="18:00"><span class="paper" id="closeP"></span><span class="paper line"></span></label>
+<label>Grace (min) <input type="number" id="grace" min="0" step="1" value="5"><span class="paper" id="graceP"></span><span class="paper line"></span></label>
+<label>Rate $/min <input type="number" id="rate" min="0" step="0.01" value="1"><span class="paper" id="rateP"></span><span class="paper line"></span></label>
+<button id="blank">Print blank sheet</button>
+</div>
+<div class="row head" aria-hidden="true"><div>Day</div><div>Pickup time</div><div>Minutes after close</div><div>Billable minutes</div><div>Fee ($)</div></div>
+<div id="days"></div>
+<div class="sum"><div class="t"><div>Billable minutes <output id="sumMin" aria-live="polite"></output></div><div>Week total <output id="sumFee" aria-live="polite"></output></div></div><button id="print">Print this week</button></div>
+<p class="note">How it adds up: whole minutes after closing, minus the grace minutes, never below zero, times your rate. Example: 6:00 PM close, 5 grace minutes, $1 per minute. A 6:12 PM pickup is 7 billable minutes ($7.00). A 6:05 PM pickup is $0.</p>
+</section>
+<aside>
+<div><h2>Billing several families?</h2><p>Our spreadsheet tracks attendance, late fees and weekly invoices for each child.</p></div>
+<a href="https://www.etsy.com/listing/4644407264?utm_source=tallywren-daycare-pickup">See the $9 daycare billing spreadsheet on Etsy →</a>
+</aside>
+<footer>Estimate only, not legal or tax advice. Use only for a late-pickup arrangement families have already agreed to. Keep completed sheets private. Created with AI assistance.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const week=$('#week'),days=$('#days'),close=$('#close'),grace=$('#grace'),rate=$('#rate'),child=$('#child');
+const today=new Date();
+today.setDate(today.getDate()-(today.getDay()+6)%7);
+week.valueAsDate=new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()));
+const names=['Mon','Tue','Wed','Thu','Fri'];
+for(let i=0;i<5;i++){
+  const row=document.createElement('div');
+  row.className='row';
+  row.innerHTML='<strong></strong><label><span>Pickup time</span><input type="time" autocomplete="off" aria-describedby="err'+i+'"><span class="paper"></span></label>'+
+    '<b data-l="Minutes after close"></b><b data-l="Billable minutes"></b><b data-l="Fee"></b>'+
+    '<span class="blankText"></span><span class="blankText"></span><span class="blankText"></span><div class="error" id="err'+i+'"></div>';
+  days.append(row);
+}
+const money=n=>'$'+n.toFixed(2);
+function update(){
+  const date=week.valueAsDate;
+  $('#weekP').textContent=date?date.toLocaleDateString('en-US',{timeZone:'UTC'}):'';
+  $('#childP').textContent=child.value;
+  $('#closeP').textContent=close.value?new Date('1970-01-01T'+close.value).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
+  $('#graceP').textContent=grace.value;
+  $('#rateP').textContent=rate.value?money(Number(rate.value)):'';
+  const g=Number(grace.value),r=Number(rate.value);
+  const settingsOk=close.value&&grace.validity.valid&&grace.value!==''&&rate.validity.valid&&rate.value!=='';
+  [grace,rate].forEach(x=>x.toggleAttribute('aria-invalid',!x.validity.valid||x.value===''));
+  let mins=0,fee=0,bad=!settingsOk;
+  Array.from(days.children).forEach((row,i)=>{
+    let label=names[i];
+    if(date){const d=new Date(date);d.setUTCDate(d.getUTCDate()+i);label=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
+    row.querySelector('strong').textContent=label;
+    const input=row.querySelector('input'),out=row.querySelectorAll('b');
+    input.setAttribute('aria-label',label+' pickup time');
+    input.removeAttribute('aria-invalid');
+    input.nextElementSibling.textContent=input.value?new Date('1970-01-01T'+input.value).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
+    let err='',vals=['—','—','—'];
+    if(input.value&&settingsOk){
+      const after=Math.floor((input.valueAsNumber-close.valueAsNumber)/60000);
+      if(after<0){vals=['0','0',money(0)]}
+      else{const bill=Math.max(0,after-Math.floor(g));const f=bill*r;mins+=bill;fee+=f;vals=[String(after),String(bill),money(f)]}
+    }else if(input.validity.badInput){err='Enter a time.';input.setAttribute('aria-invalid','true');bad=true}
+    row.querySelector('.error').textContent=err;
+    out.forEach((b,j)=>b.textContent=vals[j]);
+  });
+  $('#sumMin').textContent=bad?'Check settings':String(mins);
+  $('#sumFee').textContent=bad?'—':money(fee);
+}
+document.addEventListener('input',update);
+update();
+$('#blank').onclick=()=>{document.body.classList.add('blank');days.querySelectorAll('strong').forEach((s,i)=>s.textContent=names[i]);window.print()};
+window.addEventListener('afterprint',()=>{document.body.classList.remove('blank');update()});
+$('#print').onclick=()=>{
+  if(!settingsOk()){grace.focus();return}
+  window.print();
+};
+function settingsOk(){return close.value&&grace.validity.valid&&grace.value!==''&&rate.validity.valid&&rate.value!==''}
+</script>
+</body>
+</html>
