@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longarm quilting price calculator (cents per square inch, free) | Tallywren</title>
+<meta name="description" content="Price a longarm quilting job: enter the quilt top's width and length in inches, your cents per square inch and your minimum charge. See the area, which price applies, and print a customer estimate. Free.">
+<meta property="og:description" content="Square inches × your rate, with your minimum charge. Prints a one-page customer estimate.">
+<link rel="canonical" href="https://tallywren.net/longarm-quilting-price-calculator/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ee;color:#2b2118;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(95%,900px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #e2d6c3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#8a3b12}
+h1{font:bold clamp(30px,5vw,44px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 10px}
+.lead{max-width:700px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e2d6c3;border-radius:14px;padding:16px;margin-bottom:16px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:3px}
+label small{font-weight:400;color:#6b5a45}
+input{font:inherit;font-size:16px;padding:8px;border:1px solid #b9a88f;border-radius:7px;background:#fffdf9;color:inherit;width:100%;min-width:0}
+input[type=number]{text-align:right}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eee4d4}dd{margin:0;font-weight:bold;text-align:right}
+dl div.win{background:#e6f4ea;margin:0 -8px;padding:7px 8px;border-radius:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px;border:2px solid #2b2118;border-radius:10px;font:bold 24px Georgia,serif}
+.note{font-size:14px;color:#6b5a45;margin:8px 0 0}
+.warn{color:#9a1f12;font-weight:bold;font-size:14px;min-height:1em;margin:8px 0 0}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#8a3b12;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+aside{background:#2b2118;color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+aside a{display:inline-block;background:#f2c46d;color:#2b2118;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.how{font-size:15px}.how p{margin:0 0 8px}
+.sig{display:none}
+footer{border-top:1px solid #e2d6c3;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media print{
+ @page{size:letter;margin:.6in}
+ body{background:#fff}
+ header,footer,.lead,.btns,aside,.noprint{display:none!important}
+ main{width:100%}h1{font-size:26px;margin:0 0 10px}
+ .card{border:1px solid #999;break-inside:avoid}
+ input{border:0;border-bottom:1px solid #888;border-radius:0;padding:3px;background:none}
+ dl div.win{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sig{display:flex;gap:40px;margin-top:30px;font-size:13px}.sig div{flex:1;border-top:1px solid #000;padding-top:3px}
+}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../cake-pricing-calculator/">Cake pricing calculator</a></header>
+<main>
+<h1 id="h">Longarm quilting price calculator</h1>
+<p class="lead">For longarm quilters who charge by the square inch. Enter the finished quilt top size, your rate in cents per square inch and your minimum charge. The calculator shows the area, which price applies, and prints a one-page estimate for the customer. Nothing you type leaves this browser tab.</p>
+<div class="btns"><button type="button" id="print">Print the estimate</button></div>
+<div class="card">
+<h2>Job</h2>
+<div class="f">
+<label>Customer<input id="cust" value="Example customer"></label>
+<label>Quilting pattern<input id="pat" value="Edge-to-edge meander"></label>
+<label>Date<input id="date" type="date"></label>
+</div>
+</div>
+<div class="card">
+<h2>Size and rate</h2>
+<div class="f">
+<label>Quilt top width <small>inches</small><input type="number" id="w" min="0" step=".25" value="60"></label>
+<label>Quilt top length <small>inches</small><input type="number" id="l" min="0" step=".25" value="80"></label>
+<label>Your rate <small>cents per square inch</small><input type="number" id="rate" min="0" step=".05" value="2.5"></label>
+<label>Minimum charge <small>dollars</small><input type="number" id="min" min="0" step="1" value="135"></label>
+</div>
+<p class="warn" id="warn" role="alert"></p>
+</div>
+<div class="card">
+<h2>Estimate</h2>
+<dl>
+<div><dt>Area</dt><dd id="area"></dd></div>
+<div id="rowA"><dt>Area price <span id="aexp"></span></dt><dd id="ap"></dd></div>
+<div id="rowM"><dt>Minimum charge</dt><dd id="mp"></dd></div>
+</dl>
+<div class="total"><span>Quilting price</span><span id="tot"></span></div>
+<p class="note" id="why" aria-live="polite"></p>
+<p class="note">Batting, thread upgrades, binding and shipping are not included unless listed separately.</p>
+</div>
+<div class="sig"><div>Customer</div><div>Quilter</div></div>
+<div class="card how noprint">
+<h2>How it works</h2>
+<p>Area = width × length. Area price = area × your rate ÷ 100. The customer pays whichever is higher: the area price or your minimum charge.</p>
+<p>Example: a 60 × 80 inch quilt is 4,800 square inches. At 2.5 cents that is $120.00, so a $135 minimum applies and the price is $135.00.</p>
+<p>Measure the quilt top, not the backing. Many quilters round each side up to the next whole inch before multiplying.</p>
+</div>
+<aside><h2>Price everything you make, not just the quilting</h2><p>The Product Pricing Calculator ($7, Excel and Google Sheets) adds up materials, your time, packaging and platform fees for each item and shows the price that covers them.</p>
+<a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=tallywren-longarm-quilting-price-calculator" rel="noopener">See the Product Pricing Calculator</a></aside>
+</main>
+<footer>Estimate only, not business or tax advice. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function update(){
+  const w=num('w'),l=num('l'),rate=num('rate'),minC=Math.round(num('min')*100)
+  const area=w*l,ap=Math.round(area*rate)
+  $('area').textContent=area.toLocaleString('en-US',{maximumFractionDigits:2})+' sq in'
+  $('aexp').textContent=area&&rate?'('+area.toLocaleString('en-US',{maximumFractionDigits:2})+' × '+rate+'¢)':''
+  $('ap').textContent=usd(ap);$('mp').textContent=usd(minC)
+  const useMin=minC>ap,tot=Math.max(ap,minC)
+  $('rowA').className=useMin?'':'win';$('rowM').className=useMin?'win':''
+  $('tot').textContent=usd(tot)
+  $('why').textContent=!area||!rate?'Enter the size and your rate.':useMin?'The minimum charge applies because the area price is '+usd(minC-ap)+' less.':minC?'The area price applies because it is above your minimum.':'The area price applies.'
+  $('warn').textContent=rate>20?'Check the rate: it is in cents per square inch, so 2.5 means 2.5¢, not $2.50.':''
+}
+$('date').value=new Date().toISOString().slice(0,10)
+document.addEventListener('input',update)
+$('print').onclick=()=>print()
+update()
+</script>
+</body>
+</html>
