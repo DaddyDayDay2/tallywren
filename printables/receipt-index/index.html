@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt index sheet for a client file (free, printable) | Tallywren</title>
+<meta name="description" content="Match a folder of receipt scans to ledger entries: reference, date, vendor, amount, file name or page, matched or missing. Flags a purchase that shows up on both a receipt and a card statement so it is counted once. Free and printable.">
+<meta property="og:description" content="Index a batch of receipt scans, mark each one matched or missing, and catch purchases that appear on both a receipt and a statement.">
+<link rel="canonical" href="https://tallywren.net/printables/receipt-index/">
+<link rel="icon" href="../../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ee;color:#2b2118;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(95%,1040px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #e2d6c3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#8a3b12}
+h1{font:bold clamp(30px,5vw,46px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 10px}
+.lead{max-width:740px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e2d6c3;border-radius:14px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.meta{display:flex;gap:12px;flex-wrap:wrap}
+.meta label{flex:1 1 200px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column}
+input,select{font:inherit;font-size:16px;padding:7px;border:1px solid #b9a88f;border-radius:7px;background:#fffdf9;color:inherit;width:100%;min-width:0}
+input.num{text-align:right}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th{font-size:12px;color:#6b5a45;text-align:left;padding:5px 3px;border-bottom:2px solid #2b2118}
+td{padding:3px;border-bottom:1px solid #eee4d4;vertical-align:middle}
+col.ref{width:7%}col.date{width:14%}col.ven{width:18%}col.amt{width:9%}col.src{width:12%}col.file{width:15%}col.st{width:11%}col.flag{width:14%}
+td.flag{font-size:13px;font-weight:bold;padding:3px 6px}
+tr.dup td{background:#fff4d6}tr.dup td.flag{color:#7a5200}
+tr.miss td{background:#fdecea}tr.miss td.flag{color:#9a1f12}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee4d4}dd{margin:0;font-weight:bold}
+.verdict{margin-top:12px;padding:12px;border-radius:10px;font-weight:bold}
+.bad{background:#fdecea;color:#9a1f12;border:2px solid #9a1f12}
+.ok{background:#e6f4ea;color:#17602f;border:2px solid #17602f}
+ul.tips{margin:0;padding-left:20px}ul.tips li{margin-bottom:6px}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#8a3b12;color:#fff}
+button.alt{background:#efe4d2;color:#2b2118}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+aside{background:#2b2118;color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+aside a{display:inline-block;background:#f2c46d;color:#2b2118;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.sig{display:none}.hint{display:none;font-size:13px;color:#6b5a45;margin:-4px 0 8px}@media(max-width:900px){.hint{display:block}}
+footer{border-top:1px solid #e2d6c3;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:10px}}
+@media print{
+ @page{size:letter landscape;margin:.4in}
+ body{background:#fff;font-size:12px}
+ header,footer,.lead,.btns,aside,.noprint{display:none!important}
+ main{width:100%}h1{font-size:22px;margin:0 0 6px}h2{font-size:15px;margin:0 0 4px}
+ .card{border:0;padding:0;margin-bottom:8px;overflow:visible}
+ table{min-width:0}
+ input,select{border:0;border-bottom:1px solid #888;border-radius:0;padding:2px;background:none;font-size:12px;-webkit-appearance:none;appearance:none}
+ input::-webkit-calendar-picker-indicator{display:none}
+ tr.dup td,tr.miss td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .verdict{padding:6px;margin-top:6px}
+ .sig{display:flex;gap:40px;margin-top:14px;font-size:12px}.sig div{flex:1;border-top:1px solid #000;padding-top:3px}
+}
+</style>
+</head>
+<body>
+<header><a href="../../"><img alt="" src="../../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../">All printables</a></header>
+<main>
+<h1>Receipt index for a client file</h1>
+<p class="lead">For bookkeepers and anyone matching a folder of receipt scans to ledger entries. Give each receipt a short reference, then record the date, vendor, amount and file name or page, and mark it matched or missing in the books. When the same purchase appears on a receipt and on a card statement, the sheet flags it so it is counted once in the batch total. Entries stay in this browser tab. Leave card and account numbers off.</p>
+<div class="btns"><button type="button" id="print">Print</button><button type="button" class="alt" id="blank">Clear for a blank sheet</button><button type="button" class="alt" id="add">Add a row</button></div>
+<div class="card">
+<div class="meta">
+<label>Client<input id="client" value="Juniper Lane Studio (example)"></label>
+<label>Batch or folder<input id="batch" value="December scans, box 1"></label>
+<label>Period<input id="period" value="Dec 1–31, 2026"></label>
+</div>
+</div>
+<div class="card">
+<h2>Receipts and statement lines</h2><p class="hint noprint">Swipe the table sideways to see status and flags →</p>
+<table>
+<colgroup><col class="ref"><col class="date"><col class="ven"><col class="amt"><col class="src"><col class="file"><col class="st"><col class="flag"></colgroup>
+<thead><tr><th>Ref</th><th>Date</th><th>Vendor</th><th style="text-align:right">Amount $</th><th>Source</th><th>File name or page</th><th>In the ledger?</th><th>Flag</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="grid">
+<div class="card">
+<h2>Batch summary</h2>
+<dl>
+<div><dt>Rows entered</dt><dd id="n"></dd></div>
+<div><dt>Separate purchases</dt><dd id="u"></dd></div>
+<div><dt>Batch total (each purchase once)</dt><dd id="tot"></dd></div>
+<div><dt>Matched in the ledger</dt><dd id="mt"></dd></div>
+<div><dt>Missing from the ledger</dt><dd id="ms"></dd></div>
+<div><dt>Still to check</dt><dd id="nc"></dd></div>
+</dl>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+</div>
+<div class="card noprint">
+<h2>How the flags work</h2>
+<ul class="tips">
+<li>Rows with the same date, amount and vendor are treated as one purchase. A receipt and a statement line for the same purchase get <strong>Same purchase</strong>; two receipts get <strong>Double scan?</strong>.</li>
+<li>Only the first row of each purchase counts toward the batch total, so a duplicate never inflates it.</li>
+<li>A purchase counts as matched if any of its rows is matched in the ledger.</li>
+<li>Vendor names are compared without capitals, spaces or punctuation, so "Harbor Fuel #12" and "HARBOR FUEL 12" match.</li>
+</ul>
+</div>
+</div>
+<div class="sig"><div>Prepared by</div><div>Reviewed by</div><div>Date</div></div>
+<aside><h2>Keeping the books for a side business?</h2><p>The Side-Gig Tax Kit ($22, Excel and Google Sheets) has an income and expense tracker, a mileage log and a quarterly estimated tax calculator, in spreadsheets you keep.</p>
+<a href="https://cedarandledger.gumroad.com/l/uhqtut?ref=tallywren-receipt-index" rel="noopener">See the Side-Gig Tax Kit</a></aside>
+</main>
+<footer>Record-keeping aid only, not accounting or tax advice. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const SRC=['Receipt','Statement'],ST=['To check','Matched','Missing']
+const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')
+function addRow(d=['','','','','Receipt','','To check']){
+  const tr=document.createElement('tr')
+  tr.innerHTML=`<td><input aria-label="Reference"></td><td><input type="date" aria-label="Date"></td><td><input aria-label="Vendor"></td><td><input class="num" type="number" min="0" step=".01" aria-label="Amount"></td><td><select aria-label="Source">${opts(SRC,d[4])}</select></td><td><input aria-label="File name or page"></td><td><select aria-label="In the ledger">${opts(ST,d[6])}</select></td><td class="flag"></td>`
+  const ins=tr.querySelectorAll('input');[0,1,2,3].forEach(i=>ins[i].value=d[i]);ins[4].value=d[5]
+  $('rows').append(tr)
+}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+function update(){
+  const groups=new Map(),rows=[]
+  ;[...$('rows').children].forEach((tr,i)=>{
+    const ins=tr.querySelectorAll('input'),sel=tr.querySelectorAll('select')
+    const r={tr,ref:ins[0].value.trim()||('row '+(i+1)),date:ins[1].value,ven:norm(ins[2].value),amt:Math.round((parseFloat(ins[3].value)||0)*100),src:sel[0].value,st:sel[1].value}
+    r.empty=!ins[0].value.trim()&&!r.date&&!r.ven&&!r.amt
+    rows.push(r)
+    if(r.empty)return
+    const k=r.date+'|'+r.amt+'|'+r.ven
+    if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)
+  })
+  let n=0,tot=0,mt=0,mtc=0,ms=0,mss=0,nc=0,dups=0
+  rows.forEach(r=>{r.tr.className='';r.tr.querySelector('.flag').textContent=''})
+  groups.forEach(g=>{
+    const first=g[0],st=g.some(r=>r.st==='Matched')?'Matched':g.some(r=>r.st==='Missing')?'Missing':'To check'
+    tot+=first.amt
+    if(st==='Matched'){mt++;mtc+=first.amt}else if(st==='Missing'){ms++;mss+=first.amt}else nc++
+    g.forEach((r,i)=>{
+      n++
+      const f=r.tr.querySelector('.flag')
+      if(i>0){dups++;r.tr.className='dup';f.textContent=(r.src!==first.src?'Same purchase as ':'Double scan? See ')+first.ref.replace(/-/g,'\u2011')}
+      else if(st==='Missing'){r.tr.className='miss';f.textContent='Missing'}
+    })
+  })
+  $('n').textContent=n;$('u').textContent=groups.size;$('tot').textContent=usd(tot)
+  $('mt').textContent=mt+' · '+usd(mtc);$('ms').textContent=ms+' · '+usd(mss);$('nc').textContent=nc
+  const v=$('verdict'),parts=[]
+  if(ms)parts.push(ms+(ms===1?' purchase is':' purchases are')+' missing from the ledger ('+usd(mss)+')')
+  if(dups)parts.push(dups+(dups===1?' row is a duplicate':' rows are duplicates')+', counted once')
+  if(nc)parts.push(nc+' still to check')
+  if(!groups.size){v.className='verdict';v.textContent=''}
+  else if(parts.length){v.className='verdict bad';v.textContent=parts.join('. ')+'.'}
+  else{v.className='verdict ok';v.textContent='Every purchase in this batch is matched in the ledger.'}
+}
+document.addEventListener('input',update);document.addEventListener('change',update)
+$('add').onclick=()=>{addRow();update()}
+$('print').onclick=()=>print()
+$('blank').onclick=()=>{if(!confirm('Clear all rows and details?'))return;$('rows').innerHTML='';for(let i=0;i<14;i++)addRow();['client','batch','period'].forEach(id=>$(id).value='');update()}
+addRow(['R-01','2026-12-03','Corner Office Supply','42.18','Receipt','scan-001.pdf','Matched'])
+addRow(['R-02','2026-12-07','Harbor Fuel #12','38.50','Receipt','scan-002.jpg','Missing'])
+addRow(['R-03','2026-12-15','Maple Print Co','120.00','Receipt','scan-003.pdf','Matched'])
+addRow(['S-1','2026-12-07','HARBOR FUEL 12','38.50','Statement','Dec statement p. 2','To check'])
+addRow();addRow()
+update()
+</script>
+</body>
+</html>
