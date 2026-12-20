@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Try a custom quote calculator | Harbor Desk</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--cream:#fffcf5;--ink:#143939;--pine:#146051;--mint:#bdf4ce}
+body{margin:0;color:var(--cream);font:17px/1.5 "Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 70% 42%,#1c504d70,transparent 63%),radial-gradient(#265050 1px,transparent 1.4px) 0 0/24px 24px,#102d31}
+main{width:min(1100px,90%);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,6vh,72px);padding:40px 0}
+header,.total,.line,.counter,.brand,footer{display:flex;align-items:center;justify-content:space-between}
+header,footer{border-color:#437069;border-style:solid;border-width:0 0 1px;padding-bottom:20px}
+.brand{gap:14px;color:#bcead7;font-weight:700;letter-spacing:.2em;font-size:15px}
+.brand:before{content:"";width:31px;height:16px;border-top:3px solid;border-bottom:3px solid;transform:skewX(-28deg)}
+header span{font-size:14px;color:#bcead7}
+article{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+h1{font:clamp(48px,5.1vw,75px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:0}
+em{color:var(--mint)}
+p{margin:22px 0 0;color:#d7e9e5;max-width:41ch}
+.card{border-radius:24px;overflow:hidden;background:var(--cream);color:var(--ink);box-shadow:0 18px 50px #06222188;font-variant-numeric:tabular-nums}
+h2{margin:0;display:flex;align-items:center;gap:16px;font-size:24px;padding:30px 30px 20px}
+svg{width:46px;height:46px;background:#def2e7;padding:9px;border-radius:14px;color:var(--pine)}
+.line{margin:0 30px;border-top:1px solid #cfdfd7;padding:21px 0;gap:8px}
+small{display:block;font-size:14px;color:#506c63}
+.counter{gap:9px;margin-left:auto;margin-right:12px}
+button{border:0;border-radius:12px;background:#dcefe4;color:#075649;width:44px;height:44px;cursor:pointer;font-size:26px}
+button:enabled:hover{background:#bce6c9}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #f5984a;outline-offset:3px}
+#count{text-align:center;min-width:22px;font-weight:bold}
+#extra{min-width:43px;text-align:right}
+.total{background:var(--mint);padding:14px 30px;font-size:18px;font-weight:600}
+#price{font-size:40px;font-weight:bold;letter-spacing:-.04em}
+footer{border-width:1px 0 0;padding:24px 0 0;gap:22px}
+footer p{font-size:14px;margin:0;max-width:52ch}
+a{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:14px 22px;background:var(--mint);color:var(--ink);font-weight:700;border-radius:13px;text-decoration:none}
+a:hover{background:#effff6}
+@media(max-width:900px){main{max-width:540px;padding:24px 0;gap:25px}article{grid-template-columns:1fr;gap:24px}h1{font-size:clamp(38px,10.5vw,52px)}p{margin-top:14px}footer{flex-direction:column-reverse;text-align:center}a{width:100%}}
+@media(max-width:520px){h2{padding:20px 18px 16px;gap:11px;font-size:20px}.line{margin:0 18px;padding:16px 0}.total{padding:10px 18px}#price{font-size:32px}.counter{gap:4px;margin-right:0}.brand{font-size:12px;gap:8px}.brand:before{width:20px;height:12px}header span{font-size:12px}body{font-size:16px}a{font-size:15px;padding:14px 8px}}
+@media(max-width:365px){.line.rooms{flex-wrap:wrap}.rooms label{width:100%}.counter{margin:0}header span{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">HARBOR DESK</div><span>Interactive demo</span></header>
+<article>
+<div><h1>What would<br>this clean <em>cost?</em></h1>
+<p>Try changing the number of extra rooms. The base clean includes a kitchen and bathroom. Each extra room adds $20.</p>
+</div>
+<div class="card">
+<h2><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 14L16 3l13 11v14h-9V18h-8v10H3Z"/></svg>House cleaning</h2>
+<div class="line"><span>Base clean</span><b>$80</b></div>
+<div class="line rooms">
+<label for="count">Extra rooms<small>$20 per room</small></label>
+<div class="counter">
+<button type="button" aria-label="Remove one room" id="minus">−</button>
+<output id="count">2</output>
+<button type="button" aria-label="Add one room" id="plus">+</button>
+</div><b id="extra">$40</b>
+</div>
+<div class="total" aria-live="polite" aria-atomic="true">Estimated total <span id="price">$120</span></div>
+</div>
+</article>
+<footer><p>Fictional rates for this AI-assisted example. Get a custom calculator for one public rate card, with up to five inputs and one revision.</p>
+<a href="https://contra.com/s/F23Aqv6s-custom-quote-calculator-for-your-website" target="_blank" rel="noopener">View the $149 service on Contra <span aria-hidden="true">↗</span></a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+let rooms=2
+function change(step){
+ rooms=Math.min(12,Math.max(0,rooms+step))
+ byId('minus').disabled=rooms===0
+ byId('plus').disabled=rooms===12
+ byId('count').value=rooms
+ byId('extra').textContent='$'+20*rooms
+ byId('price').textContent='$'+(80+20*rooms)
+}
+byId('minus').onclick=()=>change(-1)
+byId('plus').onclick=()=>change(1)
+change(0)
+</script>
+</body></html>
