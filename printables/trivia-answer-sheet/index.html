@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printable trivia answer sheet: two per page, 8 or 10 questions | Tallywren</title>
+<meta name="description" content="Free pub quiz answer sheet for teams. Two slips per page with team name, round number, numbered answer lines and a score box. Choose 8 or 10 questions. Letter or A4.">
+<link rel="canonical" href="https://tallywren.net/printables/trivia-answer-sheet/">
+<style>
+*{box-sizing:border-box}
+body{background:#f5f4f0;color:#1e2633;font:17px/1.5 system-ui,sans-serif;margin:0}
+header{border-bottom:1px solid #d7d5cc}
+nav,main,footer{max-width:900px;padding:0 22px;margin:auto}
+nav{display:flex;align-items:center;gap:18px;padding-block:16px;font-size:15px}
+a{color:#264f86;text-underline-offset:3px}
+.logo{font-size:21px;font-weight:750;text-decoration:none;color:#1e2633}
+main{padding-top:28px}
+.label{font-size:14px;color:#8a3b12;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;max-width:720px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border:1px solid #d7d5cc;border-radius:12px;padding:16px;margin:18px 0}
+.seg{display:flex;border:1px solid #9ea3ad;border-radius:8px;overflow:hidden}
+.seg label{display:flex;align-items:center;gap:6px;padding:0 14px;min-height:46px;cursor:pointer;font-weight:700}
+.seg label+label{border-left:1px solid #9ea3ad}
+.seg input{width:18px;height:18px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;background:#264f86;color:#fff;min-height:46px;padding:0 22px}
+.page{background:#fff;border:1px solid #d7d5cc;border-radius:12px;padding:0 18px}
+.slip{padding:16px 0;display:flex;flex-direction:column}
+.slip+.slip{border-top:2px dashed #8c8f96}
+.top{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:end}
+.field{border-bottom:1.5px solid #1e2633;padding-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a5160;min-height:38px;display:flex;align-items:flex-end}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.qs li{display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #9ea3ad;height:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.qs li span{width:24px;text-align:right;color:#4a5160}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
+.score{border:2px solid #1e2633;border-radius:6px;width:120px;height:52px;padding:4px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a5160}
+.joker{font-size:13px;color:#4a5160}
+aside{padding:20px;background:#e3e9f2;border-radius:12px;margin:22px 0;max-width:680px}
+aside h2{font-size:21px;margin:0 0 6px}
+aside p{margin:6px 0}
+.cta{display:inline-block;color:#fff;font-weight:700;background:#264f86;border-radius:8px;padding:12px 22px;text-decoration:none;margin-top:6px}
+footer{color:#5a6070;font-size:15px;padding-block:28px}
+@media(max-width:560px){.qs{grid-template-columns:1fr}.top{grid-template-columns:1fr}.cta{display:block;text-align:center}}
+@media print{
+  @page{margin:0.4in}
+  body{background:#fff}
+  header,footer,.controls,.label,h1,.intro,aside{display:none}
+  main{padding:0;max-width:none}
+  .page{border:0;border-radius:0;padding:0;height:calc(100vh - 0.1in);display:flex;flex-direction:column}
+  .slip{flex:1;padding:0.12in 0}
+  .qs{grid-template-columns:1fr 1fr}
+  .qs li{height:0.36in}
+}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="../../">Tallywren</a><a href="../">All printables</a></nav></header>
+<main>
+<p class="label">Free printable · Pub quiz and trivia night</p>
+<h1>Trivia answer sheet: two slips per page, 8 or 10 questions</h1>
+<p class="intro">One slip per team per round. Each has a team name line, round number, numbered answer lines and a score box for the marker. Print, cut across the middle and hand out.</p>
+<div class="controls">
+<div class="seg" role="radiogroup" aria-label="Questions per round"><label><input type="radio" name="q" value="8" checked> 8 questions</label><label><input type="radio" name="q" value="10"> 10 questions</label></div>
+<button id="print" type="button">Print answer sheets</button>
+</div>
+<div class="page" id="page"></div>
+<aside>
+<h2>Need the questions too?</h2>
+<p>Try the free <a href="../../daily-radio/">Daily Radio Trio</a> word game. For a ready-made night, the Radio Club Host Kit has 24 original clues in three 8-question rounds (they fit the 8-question sheet), an answer key and a host guide, as Letter and A4 PDFs.</p>
+<a class="cta" href="https://cedarandledger.gumroad.com/l/radio-club-host-kit?utm_source=quiz_sheet" rel="noopener">Get the Radio Club Host Kit for $9 ↗</a>
+<p style="margin-top:12px">Keeping score for a lot of teams? Use the free <a href="../../tools/trivia-scorekeeper/">trivia scorekeeper</a>.</p>
+</aside>
+</main>
+<footer>Free to print and share. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function slip(n){let q='';for(let i=1;i<=n;i++)q+='<li><span>'+i+'.</span></li>';
+  return '<section class="slip"><div class="top"><div class="field">Team name</div><div class="field">Round</div></div><ol class="qs">'+q+'</ol><div class="foot"><span class="joker">Joker played this round? ☐ Yes</span><div class="score">Score</div></div></section>'}
+function build(){const n=+document.querySelector('input[name=q]:checked').value;$('page').innerHTML=slip(n)+slip(n)}
+document.querySelectorAll('input[name=q]').forEach(r=>r.onchange=build);
+$('print').onclick=()=>window.print();
+build();
+</script>
+</body>
+</html>
