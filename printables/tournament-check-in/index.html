@@ -86,14 +86,14 @@ footer{border-top:1px solid #cfd8e5;padding:18px 0 36px;font-size:14px;margin-to
 <footer>Free printable from Tallywren. Nothing you type is sent anywhere. Made with AI assistance.</footer>
 <script>
 const $=id=>document.getElementById(id)
-const sample=[['Net Ninjas',1,'present'],['Sand Sharks',2,'present'],['Block Party',3,'present'],['Dig Deep',4,'present'],['Set to Kill',5,'present'],['Ace Holes Club',6,'absent'],['Sideout Crew',7,'present'],['Pass Masters',8,'present'],['Bump Squad',9,'present'],['Spike Lee Jr.',10,'present'],['Free Ballers',11,'present'],['Court Jesters',12,'present'],['Rally Cats',13,'present'],['Late Arrivals',14,'standby'],['Kill Shot',15,'present'],['Hit List','','absent']]
+const sample=[['Net Ninjas',1,'present'],['Sand Sharks',2,'present'],['Block Party',3,'present'],['Dig Deep',4,'present'],['Set to Kill',5,'present'],['Ace Avengers',6,'absent'],['Sideout Crew',7,'present'],['Pass Masters',8,'present'],['Bump Squad',9,'present'],['Spike Lee Jr.',10,'present'],['Free Ballers',11,'present'],['Court Jesters',12,'present'],['Rally Cats',13,'present'],['Late Arrivals',14,'standby'],['Kill Shot',15,'present'],['Hit List','','absent']]
 function build(n,data){
   const tb=$('rows');tb.innerHTML=''
   for(let i=0;i<n;i++){
     const d=data&&data[i]||['','','']
     const tr=document.createElement('tr')
     if((i+1)%16===0&&i+1<n)tr.className='brk'
-    tr.innerHTML=`<td>${i+1}</td><td><input class="team" maxlength="40" aria-label="Team ${i+1}"></td><td class="seed"><input type="number" min="1" max="99" aria-label="Seed ${i+1}"></td><td class="st"><select aria-label="Status ${i+1}"><option value="">—</option><option value="present">Present</option><option value="absent">Absent</option><option value="standby">Standby</option></select></td>`
+    tr.innerHTML=`<td>${i+1}</td><td><input class="team" maxlength="40" aria-label="Team ${i+1}"></td><td class="seed"><input type="number" min="1" max="99" aria-label="Seed ${i+1}"></td><td class="st"><select aria-label="Status ${i+1}"><option value="">P / A / S</option><option value="present">Present</option><option value="absent">Absent</option><option value="standby">Standby</option></select></td>`
     tr.querySelector('.team').value=d[0];tr.querySelector('[type=number]').value=d[1];tr.querySelector('select').value=d[2]
     tb.append(tr)
   }
