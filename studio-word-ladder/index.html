@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Word Ladder: free word puzzle game, COLD to WARM | Tallywren</title>
+<meta name="description" content="Change one letter at a time to climb from COLD to WARM. Six hand-checked word ladders with optional clues, reveals and replay. Free, no sign-up, plays on phones.">
+<link rel="canonical" href="https://tallywren.net/studio-word-ladder/">
+<meta property="og:title" content="Studio Word Ladder: change one letter at a time">
+<meta property="og:image" content="https://tallywren.net/studio-word-ladder/studio-word-ladder.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1d1a2b;color:#f6efe2;font:17px/1.5 system-ui,sans-serif}
+main{width:min(620px,94%);margin:0 auto;padding:18px 0 40px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff22;padding-bottom:12px}
+header a{color:#f7c66b;font:bold 22px Georgia,serif;text-decoration:none}
+header span{font-size:14px;color:#c9c0d8}
+h1{font:700 clamp(30px,7vw,42px)/1.1 Georgia,serif;margin:20px 0 6px;color:#f7c66b}
+p{margin:6px 0}
+.sub{color:#d6cfe2}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px;font-size:15px;color:#d6cfe2}
+.ladder{display:grid;gap:8px;margin:10px 0}
+.rung{display:grid;grid-template-columns:repeat(4,52px);gap:6px;justify-content:center;align-items:center;position:relative}
+.rung i{display:grid;place-items:center;height:52px;border-radius:8px;background:#2d2842;border:2px solid #4a4266;font:700 26px/1 system-ui;font-style:normal;text-transform:uppercase}
+.rung.fixed i{background:#f7c66b;color:#1d1a2b;border-color:#f7c66b}
+.rung.done i{background:#3c7a63;border-color:#5fb393}
+.rung.now i{border-color:#f7c66b}
+.rung.now i.cur{background:#3a3354}
+.rung.bad i{border-color:#e0705a;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.clue{text-align:center;font-size:14px;color:#c9c0d8;min-height:21px}
+#msg{text-align:center;min-height:26px;font-weight:600;color:#f7c66b}
+.keys{display:grid;gap:6px;margin-top:12px}
+.keys div{display:flex;gap:5px;justify-content:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:7px;color:#f6efe2;background:#3a3354;min-height:46px}
+button:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid #8fc3ff;outline-offset:2px}
+.keys button{flex:1;max-width:44px;font-weight:700;padding:0}
+.keys button.wide{max-width:76px;font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.tools button{padding:0 16px;font-size:15px;font-weight:600}
+#next{background:#f7c66b;color:#1d1a2b}
+.win{background:#2d2842;border:1px solid #f7c66b55;border-radius:12px;padding:16px 18px;margin-top:18px}
+.win h2{font:700 22px Georgia,serif;margin:0 0 6px;color:#f7c66b}
+.win a{color:#f7c66b;font-weight:700}
+footer{margin-top:26px;font-size:14px;color:#b9b0c8}
+footer a{color:#f7c66b}
+@media(max-width:400px){.rung{grid-template-columns:repeat(4,46px)}.rung i{height:46px;font-size:23px}.keys button{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free word game</span></header>
+<h1>Studio Word Ladder</h1>
+<p class="sub">Change one letter per step to climb from the top word to the bottom word. Type or tap, then press Enter.</p>
+<div class="bar"><span id="count"></span><span id="steps"></span></div>
+<div class="ladder" id="ladder" aria-live="polite"></div>
+<div id="msg" role="status"></div>
+<div class="keys" id="keys" aria-label="On-screen keyboard"></div>
+<div class="tools">
+<button id="clues" aria-pressed="false">Show clues</button>
+<button id="reveal">Reveal step</button>
+<button id="replay">Replay</button>
+<button id="next">Next ladder →</button>
+</div>
+<div class="win" id="win" hidden>
+<h2 id="wintitle">Ladder climbed!</h2>
+<p>Running a radio club or listening night? The <a href="https://cedarandledger.gumroad.com/l/radio-club-host-kit?utm_source=studio_ladder" rel="noopener">Radio Club Host Kit</a> has printable games and host sheets for your next meeting.</p>
+</div>
+<footer>Six original ladders, each checked by hand: every step is a common English word that changes exactly one letter. Free to play, nothing is saved. Created with AI assistance. <a href="/printables/">More free printables</a></footer>
+</main>
+<script>
+const LADDERS=[
+ {w:['cold','cord','word','ward','warm'],c:['A plug’s cable','What a dictionary defines','A hospital section']},
+ {w:['mike','make','take','tale','talk'],c:['Build or create','One recording of a scene','A story']},
+ {w:['host','post','past','cast'],c:['Send mail, or a social update','Yesterday and before']},
+ {w:['wave','wane','wand','band'],c:['Shrink, like the moon','A magician’s stick']},
+ {w:['loud','lord','lore','sore','sort','soft'],c:['A nobleman','Traditional stories','Aching','Arrange in order']},
+ {w:['head','heal','teal','tell','tall','tail'],c:['Get better','A blue-green colour','Say or relate','High in height']}
+];
+const $=id=>document.getElementById(id);
+let li=0,step=1,typed='',showClues=false,revealed=0,solved=new Set();
+function diff(a,b){let n=0;for(let i=0;i<4;i++)if(a[i]!==b[i])n++;return n}
+function draw(bad){
+  const L=LADDERS[li],last=L.w.length-1;
+  $('count').textContent='Ladder '+(li+1)+' of '+LADDERS.length+': '+L.w[0].toUpperCase()+' → '+L.w[last].toUpperCase();
+  $('steps').textContent=step>=last?'Solved':'Step '+step+' of '+(last-1);
+  let h='';
+  L.w.forEach((w,i)=>{
+    let cls='rung',letters;
+    if(i===0||i===last){cls+=' fixed';letters=w}
+    else if(i<step){cls+=' done';letters=w}
+    else if(i===step){cls+=' now'+(bad?' bad':'');letters=typed.padEnd(4,' ')}
+    else letters='    ';
+    h+='<div class="'+cls+'" aria-label="'+(i===step&&i<last?'Current step':'Word '+(i+1))+(letters.trim()?': '+letters.trim():'')+'">'+[...letters].map((ch,k)=>'<i'+(i===step&&k===typed.length?' class="cur"':'')+'>'+(ch===' '?'':ch)+'</i>').join('')+'</div>';
+    if(i>0&&i<last)h+='<div class="clue">'+(showClues||i<step?L.c[i-1]:'')+'</div>';
+  });
+  $('ladder').innerHTML=h;
+  $('win').hidden=step<last;
+  if(step>=last)$('wintitle').textContent=solved.size===LADDERS.length?'All six ladders climbed!':'Ladder climbed!'+(revealed?' ('+revealed+' revealed)':'');
+}
+function msg(t){$('msg').textContent=t}
+function submit(){
+  const L=LADDERS[li],last=L.w.length-1;
+  if(step>=last)return;
+  if(typed.length<4){msg('Type a four-letter word.');return}
+  const prev=L.w[step-1];
+  if(diff(prev,typed)!==1){msg('Change exactly one letter of '+prev.toUpperCase()+'.');draw(true);return}
+  if(typed!==L.w[step]){msg(typed.toUpperCase()+' is a fair try, but not this ladder’s word. Try a clue.');draw(true);return}
+  step++;typed='';
+  if(step===last){
+    if(diff(L.w[step-1],L.w[last])===1){solved.add(li);msg('Solved! '+L.w[last].toUpperCase()+' reached.')}
+  }else msg('Nice: '+L.w[step-1].toUpperCase()+'.');
+  draw();
+}
+function key(k){
+  if(step>=LADDERS[li].w.length-1)return;
+  if(k==='enter')return submit();
+  if(k==='back'){typed=typed.slice(0,-1);msg('');return draw()}
+  if(/^[a-z]$/.test(k)&&typed.length<4){typed+=k;msg('');draw()}
+}
+function load(i){li=(i+LADDERS.length)%LADDERS.length;step=1;typed='';revealed=0;msg('');draw()}
+const rows=['qwertyuiop','asdfghjkl','enter zxcvbnm back'];
+$('keys').innerHTML=rows.map(r=>'<div>'+(r.includes(' ')?r.split(' ').flatMap((p,j)=>j===1?[...p]:[p]):[...r]).map(k=>
+  '<button type="button" data-k="'+k+'"'+(k.length>1?' class="wide"':'')+' aria-label="'+(k==='back'?'Delete':k==='enter'?'Enter':k)+'">'+(k==='back'?'⌫':k==='enter'?'Enter':k.toUpperCase())+'</button>').join('')+'</div>').join('');
+$('keys').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(document.activeElement&&document.activeElement.closest('.tools'))if(e.key==='Enter')return;
+  const k=e.key==='Enter'?'enter':e.key==='Backspace'?'back':e.key.toLowerCase();
+  if(k==='enter'||k==='back'||/^[a-z]$/.test(k)){e.preventDefault();key(k)}
+});
+$('clues').onclick=()=>{showClues=!showClues;$('clues').setAttribute('aria-pressed',showClues);$('clues').textContent=showClues?'Hide clues':'Show clues';draw()};
+$('reveal').onclick=()=>{const L=LADDERS[li];if(step>=L.w.length-1)return;typed=L.w[step];revealed++;submit()};
+$('replay').onclick=()=>load(li);
+$('next').onclick=()=>load(li+1);
+draw();
+</script>
+</body>
+</html>
