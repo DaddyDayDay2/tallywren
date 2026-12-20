@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free consignment inventory sheet: drop-off receipt in two copies | Tallywren</title>
+<meta name="description" content="Fill in item codes, quantities and prices once, then print matching maker and shop copies of a consignment drop-off receipt on one page. Free, nothing uploaded.">
+<link rel="canonical" href="https://tallywren.net/printables/consignment-inventory-sheet/">
+<meta property="og:title" content="Free consignment drop-off receipt (two copies)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/consignment-inventory-sheet/">
+<style>
+*{box-sizing:border-box}
+body{background:#f6f7f4;color:#172e2c;font:17px/1.5 system-ui,sans-serif;margin:0}
+header{border-bottom:1px solid #d5dcd8}
+nav,main,footer{max-width:1000px;padding:0 22px;margin:auto}
+nav{display:flex;align-items:center;gap:18px;padding-block:16px;font-size:15px}
+a{color:#0f5c55;text-underline-offset:3px}
+.logo{font-size:21px;font-weight:750;text-decoration:none;color:#172e2c}
+main{padding-top:34px}
+.label{font-size:14px;color:#9d323c;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 12px}
+h1,h2{line-height:1.1;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(30px,4.2vw,44px);max-width:760px}
+h2{font-size:22px}
+.lead{max-width:680px}
+form{background:white;border:1px solid #d5dcd8;border-radius:12px;padding:20px;margin:24px 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+label{font-size:14px;font-weight:650;display:block}
+input{font:inherit;font-size:16px;width:100%;padding:8px 9px;border:1px solid #b9c7c2;border-radius:6px;margin-top:4px;background:white}
+table.entry{width:100%;border-collapse:collapse}
+table.entry th{font-size:13px;text-align:left;padding:4px 6px;color:#506360}
+table.entry td{padding:3px 4px}
+table.entry td:nth-child(1){width:18%}table.entry td:nth-child(3){width:12%}table.entry td:nth-child(4){width:16%}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 22px;cursor:pointer;background:#0f5c55;color:white}
+button.ghost{background:#e2efec;color:#0f5c55}
+.total{font-weight:700;margin-left:auto}
+aside{padding:20px;background:#e2efec;border-radius:12px;margin:26px 0;max-width:680px}
+aside p{margin:8px 0}
+h2.prev{margin-top:30px}
+#sheet{background:white;border:1px solid #d5dcd8;margin:14px 0 30px;padding:0}
+.copy{padding:.35in .45in;height:5.45in;display:flex;flex-direction:column;font-size:12px;line-height:1.35}
+.copy+.copy{border-top:1.5px dashed #6b7d79}
+.copy h3{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
+.copy h3 span{font-size:11px;letter-spacing:.1em;color:#9d323c}
+.copy .info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 16px;margin:8px 0}
+.copy .info b{font-weight:650;color:#506360;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;display:block}
+.copy .info div{border-bottom:1px solid #9aa9a5;min-height:30px}
+.copy table{width:100%;border-collapse:collapse;margin-top:4px}
+.copy th,.copy td{border:1px solid #9aa9a5;padding:3px 6px;height:21px;text-align:left}
+.copy th{background:#eef4f2;font-size:10.5px}
+.copy td.n{text-align:right}
+.copy .terms{margin:auto 0 0;font-size:10.5px;color:#334}
+.copy .sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}
+.copy .sign div{border-top:1px solid #172e2c;padding-top:3px;font-size:10.5px}
+footer{color:#506360;font-size:15px;padding-block:28px}
+@media(max-width:760px){.meta{grid-template-columns:1fr}#sheet{overflow-x:auto}#sheet .copy{min-width:7.5in}table.entry th:nth-child(2),table.entry td:nth-child(2){display:none}button{width:100%}.total{margin-left:0}}
+@media print{@page{size:letter;margin:0}body{background:white}header,form,aside,footer,.noprint,h1,.label,.lead,h2.prev{display:none}main{padding:0;max-width:none}#sheet{border:0;margin:0}}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="../../">Tallywren</a><a href="../">All printables</a></nav></header>
+<main>
+<p class="label">Free printable · For makers and shops</p>
+<h1>Consignment drop-off receipt, two copies on one page</h1>
+<p class="lead">Leaving stock at a boutique or gift shop? Type each item once. The page prints a matching maker copy and shop copy to sign and cut apart. Nothing you type leaves your browser.</p>
+<form id="f" onsubmit="return false">
+<div class="meta">
+<label>Maker or artist<input id="maker" placeholder="Willow Studio"></label>
+<label>Shop<input id="shop" placeholder="Main Street Gifts"></label>
+<label>Drop-off date<input id="date" type="date"></label>
+<label>Shop commission (%)<input id="comm" inputmode="decimal" placeholder="35"></label>
+<label>Pick up unsold items by<input id="pickup" type="date"></label>
+<label>Payout schedule<input id="pay" placeholder="Monthly, by the 10th"></label>
+</div>
+<table class="entry"><thead><tr><th>Item code</th><th>Description</th><th>Qty</th><th>Price ($)</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="actions"><button type="button" onclick="print()">Print both copies</button><button type="button" class="ghost" id="sample">Fill a sample</button><span class="total" id="tot"></span></div>
+</form>
+<aside>
+<h2>Selling outright instead?</h2>
+<p>If the shop is buying your stock rather than taking it on consignment, use the free <a href="../../wholesale-order-form/">wholesale order form</a>.</p>
+</aside>
+<h2 class="prev">Print preview</h2>
+<p class="noprint" style="font-size:15px;color:#506360">US Letter. Leave rows blank to fill them in by hand.</p>
+<div id="sheet"></div>
+</main>
+<footer>Free to print and share. A record-keeping form, not legal advice. Made with AI help.</footer>
+<script>
+const N=10,rows=document.getElementById('rows');
+for(let i=0;i<N;i++)rows.insertAdjacentHTML('beforeend',`<tr><td><input aria-label="Item code ${i+1}"></td><td><input aria-label="Description ${i+1}"></td><td><input aria-label="Quantity ${i+1}" inputmode="numeric"></td><td><input aria-label="Price ${i+1}" inputmode="decimal"></td></tr>`);
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtD=v=>v?new Date(v+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+function render(){
+ let items=0,value=0,body='';
+ [...rows.rows].forEach(r=>{const v=[...r.querySelectorAll('input')].map(x=>x.value.trim());const q=parseFloat(v[2]),p=parseFloat(v[3]);
+  if(q>0)items+=q; if(q>0&&p>=0)value+=q*p;
+  body+=`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td class="n">${esc(v[2])}</td><td class="n">${isFinite(p)?'$'+p.toFixed(2):''}</td><td class="n">${q>0&&p>=0?'$'+(q*p).toFixed(2):''}</td></tr>`;});
+ const c=$('comm').value.trim();
+ const copy=who=>`<div class="copy"><h3>Consignment drop-off receipt <span>${who} COPY</span></h3>
+ <div class="info"><div><b>Maker</b>${esc($('maker').value)}</div><div><b>Shop</b>${esc($('shop').value)}</div><div><b>Drop-off date</b>${fmtD($('date').value)}</div>
+ <div><b>Shop commission</b>${c?esc(c)+'%':''}</div><div><b>Pick up unsold by</b>${fmtD($('pickup').value)}</div><div><b>Payout</b>${esc($('pay').value)}</div></div>
+ <table><thead><tr><th style="width:16%">Item code</th><th>Description</th><th style="width:9%">Qty</th><th style="width:14%">Price each</th><th style="width:15%">Line value</th></tr></thead><tbody>${body}
+ <tr><th colspan="2" style="text-align:right">Total</th><th class="n">${items||''}</th><th></th><th class="n">${value?'$'+value.toFixed(2):''}</th></tr></tbody></table>
+ <p class="terms">Items stay the maker's property until sold. The shop pays the maker the selling price minus commission on the schedule above.</p>
+ <div class="sign"><div>Maker signature</div><div>Received by (shop)</div></div></div>`;
+ $('sheet').innerHTML=copy('MAKER')+copy('SHOP');
+ $('tot').textContent=items?`${items} items · $${value.toFixed(2)} at display price`:'';
+}
+$('f').addEventListener('input',render);
+$('sample').onclick=()=>{ $('maker').value='Willow Studio';$('shop').value='Main Street Gifts';$('date').value='2027-01-08';$('comm').value='35';$('pickup').value='2027-04-08';$('pay').value='Monthly, by the 10th';
+ [['WS-01','Mug, speckled blue','4','28'],['WS-02','Ring dish','6','14'],['WS-03','Bud vase','3','22']].forEach((v,i)=>rows.rows[i].querySelectorAll('input').forEach((x,j)=>x.value=v[j]));render();};
+render();
+</script>
+</body>
+</html>

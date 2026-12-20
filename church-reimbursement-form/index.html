@@ -34,6 +34,8 @@
   .rf input{border:0;border-bottom:1px solid #999;border-radius:0;background:none;min-height:0;padding:2px 0}
   .rf input::placeholder{color:transparent}
   .total{background:none;border:1px solid #000}
+  .rf input[type=date]:invalid{color:transparent}
+  input::-webkit-calendar-picker-indicator{display:none}
 }
 </style>
 </head>
@@ -50,7 +52,7 @@
     <div class="f"><label for="min">Ministry or event</label><input type="text" id="min" placeholder="e.g. Youth retreat, March 2027"></div>
   </div>
   <div class="two">
-    <div class="f"><label for="sub">Date submitted</label><input type="date" id="sub"></div>
+    <div class="f"><label for="sub">Date submitted</label><input type="date" required id="sub"></div>
     <div class="f"><label for="bud">Budget line (if known)</label><input type="text" id="bud" placeholder="e.g. Youth supplies"></div>
   </div>
   <div class="wide">
@@ -68,7 +70,7 @@
   </ul>
   <div class="two" style="margin-top:18px">
     <div class="f"><label for="ref">Payment reference (filled in by treasurer)</label><input type="text" id="ref" placeholder="e.g. check number"></div>
-    <div class="f"><label for="paid">Date paid</label><input type="date" id="paid"></div>
+    <div class="f"><label for="paid">Date paid</label><input type="date" required id="paid"></div>
   </div>
   <div class="sigs">
     <div><div class="ln"></div>Volunteer signature</div>
@@ -97,7 +99,7 @@
 <script>
 const lines=document.getElementById('lines'),tot=document.getElementById('tot');
 function sum(){let t=0;lines.querySelectorAll('.a').forEach(i=>{const v=parseFloat(i.value);if(isFinite(v))t+=v});tot.textContent='$'+t.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function add(){const r=document.createElement('tr');r.innerHTML='<td class="dt"><input type="date" aria-label="Receipt date"></td><td><input type="text" aria-label="Store and what you bought" placeholder="e.g. Walmart, craft paper and glue"></td><td class="amt"><input class="a" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount"></td><td><button type="button" class="del" aria-label="Remove line">×</button></td>';r.querySelector('.del').onclick=()=>{r.remove();sum()};r.querySelector('.a').oninput=sum;lines.appendChild(r)}
+function add(){const r=document.createElement('tr');r.innerHTML='<td class="dt"><input type="date" required aria-label="Receipt date"></td><td><input type="text" aria-label="Store and what you bought" placeholder="e.g. Walmart, craft paper and glue"></td><td class="amt"><input class="a" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount"></td><td><button type="button" class="del" aria-label="Remove line">×</button></td>';r.querySelector('.del').onclick=()=>{r.remove();sum()};r.querySelector('.a').oninput=sum;lines.appendChild(r)}
 for(let i=0;i<5;i++)add();
 document.getElementById('add').onclick=add;
 </script>
