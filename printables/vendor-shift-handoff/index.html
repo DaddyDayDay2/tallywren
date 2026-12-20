@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free vendor booth shift handoff sheet: cash count and drawer check | Tallywren</title>
+<meta name="description" content="Free printable shift handoff sheet for craft fair and market booths run by volunteers. Count the cash box by bill and coin, work out expected cash, see if the drawer is over or short, and get both initials.">
+<link rel="canonical" href="https://tallywren.net/printables/vendor-shift-handoff/">
+<style>
+*{box-sizing:border-box}
+body{background:#f7f3ec;color:#2a2320;font:17px/1.5 system-ui,sans-serif;margin:0}
+header{border-bottom:1px solid #ddd3c4}
+nav,main,footer{max-width:900px;padding:0 20px;margin:auto}
+nav{display:flex;align-items:center;gap:18px;padding-block:16px;font-size:15px}
+a{color:#8a3b2a;text-underline-offset:3px}
+.logo{font-size:21px;font-weight:750;text-decoration:none;color:#2a2320}
+main{padding-top:26px}
+.label{font-size:14px;color:#8a3b2a;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;max-width:760px}
+.sheet{background:#fff;border:1px solid #ddd3c4;border-radius:12px;padding:18px;margin:16px 0}
+.sheet h2{font-size:20px;margin:0 0 6px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.meta label,.blk label{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6b5f57;display:block}
+.meta input{width:100%;font:inherit;border:0;border-bottom:1.5px solid #2a2320;min-height:36px;background:transparent}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #cfc4b4;padding:3px 6px;height:34px;font-size:15px}
+th{background:#f1ebe1;font-size:13px;text-align:left}
+td.r{text-align:right;width:120px;white-space:nowrap}
+td input{width:100%;font:inherit;border:0;text-align:right;min-height:30px;background:transparent}
+tr.sum td{font-weight:800;background:#f7f3ec}
+tr.res td{font-weight:800;font-size:17px}
+.short{color:#b3261e}.over{color:#1d6b3a}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.sig div{border-bottom:1.5px solid #2a2320;min-height:40px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6b5f57;display:flex;align-items:flex-end}
+.note{font-size:13px;color:#6b5f57;margin:8px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;background:#8a3b2a;color:#fff;min-height:46px;padding:0 18px}
+button.alt{background:#eee6da;color:#2a2320}
+aside{padding:20px;background:#efe3d3;border-radius:12px;margin:20px 0;max-width:700px}
+aside p{margin:6px 0}
+.cta{display:inline-block;color:#fff;font-weight:700;background:#8a3b2a;border-radius:8px;padding:12px 22px;text-decoration:none;margin-top:6px}
+footer{color:#6b5f57;font-size:15px;padding-block:28px}
+@media(max-width:640px){.cols,.meta,.sig{grid-template-columns:1fr}.cta{display:block;text-align:center}}
+@media print{*:focus{outline:none!important}td input{border:0!important}@page{margin:0.45in}header,footer,aside,.intro,.label,h1,.tools{display:none}body{background:#fff;font-size:12pt}main{padding:0}.sheet{border:0;padding:0;margin:0}.cols{grid-template-columns:1fr 1fr}th,td{height:0.32in}}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="../../">Tallywren</a><a href="../">All printables</a></nav></header>
+<main>
+<p class="label">Free printable · Craft fair and market booths</p>
+<h1>Vendor booth shift handoff sheet</h1>
+<p class="intro">When one volunteer hands the cash box to the next, count it together on this sheet. Fill it in on screen and the totals work themselves out, or print it blank and use a pen. Cash only: card and app payments never go in the box, so leave them off.</p>
+<div class="tools"><button id="print" type="button">Print this sheet</button><button id="blank" type="button" class="alt">Print blank</button></div>
+<section class="sheet" id="sheet">
+<h2>Cash box shift handoff</h2>
+<div class="meta"><div><label for="m1">Booth / event</label><input id="m1"></div><div><label for="m2">Date</label><input id="m2"></div><div><label for="m3">Shift time</label><input id="m3"></div></div>
+<div class="cols">
+<div class="blk"><table><thead><tr><th>Cash count</th><th>Qty</th><th class="r">Amount</th></tr></thead><tbody id="den"></tbody></table></div>
+<div class="blk"><table><thead><tr><th colspan="2">Drawer check (cash only)</th></tr></thead><tbody>
+<tr><td>Opening cash (float)</td><td class="r"><input id="open" inputmode="decimal" aria-label="Opening cash"></td></tr>
+<tr><td>+ Cash sales recorded</td><td class="r"><input id="sales" inputmode="decimal" aria-label="Cash sales recorded"></td></tr>
+<tr><td>− Cash refunds</td><td class="r"><input id="refunds" inputmode="decimal" aria-label="Cash refunds"></td></tr>
+<tr><td>− Cash removed (drops, payouts)</td><td class="r"><input id="removed" inputmode="decimal" aria-label="Cash removed"></td></tr>
+<tr class="sum"><td>= Expected cash</td><td class="r" id="expected"></td></tr>
+<tr class="sum"><td>Counted cash (from the left)</td><td class="r" id="counted2"></td></tr>
+<tr class="res"><td>Difference (over / short)</td><td class="r" id="diff"></td></tr>
+</tbody></table>
+<div class="sig" style="grid-template-columns:1fr;margin-top:10px"><div>Notes (why over or short)</div></div><p class="note">Do not include card, tap or app payments. They are never in the cash box.</p></div>
+</div>
+<div class="sig"><div>Outgoing volunteer initials</div><div>Incoming volunteer initials</div></div>
+</section>
+<aside>
+<p><strong>Tired of paper tallies?</strong> Booth Tally is our $15 offline desktop sales log. It keeps cash and card totals and stock counts, checks the drawer at close, and exports a CSV.</p>
+<a class="cta" href="https://cedarandledger.gumroad.com/l/stall-finch-booth-tally?utm_source=tallywren&amp;utm_campaign=vendor_shift" rel="noopener">Get Booth Tally for $15 ↗</a>
+<p style="margin-top:12px">Also free: <a href="../../craft-fair-change-calculator/">how much change to bring</a> and the <a href="../../craft-fair-sales-tally/">craft fair sales tally</a>.</p>
+</aside>
+</main>
+<footer>Free to print and share. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const D=[['$100 bills',100],['$50 bills',50],['$20 bills',20],['$10 bills',10],['$5 bills',5],['$1 bills',1],['Quarters',.25],['Dimes',.1],['Nickels',.05],['Pennies',.01]];
+const money=v=>'$'+(Math.round(v*100)/100).toFixed(2);
+// exposed for tests
+function drawerCheck(open,sales,refunds,removed,counted){const exp=Math.round((open+sales-refunds-removed)*100)/100;const diff=Math.round((counted-exp)*100)/100;return {exp,diff}}
+window.drawerCheck=drawerCheck;
+$('den').innerHTML=D.map(([n],i)=>'<tr><td>'+n+'</td><td><input data-i="'+i+'" inputmode="numeric" aria-label="Number of '+n+'"></td><td class="r" id="a'+i+'"></td></tr>').join('')+'<tr class="sum"><td colspan="2">Counted cash</td><td class="r" id="counted"></td></tr>';
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
+function calc(){
+  let c=0,any=false;D.forEach(([,v],i)=>{const q=parseInt(document.querySelector('[data-i="'+i+'"]').value);const a=isNaN(q)?0:q*v;if(!isNaN(q))any=true;c+=a;$('a'+i).textContent=isNaN(q)?'':money(a)});
+  const filled=['open','sales','refunds','removed'].some(id=>$(id).value.trim()!=='');
+  const {exp,diff}=drawerCheck(num('open'),num('sales'),num('refunds'),num('removed'),c);
+  $('counted').textContent=any?money(c):'';$('counted2').textContent=any?money(c):'';$('expected').textContent=filled?money(exp):'';
+  const d=$('diff');d.className='r'+(diff<0?' short':diff>0?' over':'');
+  d.textContent=(filled&&any)?(diff===0?'$0.00 balanced':money(Math.abs(diff))+(diff<0?' short':' over')):'';
+}
+document.getElementById('sheet').addEventListener('input',calc);
+$('print').onclick=()=>window.print();
+$('blank').onclick=()=>{const saved=[...document.querySelectorAll('#sheet input')].map(i=>i.value);document.querySelectorAll('#sheet input').forEach(i=>i.value='');calc();window.print();document.querySelectorAll('#sheet input').forEach((i,k)=>i.value=saved[k]);calc()};
+calc();
+</script>
+</body>
+</html>
