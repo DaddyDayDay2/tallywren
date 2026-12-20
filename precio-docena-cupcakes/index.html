@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto cobrar por una docena de cupcakes? | Tallywren</title>
+<meta name="description" content="Calcula el precio de venta por docena de cupcakes en dólares. Incluye tu tiempo, las piezas sobrantes y las cajas. Copia una cotización en español.">
+<meta property="og:description" content="Calcula el costo de las tandas completas y copia una cotización en español.">
+<link rel="canonical" href="https://tallywren.net/precio-docena-cupcakes/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9f2;color:#392333;font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(94%,960px);margin:auto}
+header,section,aside{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:20px 0;border-bottom:1px solid #e0cfc7;font-size:14px}
+a{color:#90274b;text-underline-offset:3px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+h1,h2,.price{font: bold 32px/1.08 Georgia,serif;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(36px,5vw,52px);max-width:690px;text-wrap:balance}
+h2{font-size:26px;margin-bottom:14px}
+section{padding:32px 0}
+section p,aside p{margin:10px 0 0}
+svg{width:128px;flex:none;transform:rotate(8deg);margin-right:4%}
+article{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+form,.result,aside{border-radius:22px;padding:26px;min-width:0}
+form{background:white;border:1px solid #e2cec4}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+label{display:flex;flex-direction:column;justify-content:end;font-weight:600;font-size:14px;min-width:0}
+input,textarea{background:#fffcf9;color:#392333;border-radius:9px;border:1px solid #bca9a3;font:inherit;font-weight:400;padding:10px;width:100%;font-size:17px;margin-top:5px}
+button{cursor:pointer;font:inherit;font-weight:bold;border:0;background:transparent;color:#922449;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.result{background:#452239;color:white}
+.price{font-size:clamp(36px,5vw,54px);color:#ffcdab;display:block;overflow-wrap:anywhere}
+small,footer{font-size:14px}
+dl{margin:16px 0}
+dl div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #78475f;flex-wrap:wrap}
+dd{overflow-wrap:anywhere;margin:0;font-weight:bold}
+textarea{resize:vertical;font-size:16px}
+.result button,aside a{display:inline-block;background:#ffcdab;color:#452239;padding:10px 16px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:8px}
+aside{background:#fae5de;margin:18px 0 26px}
+aside a{background:#90274b;color:white;flex:none;text-align:center;margin:0}
+aside h2{margin:0}
+details{margin:16px 0}
+summary{cursor:pointer;font-weight:bold}
+footer{border-top:1px solid #e0cfc7;padding:18px 0 36px}
+@media(max-width:760px){article{grid-template-columns:1fr}svg{display:none}aside{display:block}aside a{margin-top:16px}main,header,footer{width:92%}form,.result,aside{padding:18px}section{padding:22px 0}.fields{gap:12px}header{font-size:13px}}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../cake-pricing-calculator/" lang="en">Cake calculator (EN)</a></header>
+<main>
+<section>
+<div><h1>¿Cuánto cobrar por una docena de cupcakes?</h1>
+<p>Cambia el ejemplo con los datos de tu pedido. Todos los importes están en dólares (USD).</p></div>
+<svg viewBox="0 0 140 140" aria-hidden="true">
+<circle cx="70" cy="70" r="69" fill="#f9ded7"/>
+<path d="M28 77Q18 65 39 58Q32 47 55 42Q48 32 78 20Q73 32 94 40Q112 45 103 57Q121 64 112 77Z" fill="#fff7e8" stroke="#52243b" stroke-width="4"/>
+<path d="M40 58Q67 64 96 52M55 42Q68 46 80 40" fill="none" stroke="#e99491" stroke-width="5" stroke-linecap="round"/>
+<path d="M27 76H113L102 116Q70 123 38 116Z" fill="#bd4160" stroke="#52243b" stroke-width="4"/>
+<path d="M46 83L51 111M62 83L64 112M78 83L76 112M94 83L89 111" stroke="#ffc4ad" stroke-width="5"/>
+<circle cx="68" cy="21" r="10" fill="#b5254b"/>
+</svg>
+</section>
+<article>
+<form id="datos">
+<h2>Pedido y receta</h2>
+<div class="fields">
+<label>Docenas pedidas<input required type="number" name="docenas" min="1" max="500" value="3"></label>
+<label>Piezas útiles por tanda<input required type="number" name="piezas" min="1" max="1000" value="24"></label>
+<label>Ingredientes por tanda&nbsp;($)<input required type="number" min="0" max="9999" step=".01" value="12" name="ingredientes"></label>
+<label>Caja por docena&nbsp;($)<input required type="number" min="0" max="9999" step=".01" value="2" name="caja"></label>
+<label>Horas en todo el pedido<input required type="number" min="0" max="999" step=".01" value="2" name="horas"></label>
+<label>Pago por hora&nbsp;($)<input required type="number" min="0" max="9999" step=".01" value="15" name="pago"></label>
+<label>Otros gastos totales&nbsp;($)<input required type="number" min="0" max="99999" step=".01" value="3" name="otros"></label>
+<label>Margen deseado (%)<input required type="number" min="0" max="99" step=".01" value="25" name="margen"></label>
+</div>
+<small>Incluye el betún en los ingredientes y suma la entrega, la energía y la decoración extra en otros gastos.</small>
+<br><button type="reset">Restaurar ejemplo</button>
+</form>
+<div class="result">
+<div id="error" role="alert" hidden></div>
+<div id="salida">
+<div aria-live="polite">Precio por docena
+<strong id="precio" class="price"></strong>
+<span id="horno"></span></div>
+<dl>
+<div><dt>Costo total</dt><dd id="costo"></dd></div>
+<div><dt>Tu pago por el trabajo</dt><dd id="trabajo"></dd></div>
+<div><dt>Ganancia tras pagarte</dt><dd id="ganancia"></dd></div>
+<div><dt>Total del pedido</dt><dd id="total"></dd></div>
+</dl>
+<label>Texto para tu cliente<textarea rows="4" readonly id="mensaje"></textarea></label>
+<button type="button" id="copiar">Copiar cotización</button>
+<small id="aviso" role="status"></small>
+</div>
+</div>
+</article>
+<aside><div><h2>¿Repites la misma receta?</h2><p>Guarda los precios de tus ingredientes y calcula el costo por receta en nuestra plantilla en inglés para Excel y Google Sheets.</p></div>
+<a href="https://cedarandledger.gumroad.com/l/cake-pricing-calculator?utm_source=tallywren&amp;utm_medium=referral&amp;utm_campaign=precio_docena" rel="noopener">Ver plantilla · US$9</a></aside>
+<details open><summary>¿Por qué se cuentan los cupcakes que sobran?</summary>
+<p>Si vendes 36 y cada tanda rinde 24, necesitas dos tandas. El pedido cubre los ingredientes de las 48 piezas aunque te queden 12 sin vender. Si puedes preparar media receta, usa el rendimiento y el costo de media tanda en ambos campos.</p></details>
+<details><summary>¿Cómo se calcula el margen?</summary>
+<p>El costo total ya incluye tu pago. Con un margen del 25 %, ese costo representa el 75 % de la venta. En el ejemplo, divides $63 entre 0.75 y obtienes $84 por tres docenas. El precio por docena se redondea hacia arriba al centavo.</p></details>
+</main>
+<footer>Estimación sin impuestos. No constituye asesoría. Tus cifras se calculan en tu navegador. Creado con ayuda de IA.</footer>
+<script>
+const el=id=>document.getElementById(id), form=el('datos')
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const dinero=c=>usd.format(c/100)
+function calcular(){
+  el('aviso').textContent=''
+  const bad=form.querySelector(':invalid')
+  el('salida').hidden=!!bad
+  el('error').hidden=!bad
+  if(bad){
+    el('mensaje').value=''
+    el('error').textContent=bad.labels[0].textContent+' — '+bad.validationMessage
+    return
+  }
+  const n=k=>form.elements[k].valueAsNumber, cents=k=>Math.round(n(k)*100)
+  const d=n('docenas'), p=n('piezas'), tandas=Math.ceil(12*d/p)
+  const trabajo=Math.round(cents('horas')*cents('pago')/100)
+  const costo=tandas*cents('ingredientes')+d*cents('caja')+trabajo+cents('otros')
+  const precio=Math.ceil(costo*10000/((10000-cents('margen'))*d)), total=precio*d
+  for(const [k,v] of Object.entries({precio,costo,trabajo,ganancia:total-costo,total})) el(k).textContent=dinero(v)
+  el('horno').textContent=tandas+(tandas===1?' tanda':' tandas')+' · '+(p*tandas-12*d)+' piezas sobrantes'
+  el('mensaje').value='Pedido de '+(d*12)+' cupcakes a '+dinero(precio)+' USD por docena. Total sin impuestos: '+dinero(total)+' USD.'
+}
+form.oninput=calcular
+form.onsubmit=e=>e.preventDefault()
+form.onreset=()=>setTimeout(calcular,0)
+el('copiar').onclick=async()=>{
+  const mensaje=el('mensaje')
+  try{await navigator.clipboard.writeText(mensaje.value);el('aviso').textContent=' Copiada'}
+  catch{mensaje.focus();mensaje.select();el('aviso').textContent=' Copia el texto seleccionado.'}
+}
+calcular()
+</script>
+</body>
+</html>

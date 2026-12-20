@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free wholesale order form with case totals | Tallywren</title>
+<link rel="canonical" href="https://tallywren.net/wholesale-order-form/">
+<meta property="og:description" content="Enter case packs and unit prices to print a retailer order or save a PDF with a minimum order check.">
+<meta name="description" content="Build a free wholesale order form. Calculate cases, individual units and merchandise totals, check a minimum order and print or save a PDF.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:26px 24px 50px;background:#f6f4ec;color:#172f2c;font:16px/1.5 system-ui,sans-serif}
+a{color:#126257;text-underline-offset:4px}nav,.bar,.summary,aside{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{border-bottom:1px solid #c6cec4;padding-bottom:17px;font-size:14px}nav a:first-child{font:bold 24px Georgia;text-decoration:none;color:inherit}
+header{margin:36px 0 25px}h1{font:normal clamp(36px,5vw,56px)/1.07 Georgia;letter-spacing:-.04em;margin:9px 0}
+p{margin:6px 0;color:#465f58}.eyebrow{font:bold 12px system-ui;letter-spacing:.16em;color:#925025}
+section{background:white;border:1px solid #d6dcd1;border-radius:16px;padding:26px;box-shadow:0 5px 12px #26382208}
+h2{font:normal 24px Georgia;margin:0}button,input{font:inherit;color:inherit;border:1px solid #b3c1ba;border-radius:7px;padding:10px;background:white;min-width:0}
+input{width:100%;margin-top:5px;font-weight:400}button{cursor:pointer;font-weight:650;padding:10px 15px;font-size:14px}button:hover{background:#e6f2eb}button:focus-visible,input:focus{outline:3px solid #bd762e}
+label,.amount{font-size:13px;font-weight:650;min-width:0}.details,.line{display:grid;gap:14px;align-items:end;margin:18px 0}
+.details{grid-template-columns:2fr 2fr 1.2fr 1fr}
+.line{grid-template-columns:2.5fr 1fr .85fr 1fr 1.35fr 38px;margin:12px 0}
+input#notes,.line input,.details input{font-size:16px}.amount b{display:block;font-size:17px;padding:12px 0 9px;overflow-wrap:anywhere}
+.remove{font-size:21px;padding:5px 0;border-color:transparent}.actions{display:flex;gap:8px}
+hr{border:none;border-bottom:1px dashed #c5cfc7;margin:22px 0}
+.summary{background:#123f39;color:white;padding:22px;border-radius:10px;margin-top:22px;font-variant-numeric:tabular-nums}
+#total{display:block;font:34px Georgia;overflow-wrap:anywhere}.summary div{min-width:0}.summary small{display:block;color:#daebe0}
+#print{background:#ffe09a;border:none;padding:14px 20px;color:#213831}#print:hover{background:#ffd06b}
+aside{margin:24px 0;padding:0 6px}aside a{font-weight:bold}footer{font-size:13px;color:#50665e}#paper{display:none}
+@media(max-width:760px){body{padding:18px 14px}header{margin:26px 0 20px}section{padding:16px}.details{grid-template-columns:1fr 1fr}.line{grid-template-columns:repeat(3,1fr);gap:9px;border-bottom:1px solid #ddd;padding-bottom:12px}.line label:first-child{grid-column:1/4}.amount{grid-column:1/3}.amount b{display:inline;margin-left:12px}.remove{justify-self:end;width:42px}.summary{padding:16px}.bar{gap:10px}input{padding:9px 6px}nav{gap:8px}#print{width:100%}}
+@media print{body{background:white;color:black;padding:0;font-size:11pt}nav,main,aside,footer{display:none}#paper{display:block;overflow-wrap:anywhere;white-space:pre-wrap}table{width:100%;border-collapse:collapse;margin:20px 0;table-layout:fixed}th,td{text-align:right;padding:7px 3px;border-bottom:1px solid #aaa}th:first-child,td:first-child{text-align:left;width:32%}tr{break-inside:avoid}h1{font-size:28pt}}
+</style>
+<nav><a href="/">Tallywren</a><a href="/wholesale-line-sheet/">Make a line sheet ↗</a></nav>
+<main>
+<header><span class="eyebrow">RETAIL BUYING · USD</span>
+<h1>Wholesale order form</h1>
+<p>Enter full cases and the price per individual item. Print the order or save it as a PDF.</p></header>
+<section>
+<div class="bar"><h2>Order details</h2><div class="actions"><button id="sample">Try example</button><button id="clear">Clear</button></div></div>
+<div class="details">
+<label>Retailer<input id="buyer" placeholder="Shop name"></label>
+<label>Supplier<input id="vendor" placeholder="Brand name"></label>
+<label>Order reference<input id="ref" placeholder="PO number"></label>
+<label>Minimum ($)<input id="minimum" type="number" min="0" step=".01" max="999999999" placeholder="Optional"></label>
+</div>
+<hr>
+<h2>Products</h2>
+<div id="lines"></div>
+<button id="add">+ Add product</button>
+<hr>
+<label>Delivery notes<input id="notes" placeholder="Delivery date or pickup instructions"></label>
+<div class="summary">
+<div aria-live="polite"><small>Merchandise subtotal</small><strong id="total">$0.00</strong></div>
+<div><strong id="count"></strong><small id="status" role="status"></small></div>
+<button id="print">Print / Save PDF</button></div>
+</section>
+<aside><div><b>Setting your wholesale prices?</b><p>Check costs and margins before quoting a retailer.</p></div>
+<a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=tallywren-wholesale-order" target="_blank" rel="noopener">Our $7 pricing workbook ↗</a></aside>
+</main>
+<footer>Estimates only, not advice. Shipping and tax excluded. Entries stay in this tab. Save a PDF before leaving and send it to your supplier yourself. Made with AI assistance.</footer>
+<div id="paper"></div>
+<template id="row"><div class="line">
+<label>Product / SKU<input class="item" pattern=".*\S.*" placeholder="Item name or code" required></label>
+<label>Units/case<input class="pack" type="number" min="1" max="9999" value="1" required></label>
+<label>Cases<input class="cases" type="number" min="1" max="9999" required placeholder="0"></label>
+<label>Unit ($)<input class="price" type="number" min="0" max="99999" step=".01" placeholder="0.00" required></label>
+<div class="amount">Line total<b></b></div><button class="remove" aria-label="Remove product">×</button>
+</div></template>
+<script>
+const get=id=>document.getElementById(id), lines=get('lines')
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+function add(item='',pack=1,cases='',price=''){
+ const row=get('row').content.firstElementChild.cloneNode(true)
+ row.querySelectorAll('input').forEach((input,i)=>input.value=[item,pack,cases,price][i])
+ row.querySelector('button').onclick=()=>{row.remove();if(!lines.children.length)add();update()}
+ lines.append(row)
+ return row
+}
+function update(){
+ let sum=0, units=0, cases=0, invalid=null, unnamed=null, rows=[]
+ for(const row of lines.children){
+  const fields=[...row.querySelectorAll('input')], [name,p,c,u]=fields
+  const blank=!name.value.trim()&&!c.value&&!u.value&&p.value==='1'&&!fields.some(f=>f.validity.badInput)
+  const bad=fields.slice(1).find(f=>!f.validity.valid)
+  if(!blank&&!name.value.trim())unnamed ||= name
+  const amount=row.querySelector('b')
+  if(blank||bad){if(!blank)invalid ||= bad;amount.textContent='—';continue}
+  const count=Number(p.value)*Number(c.value), cost=count*Math.round(u.value*100)
+  units+=count;cases+=Number(c.value);sum+=cost
+  amount.textContent=usd(cost)
+  rows.push([name.value.trim()||"(unnamed)",p.value,c.value,count,usd(Math.round(u.value*100)),usd(cost)])
+ }
+ const minimum=get('minimum'), gap=Math.round(Number(minimum.value)*100)-sum
+ if(!minimum.validity.valid)invalid ||= minimum
+ const valid=Number.isSafeInteger(sum)&&sum<1e15
+ get('total').textContent=invalid||!valid?'—':usd(sum)
+ get('count').textContent=cases+' case'+(cases===1?'':'s')+' · '+units+' unit'+(units===1?'':'s')
+ get('status').textContent=invalid?'Complete all product fields and check amounts.':!valid?'Split this order into smaller orders.':!minimum.value?'Excludes shipping and tax':gap>0?usd(gap)+' below minimum':'Minimum met'
+ const paper=get('paper')
+ paper.replaceChildren()
+ function put(parent,tag,value=''){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+ put(paper,'h1','Wholesale order')
+ for(const [id,label] of [['buyer','Retailer'],['vendor','Supplier'],['ref','Reference']])put(paper,'div',label+'   '+(get(id).value||'________________________'))
+ const table=put(paper,'table')
+ const head=put(put(table,'thead'),'tr')
+ for(const label of ['Product / SKU','Pack','Cases','Units','Unit price','Total'])put(head,'th',label)
+ const body=put(table,'tbody')
+ for(const values of rows){const tr=put(body,'tr');for(const v of values)put(tr,'td',v)}
+ put(paper,'h2','Merchandise subtotal (USD)   '+get('total').textContent)
+ put(paper,'p',get('count').textContent+' · '+get('status').textContent)
+ if(get('notes').value)put(paper,'p','Delivery   '+get('notes').value)
+ put(paper,'small','Estimate only. Shipping and tax excluded. Confirm with supplier.')
+ return {invalid:invalid||unnamed,valid,rows}
+}
+function reset(example){
+ lines.replaceChildren()
+ for(const id of ['buyer','vendor','ref','notes','minimum'])get(id).value=''
+ if(example){
+ get('buyer').value='Birch & Bay';get('vendor').value='Grove Studio';get('ref').value='PO-104';get('minimum').value=150
+ add('Linen tea towel',6,2,8);add('Cotton cloth',12,1,5)
+ }else add()
+ update()
+}
+get('add').onclick=()=>{add().querySelector('input').focus();update()}
+get('clear').onclick=()=>reset(false)
+get('sample').onclick=()=>{if(![...document.querySelectorAll('main input')].some(f=>f.value&&!(f.matches('.pack')&&f.value==='1'))||confirm('Replace your entries with the example?'))reset(true)}
+get('print').onclick=()=>{
+ const {invalid,valid,rows}=update()
+ if(invalid){invalid.focus();invalid.reportValidity();return}
+ if(!rows.length){lines.querySelector('input').reportValidity();return}
+ if(valid)window.print()
+}
+document.addEventListener('input',update)
+window.addEventListener('beforeprint',update)
+reset(false)
+</script>
+</html>
