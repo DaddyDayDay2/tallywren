@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printable silent auction bid sheet (fill in and print) | Tallywren</title>
+<meta name="description" content="Type the item number, description, opening bid, minimum increase and closing time, then print a silent auction bid sheet with 15 bidder-number rows. Letter or A4. No contact details on the public sheet.">
+<link rel="canonical" href="https://tallywren.net/silent-auction-bid-sheet/">
+<meta property="og:title" content="Free printable silent auction bid sheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#203956;font:16px/1.5 system-ui,sans-serif}
+main{width:min(860px,94%);margin:22px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #bbcfc9}
+header a{color:#075f53;font:bold 24px Georgia,serif;text-decoration:none}
+header span{font-size:14px}
+a{color:#075f53;font-weight:700;text-underline-offset:4px}
+h1{font:700 clamp(32px,5vw,44px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:22px 0 8px}
+p{margin:6px 0}
+.form{background:white;border:1px solid #b8cac6;border-radius:12px;padding:16px 18px;margin:16px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 18px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.form .wide{grid-column:1/-1}
+input{font:inherit;border:1px solid #95a7af;border-radius:6px;min-height:44px;padding:6px 10px;width:100%;color:inherit}
+.actions{display:flex;gap:12px;flex-wrap:wrap;grid-column:1/-1}
+button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #95a7af;border-radius:6px;min-height:46px;padding:6px 18px;background:white;color:#203956}
+#print{background:#087565;color:white;border-color:transparent}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #2782b3;outline-offset:2px}
+.sheet{background:white;border:2px solid #203956;border-radius:10px;padding:18px 20px}
+.sheet h2{font:700 30px Georgia,serif;margin:0 0 10px;text-align:center}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;margin-bottom:10px}
+.meta b{white-space:nowrap}
+.meta span{border-bottom:1px solid #8193a0;min-height:24px;overflow-wrap:anywhere}
+.rule{font-size:13px;text-align:center;margin:6px 0 10px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #7d8f99;padding:0 8px;height:34px;text-align:left}
+th{background:#203956;color:white;font-size:14px}
+td:first-child{width:9%;text-align:center;color:#6a7c86;font-size:13px}
+td:nth-child(2){width:38%}
+footer{font-size:14px;margin-top:16px}
+@media(max-width:600px){.form{grid-template-columns:1fr}.meta{grid-template-columns:1fr;gap:2px}.meta b{margin-top:6px}.sheet{padding:14px}}
+@page{size:auto;margin:.45in}
+@media print{
+body{background:white;color:#111;font:11pt Arial,sans-serif}
+main{width:100%;margin:0}
+header,h1,.screen,.form,footer{display:none}
+.sheet{border:2px solid #111;border-radius:0;padding:12pt 14pt}
+.sheet h2{font-size:24pt}
+th{background:white;color:black;border-color:#333}
+td,th{border-color:#555;height:27pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable · Letter or A4</span></header>
+<h1>Silent auction bid sheet</h1>
+<p class="screen">Fill in one item, print, and repeat for the next item. Bidders write their bidder number, not their name or phone, so the public sheet holds no contact details. Keep the bidder registration list at the checkout table.</p>
+<div class="form screen">
+<label>Item number <input id="num" maxlength="8" autocomplete="off" placeholder="e.g. 12"></label>
+<label>Closing time <input id="close" maxlength="20" autocomplete="off" placeholder="e.g. 8:30 pm"></label>
+<label class="wide">Item description <input id="desc" maxlength="90" autocomplete="off" placeholder="e.g. Family pizza night for four, donated by a local pizzeria"></label>
+<label>Opening bid ($) <input id="open" maxlength="10" inputmode="decimal" autocomplete="off" placeholder="e.g. 25"></label>
+<label>Minimum increase ($) <input id="inc" maxlength="10" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></label>
+<div class="actions"><button id="print">Print this sheet</button><button id="blank">Print blank</button></div>
+</div>
+
+<div class="sheet" aria-label="Bid sheet preview">
+<h2>Silent Auction</h2>
+<div class="meta">
+<b>Item no.</b><span data-f="num"></span>
+<b>Item</b><span data-f="desc"></span>
+<b>Opening bid</b><span data-f="open" data-money></span>
+<b>Minimum increase</b><span data-f="inc" data-money></span>
+<b>Bidding closes</b><span data-f="close"></span>
+</div>
+<p class="rule">Write your bidder number and a bid at least one minimum increase above the line before. The last valid bid at closing time wins.</p>
+<table><thead><tr><th>#</th><th>Bidder number</th><th>Bid amount ($)</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p class="screen">More free event printables: <a href="/printables/">see the full list</a>.</p>
+<footer>Original layout. Created with AI assistance. Nothing you type is saved or sent.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('rows').innerHTML=Array.from({length:15},(_,i)=>'<tr><td>'+(i+1)+'</td><td></td><td></td></tr>').join('');
+function fill(blank){
+  document.querySelectorAll('[data-f]').forEach(el=>{
+    const v=blank?'':$(el.dataset.f).value.trim();
+    el.textContent=v&&el.hasAttribute('data-money')&&/^\d/.test(v)?'$'+v.replace(/^\$/,''):v;
+  });
+}
+document.addEventListener('input',()=>fill(false));
+$('print').onclick=()=>{fill(false);window.print()};
+$('blank').onclick=()=>{fill(true);window.print()};
+window.addEventListener('afterprint',()=>fill(false));
+fill(false);
+</script>
+</body>
+</html>
