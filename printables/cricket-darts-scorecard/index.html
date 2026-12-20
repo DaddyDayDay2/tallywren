@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printable Cricket darts scorecard (two per sheet) | Tallywren</title>
+<meta name="description" content="Print a free two-player Cricket darts scorecard: three mark spaces for 20 to 15 and bull, a points column and a leg tally. Two cards per Letter or A4 sheet, with a worked scoring example.">
+<link rel="canonical" href="https://tallywren.net/printables/cricket-darts-scorecard/">
+<meta property="og:title" content="Free printable Cricket darts scorecard">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#203956;font:16px/1.5 system-ui,sans-serif}
+main{width:min(900px,94%);margin:22px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #bbcfc9}
+header a{color:#075f53;font:bold 24px Georgia,serif;text-decoration:none}
+header span{font-size:14px}
+a{color:#075f53;font-weight:700;text-underline-offset:4px}
+h1{font:700 clamp(32px,5vw,44px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:22px 0 8px}
+h2{font:700 22px Georgia,serif;margin:0 0 6px}
+p{margin:6px 0}
+button{font:inherit;font-weight:bold;cursor:pointer;border:0;border-radius:6px;min-height:46px;padding:6px 20px;background:#087565;color:white}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #2782b3;outline-offset:2px}
+.offer{background:#e0eee9;border-radius:12px;padding:16px 20px;margin:14px 0}
+.cards{display:grid;gap:18px;margin:18px 0}
+.card{background:white;border:2px solid #203956;border-radius:10px;padding:12px 14px}
+.top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-size:13px;font-weight:600;margin-bottom:8px}
+.top div{border-bottom:1px solid #8193a0;padding-top:12px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid #7d8f99;text-align:center;padding:0;height:30px;font-size:13px}
+th{background:#203956;color:white;font-weight:700}
+td.t{font:800 17px system-ui;background:#eef3f2;width:13%}
+td.m{width:9%}
+td.pts{width:16%}
+.legs{display:flex;justify-content:space-between;gap:14px;margin-top:8px;font-size:13px;font-weight:600}
+.legs span{display:inline-flex;gap:4px;align-items:center}
+.legs i{display:inline-block;width:18px;height:18px;border:1.5px solid #203956;border-radius:50%}
+.how{background:white;border:1px solid #b8cac6;border-radius:12px;padding:16px 20px;margin:18px 0}
+.how ol{margin:8px 0 0;padding-left:22px}
+footer{font-size:14px;margin-top:16px}
+@media(max-width:600px){.top{grid-template-columns:1fr;gap:4px}th,td{font-size:12px}.legs{flex-direction:column;gap:6px}}
+@page{size:auto;margin:.4in}
+@media print{
+body{background:white;color:#111;font:10pt Arial,sans-serif}
+main{width:100%;margin:0}
+header,.screen,.offer,.how,footer,button{display:none}
+.cards{margin:0;gap:.35in}
+.card{border-radius:0;padding:8pt 10pt;break-inside:avoid}
+th{background:white;color:black;border-color:#333}
+td,th{border-color:#555;height:23pt}
+td.t{background:#eee}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable · Letter or A4</span></header>
+<h1>Cricket darts scorecard</h1>
+<p class="screen">Two-player Cricket, two cards per sheet. Tick one mark space per hit. Three marks close a number. Extra hits on a number you closed score points while the other player still has it open.</p>
+<p class="screen"><button id="print">Print scorecards</button></p>
+<div class="offer screen"><h2>Running a whole darts night?</h2><p>Bracket Desk builds the tournament bracket, seeds players and tracks results in one spreadsheet ($12).</p>
+<a href="https://cedarandledger.gumroad.com/l/lengs?utm_source=tallywren&amp;utm_campaign=darts_cricket" rel="noopener">See Bracket Desk on Gumroad →</a></div>
+
+<div class="cards" id="cards"></div>
+
+<div class="how screen"><h2>Worked example</h2>
+<ol>
+<li>Player A throws 20, triple 20, 19. That is four marks on 20: three spaces ticked (closed) plus one extra 20. If Player B hasn't closed 20, A writes <strong>20</strong> in Points. One space on the 19 row gets ticked.</li>
+<li>Player B throws 20, 20, 20. B ticks all three 20 spaces, so 20 is closed for both players. Nobody can score on 20 any more.</li>
+<li>The first player to close all seven numbers <em>and</em> have at least as many points wins the leg. Fill one leg circle and start a fresh card.</li>
+</ol>
+<p class="note">Bull: outer bull is one mark, inner bull counts as two marks. Bull points are 25 per mark.</p></div>
+<p class="screen">Also free: the <a href="/printables/christmas-darts-9-players/">9-player Christmas darts bracket</a> and the <a href="/printables/">full printables list</a>.</p>
+<footer>Original layout. Created with AI assistance. Nothing is saved.</footer>
+</main>
+<script>
+const rows=['20','19','18','17','16','15','Bull'];
+const card=n=>'<div class="card" aria-label="Cricket scorecard '+n+'"><div class="top"><div>Player A</div><div>Player B</div><div>Date / board</div></div>'+
+ '<table><thead><tr><th>A points</th><th colspan="3">A marks</th><th>Target</th><th colspan="3">B marks</th><th>B points</th></tr></thead><tbody>'+
+ rows.map(r=>'<tr><td class="pts"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="t">'+r+'</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="pts"></td></tr>').join('')+
+ '<tr><td class="pts"></td><td colspan="3"><strong>Total A</strong></td><td class="t">=</td><td colspan="3"><strong>Total B</strong></td><td class="pts"></td></tr>'+
+ '</tbody></table><div class="legs"><span>Legs won A: <i></i><i></i><i></i></span><span>Legs won B: <i></i><i></i><i></i></span></div></div>';
+document.getElementById('cards').innerHTML=card(1)+card(2);
+document.getElementById('print').onclick=()=>window.print();
+</script>
+</body>
+</html>
