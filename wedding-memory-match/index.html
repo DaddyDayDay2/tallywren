@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Memory Match: free two-team bridal shower game | Tallywren</title>
+<meta name="description" content="A free bridal shower memory game for one screen. Two teams take turns flipping wedding icons to find 8 pairs. A match keeps the turn. Winner or tie shown at the end.">
+<meta property="og:title" content="Wedding Memory Match: free two-team bridal shower game">
+<meta property="og:description" content="Flip wedding icons, find 8 pairs, two teams on one screen. Free, no sign-up.">
+<link rel="canonical" href="https://tallywren.net/wedding-memory-match/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7f2;color:#33282a;font:16px/1.45 system-ui,sans-serif}
+main,header,footer{width:min(94%,760px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #eaded3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#9a4a5c}
+h1{font:bold clamp(28px,5vw,42px)/1.1 Georgia,serif;margin:22px 0 6px}
+.lead{margin:0 0 14px}
+.teams{display:flex;gap:10px;margin-bottom:12px}
+.team{flex:1;border:2px solid #eaded3;border-radius:14px;padding:10px 12px;background:#fff;transition:.2s}
+.team input{font:inherit;font-weight:bold;border:0;background:transparent;width:100%;color:inherit;padding:0}
+.team .sc{font:bold 28px Georgia,serif}
+.team.on{border-color:#9a4a5c;background:#fbeef0;box-shadow:0 0 0 3px #f3d6dc}
+.status{text-align:center;font-weight:bold;min-height:1.5em;margin:6px 0 10px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:auto}
+.card{aspect-ratio:1;border:0;border-radius:14px;cursor:pointer;font-size:clamp(34px,9vw,58px);background:#9a4a5c;color:transparent;position:relative;padding:0;transition:transform .25s,background .25s}
+.card:after{content:"♥";color:#f3d6dc;font-size:clamp(20px,5vw,30px);position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card.up,.card.done{background:#fff;color:#000;box-shadow:inset 0 0 0 2px #eaded3}
+.card.up:after,.card.done:after{content:""}
+.card.done{opacity:.55;cursor:default}
+.card:focus-visible{outline:3px solid #33282a;outline-offset:2px}
+.btns{text-align:center;margin:16px 0}
+button.b{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:11px 20px;cursor:pointer;background:#9a4a5c;color:#fff}
+button.alt{background:#f3e6e0;color:#33282a}
+.end{display:none;text-align:center;background:#fff;border:2px solid #9a4a5c;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
+.end h2{font:bold 26px Georgia,serif;margin:0 0 6px}
+.shop{background:#fbeef0;border-radius:14px;padding:14px 16px;margin:18px 0}
+.shop a.go{display:inline-block;background:#9a4a5c;color:#fff;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:6px}
+.how{font-size:15px}
+footer{border-top:1px solid #eaded3;padding:16px 0 34px;font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../printables/">Free printables</a></header>
+<main>
+<h1>Wedding Memory Match</h1>
+<p class="lead">A free bridal shower game for one phone, tablet or TV. Two teams take turns flipping two cards. Find a pair and your team goes again. After all 8 pairs, the team with more pairs wins.</p>
+<div class="teams">
+ <div class="team" id="t0"><input id="n0" value="Bride's team" aria-label="Team 1 name"><div class="sc" id="s0">0</div></div>
+ <div class="team" id="t1"><input id="n1" value="Groom's team" aria-label="Team 2 name"><div class="sc" id="s1">0</div></div>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="board" id="board"></div>
+<div class="end" id="end"><h2 id="result"></h2><p id="final"></p>
+ <p>Hosting the whole shower? <a href="https://www.etsy.com/listing/4643713921" rel="noopener">Get the $4.99 printable shower game bundle</a> for the next round.</p>
+ <button class="b" id="again">Play again</button></div>
+<div class="btns"><button class="b alt" id="fresh">New game</button></div>
+<div class="shop"><strong>More games for the shower table</strong><br>Printable bridal shower games, ready to print at home: $4.99 on Etsy.<br><a class="go" href="https://www.etsy.com/listing/4643713921" rel="noopener">See the printable bundle</a></div>
+<div class="how"><h2>How to play</h2>
+<ol><li>Rename the two teams (tap a name).</li><li>The glowing team flips two cards.</li><li>A pair stays face up and that team flips again. No pair: the cards turn back and the other team plays.</li><li>When all 8 pairs are found, the team with more pairs wins. 4–4 is a tie.</li></ol>
+<p>Tip: put it on a TV with screen mirroring and let each team pick a caller.</p></div>
+</main>
+<footer>Free party game from Tallywren. Nothing is saved or sent anywhere. Made with AI assistance.</footer>
+<script>
+const ICONS=[['💍','rings'],['🎂','cake'],['💐','bouquet'],['🕊️','doves'],['🥂','toast'],['💌','love letter'],['🔔','bells'],['👰','bride']]
+const $=id=>document.getElementById(id)
+let deck=[],up=[],turn=0,score=[0,0],found=0,lock=false
+function rnd(n){return crypto.getRandomValues(new Uint32Array(1))[0]%n}
+function name(i){return $('n'+i).value.trim()||('Team '+(i+1))}
+function start(){
+ deck=ICONS.flatMap((x,i)=>[{i,e:x[0],l:x[1]},{i,e:x[0],l:x[1]}])
+ for(let k=deck.length-1;k>0;k--){const j=rnd(k+1);[deck[k],deck[j]]=[deck[j],deck[k]]}
+ up=[];turn=0;score=[0,0];found=0;lock=false;$('end').style.display='none'
+ $('board').innerHTML=deck.map((c,k)=>`<button class="card" data-k="${k}" aria-label="Card ${k+1}, face down"><span>${c.e}</span></button>`).join('')
+ render()}
+function render(){
+ for(const i of [0,1]){$('s'+i).textContent=score[i];$('t'+i).classList.toggle('on',turn===i&&found<8)}
+ if(found<8)$('status').textContent=`${name(turn)}: flip two cards`}
+function flip(btn){
+ const k=+btn.dataset.k;if(lock||btn.classList.contains('up')||btn.classList.contains('done'))return
+ btn.classList.add('up');btn.setAttribute('aria-label',`Card ${k+1}, ${deck[k].l}`);up.push(btn)
+ if(up.length<2)return
+ const [a,b]=up;lock=true
+ if(deck[+a.dataset.k].i===deck[+b.dataset.k].i){
+  setTimeout(()=>{a.classList.add('done');b.classList.add('done');a.disabled=b.disabled=true;score[turn]++;found++;up=[];lock=false
+   $('status').textContent=`Pair! ${name(turn)} goes again.`;for(const i of [0,1])$('s'+i).textContent=score[i]
+   if(found===8)finish();else setTimeout(render,900)},350)
+ }else{
+  $('status').textContent='No pair.'
+  setTimeout(()=>{for(const c of up){c.classList.remove('up');c.setAttribute('aria-label',`Card ${+c.dataset.k+1}, face down`)}up=[];turn=1-turn;lock=false;render()},1100)}}
+function finish(){
+ render();const [x,y]=score;$('status').textContent=''
+ $('result').textContent=x===y?"It's a tie!":`${name(x>y?0:1)} wins!`
+ $('final').textContent=`${name(0)} ${x} · ${name(1)} ${y}`
+ $('end').style.display='block';$('end').scrollIntoView({behavior:'smooth',block:'center'})}
+$('board').onclick=e=>{const b=e.target.closest('.card');if(b)flip(b)}
+$('fresh').onclick=()=>{if(found===0&&!up.length||confirm('Start a new game?'))start()}
+$('again').onclick=start
+for(const i of [0,1])$('n'+i).oninput=render
+start()
+</script>
+</body>
+</html>
