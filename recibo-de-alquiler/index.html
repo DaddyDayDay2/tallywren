@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibo de alquiler para imprimir (español e inglés) | Tallywren</title>
+<meta name="description" content="Recibo de pago de renta gratis en español e inglés. Escribe los datos, imprime una hoja con copia para el inquilino y copia para el propietario. Marca los pagos parciales.">
+<meta property="og:description" content="Recibo de renta bilingüe con dos copias en una hoja carta. Gratis, sin registro.">
+<link rel="canonical" href="https://tallywren.net/recibo-de-alquiler/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8f4;color:#1f2a24;font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(94%,980px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #d5ddd3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#2c6a4a}
+h1{font:bold clamp(34px,5vw,50px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:28px 0 8px;max-width:760px}
+h2{font:bold 24px/1.15 Georgia,serif;margin:0 0 12px}
+.lead{max-width:700px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+form{background:#fff;border:1px solid #d5ddd3;border-radius:20px;padding:22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;font-weight:600;font-size:14px}
+label span{font-weight:400;color:#5b6a60;font-size:12px}
+input,select{font:inherit;font-size:16px;padding:9px;border:1px solid #aab8ad;border-radius:8px;margin-top:4px;background:#fcfdfb;color:inherit;width:100%}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:11px 18px;cursor:pointer;background:#2c6a4a;color:#fff}
+button.alt{background:#e4ece5;color:#1f2a24}
+.sheet{background:#fff;border:1px solid #d5ddd3;border-radius:6px;padding:14px}
+.copy{border:1.5px solid #1f2a24;padding:14px 16px;font-size:14px}
+.copy+.cut{border-top:1.5px dashed #7a867e;margin:16px 0;position:relative;text-align:center;font-size:11px;color:#5b6a60}
+.cut span{background:#fff;position:relative;top:-9px;padding:0 8px}
+.copy h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:17px;border-bottom:1px solid #1f2a24;padding-bottom:6px}
+.copy h3 small{font-size:12px;font-weight:600;text-align:right}
+.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #aab8ad;padding:3px 0}
+.row b{text-align:right;overflow-wrap:anywhere}
+.row i{font-style:normal;color:#5b6a60;font-size:12px}
+.partial{margin:8px 0 0;padding:6px 8px;border:1.5px solid #9a2a2a;color:#9a2a2a;font-weight:bold}
+.note{font-size:11px;color:#5b6a60;margin:8px 0 0}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;font-size:12px}
+.sign div{border-top:1px solid #1f2a24;padding-top:3px}
+aside{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#e1ece3;border-radius:20px;padding:22px;margin:22px 0}
+aside a{background:#2c6a4a;color:#fff;padding:11px 18px;border-radius:30px;text-decoration:none;font-weight:bold;flex:none}
+aside p{margin:6px 0 0}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:bold}
+footer{border-top:1px solid #d5ddd3;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}aside{display:block}aside a{display:inline-block;margin-top:14px}}
+@media print{
+ @page{size:letter;margin:.45in}
+ body{background:#fff}
+ header,footer,form,aside,details,.lead,h1,.noprint{display:none!important}
+ main{width:100%}
+ .grid{display:block}
+ .sheet{border:0;padding:0}
+ .copy{font-size:12.5px;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../printables/rent-ledger/" lang="en">Rent ledger (EN)</a></header>
+<main>
+<h1>Recibo de alquiler para imprimir <span lang="en">/ Rent receipt</span></h1>
+<p class="lead">Escribe los datos del pago y imprime una hoja carta con dos copias iguales: una para el inquilino y otra para el propietario. Cada recibo está en español e inglés. Lo que escribes no sale de tu navegador.</p>
+<div class="grid">
+<form id="f">
+<h2>Datos del pago</h2>
+<div class="fields">
+<label>Propietario o administrador <span>Landlord</span><input name="landlord" value="Rosa Martínez"></label>
+<label>Inquilino <span>Tenant</span><input name="tenant" value="José Peña Núñez"></label>
+<label class="wide">Dirección y unidad <span>Property / unit</span><input name="unit" value="1420 Calle Olmo, Apt. 3B"></label>
+<label>Periodo de renta <span>Rental period</span><input name="period" value="Enero 2027 / January 2027"></label>
+<label>Fecha de pago <span>Payment date</span><input type="date" name="date" value="2027-01-03"></label>
+<label>Renta del periodo ($) <span>Rent due for this period</span><input type="number" name="due" min="0" step=".01" value="1200"></label>
+<label>Monto recibido ($) <span>Amount received</span><input type="number" name="paid" min="0" step=".01" value="725.50"></label>
+<label>Forma de pago <span>Method</span><select name="method"><option>Efectivo / Cash</option><option>Cheque / Check</option><option>Giro postal / Money order</option><option>Zelle</option><option>Transferencia / Bank transfer</option><option>Otro / Other</option></select></label>
+<label>Referencia (opcional) <span>Check # or reference</span><input name="ref" value=""></label>
+<label>Número de recibo <span>Receipt #</span><input name="no" value="2027-001"></label>
+</div>
+<div class="btns"><button type="button" id="print">Imprimir / Print</button><button type="reset" class="alt">Restaurar ejemplo</button></div>
+</form>
+<div class="sheet" id="sheet"></div>
+</div>
+<aside><div><h2>¿Llevas varias unidades?</h2><p>Registra cada pago, los saldos pendientes y los recargos de todo el año en nuestra plantilla de registro de rentas (en inglés, para Excel y Google Sheets).</p></div>
+<a href="https://www.etsy.com/listing/4644412031?utm_source=tallywren&amp;utm_medium=referral&amp;utm_campaign=recibo_alquiler" rel="noopener">Ver plantilla · US$14</a></aside>
+<details open><summary>¿Qué pasa si el inquilino paga solo una parte?</summary>
+<p>Escribe la renta del periodo y el monto que recibiste. Si el monto es menor, el recibo dice "PAGO PARCIAL" y muestra la diferencia de ese periodo. El recibo solo confirma el dinero recibido en esa fecha; no dice que la cuenta esté al corriente.</p></details>
+<details><summary>¿Cómo imprimo las dos copias?</summary>
+<p>Toca "Imprimir", elige papel carta y escala 100 %. Corta por la línea punteada. Firmen las dos copias y que cada parte guarde una.</p></details>
+</main>
+<footer>Formato de ejemplo, solo para llevar registros. No es asesoría legal ni fiscal; revisa las reglas de tu estado. Tus datos se quedan en tu navegador. Creado con ayuda de IA.</footer>
+<script>
+const f=document.getElementById('f'),sheet=document.getElementById('sheet')
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function draw(){
+  const v=k=>f.elements[k].value.trim()
+  const cents=k=>Math.round((parseFloat(v(k))||0)*100)
+  const due=cents('due'),paid=cents('paid')
+  const d=v('date')?new Date(v('date')+'T12:00'):null
+  const date=d?d.toLocaleDateString('es-US',{day:'numeric',month:'long',year:'numeric'})+' / '+d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''
+  const row=(es,en,val)=>`<div class="row"><span>${es} <i>${en}</i></span><b>${esc(val)||'&nbsp;'}</b></div>`
+  const partial=due>0&&paid<due?`<p class="partial">PAGO PARCIAL / PARTIAL PAYMENT: faltan ${usd.format((due-paid)/100)} de la renta de este periodo (${usd.format((due-paid)/100)} still unpaid for this period).</p>`:''
+  const copy=who=>`<div class="copy"><h3><span>Recibo de renta <i>Rent receipt</i></span><small>${who}<br>No. ${esc(v('no'))}</small></h3>
+${row('Recibí de','Received from',v('tenant'))}
+${row('Monto recibido','Amount received',usd.format(paid/100))}
+${row('Renta del periodo','Rent for the period',due?usd.format(due/100):'')}
+${row('Periodo','Period',v('period'))}
+${row('Propiedad / unidad','Property / unit',v('unit'))}
+${row('Fecha de pago','Payment date',date)}
+${row('Forma de pago','Method',v('method')+(v('ref')?' · '+v('ref'):''))}
+${row('Recibido por','Received by',v('landlord'))}
+${partial}
+<p class="note">Este recibo confirma solo el dinero recibido en esta fecha. No indica el saldo de otros periodos. / This receipt confirms only the money received on this date and does not state the balance of any other period.</p>
+<div class="sign"><div>Firma del propietario / Landlord signature</div><div>Firma del inquilino / Tenant signature</div></div></div>`
+  sheet.innerHTML=copy('Copia del inquilino<br>Tenant copy')+'<div class="cut"><span>✂ cortar aquí / cut here</span></div>'+copy('Copia del propietario<br>Landlord copy')
+}
+f.oninput=draw
+f.onreset=()=>setTimeout(draw,0)
+document.getElementById('print').onclick=()=>window.print()
+draw()
+</script>
+</body>
+</html>
