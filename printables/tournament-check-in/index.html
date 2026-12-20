@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free tournament check-in sheet (8, 16 or 32 teams) | Tallywren</title>
+<meta name="description" content="Printable tournament check-in sheet for volunteer organizers. Mark teams present, absent or standby, see how many byes your bracket needs, and copy checked-in teams in seed order.">
+<meta property="og:description" content="Check teams in, count byes and copy the final list in seed order. Free, prints 16 rows per sheet.">
+<link rel="canonical" href="https://tallywren.net/printables/tournament-check-in/">
+<link rel="icon" href="../../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#16233a;font:16px/1.45 system-ui,sans-serif}
+main,header,footer{width:min(94%,960px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #cfd8e5;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#1d4f9a}
+h1{font:bold clamp(32px,5vw,48px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:26px 0 8px}
+h2{font:bold 22px/1.2 Georgia,serif;margin:0 0 6px}
+.lead{max-width:700px;margin:0 0 18px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column}
+input,select{font:inherit;font-size:16px;padding:7px 8px;border:1px solid #9fb0c7;border-radius:7px;background:#fff;color:inherit;width:100%}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#1d4f9a;color:#fff}
+button.alt{background:#dde6f2;color:#16233a}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid #cfd8e5;border-radius:14px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-align:left;color:#4a5b75;padding:6px 4px;border-bottom:2px solid #16233a}
+td{padding:4px;border-bottom:1px solid #e1e7f0}
+td:first-child{width:34px;font-weight:bold;text-align:right;padding-right:8px}
+td.seed{width:72px}td.st{width:130px}
+tr.absent input.team{text-decoration:line-through;color:#7a879b}
+tr.standby{background:#fff8e6}
+.count{font:bold 44px/1 Georgia,serif;color:#1d4f9a}
+.next{background:#eef3fb;border-radius:10px;padding:10px 12px;margin:12px 0}
+textarea{width:100%;font:inherit;font-size:15px;border:1px solid #9fb0c7;border-radius:8px;padding:8px;min-height:120px}
+aside{background:#16233a;color:#fff;border-radius:14px;padding:18px;margin-top:16px}
+aside a{display:inline-block;background:#ffd46b;color:#16233a;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.printhead{display:none}
+footer{border-top:1px solid #cfd8e5;padding:18px 0 36px;font-size:14px;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}td.st{width:104px}td.seed{width:58px}.card{padding:10px}}
+@media print{
+ @page{size:letter;margin:.5in}
+ body{background:#fff}
+ header,footer,.lead,h1,.tools,.side,.noprint{display:none!important}
+ main{width:100%}.layout{display:block}.card{border:0;padding:0}
+ .printhead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+ .printhead b{font-size:18px}
+ input,select{border:0;border-bottom:1px solid #999;border-radius:0;padding:4px;appearance:none;background:none}
+ td{padding:7px 4px}
+ tr.brk{break-after:page}
+ tr.brk+tr{break-before:page}
+}
+</style>
+</head>
+<body>
+<header><a href="../../"><img alt="" src="../../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../eight-team-bracket/">8-team bracket</a></header>
+<main>
+<h1>Tournament check-in sheet</h1>
+<p class="lead">Settle who actually showed up before you draw the bracket. Mark each team present, absent or standby. The count tells you the bracket size and how many byes you need. Print it blank for the table, or fill it in here. Entries stay in this browser tab.</p>
+<div class="tools">
+<label>Rows<select id="size"><option>8</option><option selected>16</option><option>32</option></select></label>
+<label>Event<input id="event" value="Saturday 3v3 Open" maxlength="60"></label>
+<button type="button" id="print">Print</button>
+<button type="button" class="alt" id="blank">Clear for a blank sheet</button>
+</div>
+<div class="layout">
+<div class="card">
+<div class="printhead"><b id="ph"></b><span>Date: ____________ &nbsp; Check-in closes: ________</span></div>
+<table><thead><tr><th>#</th><th>Team name</th><th>Seed</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div class="side">
+<div class="card">
+<h2>Checked in</h2>
+<div class="count" id="count" aria-live="polite"></div>
+<div class="next" id="next"></div>
+<label>Copy for the bracket (seed order, present teams only)<textarea id="list" readonly></textarea></label>
+<p><button type="button" id="copy">Copy list</button> <small id="copied" role="status"></small></p>
+</div>
+<aside><h2>Let the app place the byes</h2><p>Bracket Desk is an offline tournament manager: paste this list, it seeds the draw, places byes automatically and tracks scores. One file, no account.</p>
+<a href="https://cedarandledger.gumroad.com/l/lengs?ref=tournament-checkin" rel="noopener">Get Bracket Desk · $12</a></aside>
+</div>
+</div>
+</main>
+<footer>Free printable from Tallywren. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const sample=[['Net Ninjas',1,'present'],['Sand Sharks',2,'present'],['Block Party',3,'present'],['Dig Deep',4,'present'],['Set to Kill',5,'present'],['Ace Holes Club',6,'absent'],['Sideout Crew',7,'present'],['Pass Masters',8,'present'],['Bump Squad',9,'present'],['Spike Lee Jr.',10,'present'],['Free Ballers',11,'present'],['Court Jesters',12,'present'],['Rally Cats',13,'present'],['Late Arrivals',14,'standby'],['Kill Shot',15,'present'],['Hit List','','absent']]
+function build(n,data){
+  const tb=$('rows');tb.innerHTML=''
+  for(let i=0;i<n;i++){
+    const d=data&&data[i]||['','','']
+    const tr=document.createElement('tr')
+    if((i+1)%16===0&&i+1<n)tr.className='brk'
+    tr.innerHTML=`<td>${i+1}</td><td><input class="team" maxlength="40" aria-label="Team ${i+1}"></td><td class="seed"><input type="number" min="1" max="99" aria-label="Seed ${i+1}"></td><td class="st"><select aria-label="Status ${i+1}"><option value="">—</option><option value="present">Present</option><option value="absent">Absent</option><option value="standby">Standby</option></select></td>`
+    tr.querySelector('.team').value=d[0];tr.querySelector('[type=number]').value=d[1];tr.querySelector('select').value=d[2]
+    tb.append(tr)
+  }
+  update()
+}
+function update(){
+  $('ph').textContent=$('event').value||'Tournament check-in'
+  const teams=[]
+  ;[...$('rows').children].forEach((tr,i)=>{
+    const st=tr.querySelector('select').value,name=tr.querySelector('.team').value.trim(),seed=parseInt(tr.querySelector('[type=number]').value)
+    tr.classList.toggle('absent',st==='absent');tr.classList.toggle('standby',st==='standby')
+    if(st==='present'&&name)teams.push({name,seed:isNaN(seed)?Infinity:seed,i})
+  })
+  teams.sort((a,b)=>a.seed-b.seed||a.i-b.i)
+  const n=teams.length
+  $('count').textContent=n+(n===1?' team':' teams')
+  let msg
+  if(n<2)msg='Mark at least two teams present to plan a bracket.'
+  else{const s=2**Math.ceil(Math.log2(n)),byes=s-n
+    msg=byes?`Next step: draw a ${s}-slot bracket with ${byes} bye${byes>1?'s':''}. Top seeds get the byes, so seeds 1–${byes} skip round 1 and ${n-byes} teams play ${(n-byes)/2} first-round match${(n-byes)/2===1?'':'es'}.`:`Next step: a full ${s}-team bracket, no byes needed.`}
+  $('next').textContent=msg
+  $('list').value=teams.map((t,k)=>(k+1)+'. '+t.name).join('\n')
+}
+document.addEventListener('input',update)
+$('size').onchange=()=>{const cur=[...$('rows').children].map(tr=>[tr.querySelector('.team').value,tr.querySelector('[type=number]').value,tr.querySelector('select').value]);build(+$('size').value,cur)}
+$('blank').onclick=()=>{if(confirm('Clear all names, seeds and statuses?'))build(+$('size').value)}
+$('print').onclick=()=>print()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('list').value);$('copied').textContent='Copied'}catch{$('list').select();$('copied').textContent='Press Ctrl+C to copy'}}
+build(16,sample)
+</script>
+</body>
+</html>
