@@ -54,7 +54,7 @@ h2.prev{margin-top:30px}
 .copy .sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}
 .copy .sign div{border-top:1px solid #172e2c;padding-top:3px;font-size:10.5px}
 footer{color:#506360;font-size:15px;padding-block:28px}
-@media(max-width:760px){.meta{grid-template-columns:1fr}#sheet{overflow-x:auto}#sheet .copy{min-width:7.5in}table.entry th:nth-child(2),table.entry td:nth-child(2){display:none}button{width:100%}.total{margin-left:0}}
+@media(max-width:760px){.meta{grid-template-columns:1fr}#sheet{overflow-x:auto}#sheet .copy{min-width:7.5in}table.entry thead{display:none}table.entry tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid #e3e9e7}table.entry td{width:auto!important;padding:0}table.entry td:nth-child(2){grid-column:span 1}button{width:100%}.total{margin-left:0}}
 @media print{@page{size:letter;margin:0}body{background:white}header,form,aside,footer,.noprint,h1,.label,.lead,h2.prev{display:none}main{padding:0;max-width:none}#sheet{border:0;margin:0}}
 </style>
 </head>
@@ -87,7 +87,7 @@ footer{color:#506360;font-size:15px;padding-block:28px}
 <footer>Free to print and share. A record-keeping form, not legal advice. Made with AI help.</footer>
 <script>
 const N=10,rows=document.getElementById('rows');
-for(let i=0;i<N;i++)rows.insertAdjacentHTML('beforeend',`<tr><td><input aria-label="Item code ${i+1}"></td><td><input aria-label="Description ${i+1}"></td><td><input aria-label="Quantity ${i+1}" inputmode="numeric"></td><td><input aria-label="Price ${i+1}" inputmode="decimal"></td></tr>`);
+for(let i=0;i<N;i++)rows.insertAdjacentHTML('beforeend',`<tr><td><input aria-label="Item code ${i+1}" placeholder="Item code"></td><td><input aria-label="Description ${i+1}" placeholder="Description"></td><td><input aria-label="Quantity ${i+1}" inputmode="numeric" placeholder="Qty"></td><td><input aria-label="Price ${i+1}" inputmode="decimal" placeholder="Price $"></td></tr>`);
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtD=v=>v?new Date(v+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
 function render(){
