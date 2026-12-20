@@ -126,7 +126,7 @@ $('keys').innerHTML=rows.map(r=>'<div>'+(r.includes(' ')?r.split(' ').flatMap((p
 $('keys').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  if(document.activeElement&&document.activeElement.closest('.tools'))if(e.key==='Enter')return;
+  if(document.activeElement&&document.activeElement.closest('.tools'))if(e.key==='Enter'&&!typed)return;
   const k=e.key==='Enter'?'enter':e.key==='Backspace'?'back':e.key.toLowerCase();
   if(k==='enter'||k==='back'||/^[a-z]$/.test(k)){e.preventDefault();key(k)}
 });
