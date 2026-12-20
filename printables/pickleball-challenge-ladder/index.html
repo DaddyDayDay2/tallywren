@@ -49,6 +49,7 @@ footer{border-top:1px solid #cfe0cf;padding:18px 0 36px;font-size:14px;margin-to
  .rule{border:1px solid #999;background:none}
  .grid{display:block}.card{border:0;padding:0;margin-bottom:14px}
  ol.ladder li{padding:9px 0;border-bottom:1px solid #777;font-size:17px}
+ ol.ladder li.moved{background:none;border-bottom:1px solid #777}
  ol.ladder b{background:none;color:#000;border:2px solid #000}
  ol.ladder input{border:0}
  .printonly{display:table-row-group}
@@ -125,7 +126,7 @@ $('rec').onclick=()=>{
 $('undo').onclick=()=>{const e=log.pop();if(!e)return;order=e.before;last=new Set();$('msg').textContent='Last result undone.';drawLadder();drawLog()}
 $('print').onclick=()=>print()
 $('blank').onclick=()=>{if(!confirm('Clear team names and the log?'))return;order.forEach(t=>t.name='');log=[];last=new Set();$('msg').textContent='';drawLadder();drawLog()}
-$('blanklog').innerHTML='<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(14)
+$('blanklog').innerHTML='<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(9)
 const d=new Date();$('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
 drawLadder();drawLog()
 </script>
