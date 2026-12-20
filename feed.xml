@@ -320,5 +320,14 @@
     <enclosure url="https://tallywren.net/pins/craft-fair-price-cards.png" type="image/png" length="456302"/>
     <media:content url="https://tallywren.net/pins/craft-fair-price-cards.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
+  <item>
+    <title>Wholesale price per case: 12 cards at $2.50 = $30</title>
+    <link>https://tallywren.net/wholesale-line-sheet/</link>
+    <guid isPermaLink="true">https://tallywren.net/wholesale-line-sheet/</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Selling cards or crafts to shops? Enter each SKU, case pack and wholesale price to see the price per case and a suggested retail price, then print a buyer-ready line sheet or save a PDF. Free tool with an optional $7 pricing workbook. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/pins/wholesale-case-price.png" type="image/png" length="128053"/>
+    <media:content url="https://tallywren.net/pins/wholesale-case-price.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
 </channel>
 </rss>
