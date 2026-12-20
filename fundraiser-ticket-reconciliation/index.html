@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundraiser dinner ticket reconciliation sheet (free) | Tallywren</title>
+<meta name="description" content="Close out a spaghetti dinner or pancake breakfast: tickets issued, returned, complimentary and sold per seller, adult and child prices, cash drawer minus float plus card payments. Flags shortages. Free and printable.">
+<meta property="og:description" content="Count tickets sold per seller, compare expected receipts with the cash drawer and card payments, and see any shortage.">
+<link rel="canonical" href="https://tallywren.net/fundraiser-ticket-reconciliation/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ee;color:#2b2118;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(95%,1000px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #e2d6c3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#8a3b12}
+h1{font:bold clamp(30px,5vw,46px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 10px}
+.lead{max-width:720px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e2d6c3;border-radius:14px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.prices{display:flex;gap:12px;flex-wrap:wrap}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column}
+input{font:inherit;font-size:16px;padding:7px;border:1px solid #b9a88f;border-radius:7px;background:#fffdf9;color:inherit;width:100%;min-width:0}
+input[type=number]{text-align:right}
+.prices label{width:150px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font-size:12px;color:#6b5a45;text-align:center;padding:5px 3px;border-bottom:2px solid #2b2118}
+th.grp{border-bottom:1px solid #b9a88f}
+td{padding:3px;border-bottom:1px solid #eee4d4;text-align:right}
+td:first-child{text-align:left;width:22%}
+td.out{font-weight:bold;padding:3px 8px;white-space:nowrap}
+tr.bad td{background:#fdecea}
+tfoot td{font-weight:bold;border-top:2px solid #2b2118}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cash label{margin-bottom:10px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee4d4}dd{margin:0;font-weight:bold}
+.verdict{margin-top:12px;padding:12px;border-radius:10px;font-weight:bold;font-size:18px}
+.short{background:#fdecea;color:#9a1f12;border:2px solid #9a1f12}
+.over{background:#fff4d6;color:#7a5200;border:2px solid #b07a00}
+.even{background:#e6f4ea;color:#17602f;border:2px solid #17602f}
+.warn{color:#9a1f12;font-weight:bold;font-size:14px}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#8a3b12;color:#fff}
+button.alt{background:#efe4d2;color:#2b2118}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+aside{background:#2b2118;color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+aside a{display:inline-block;background:#f2c46d;color:#2b2118;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.sig{display:none}.hint{display:none;font-size:13px;color:#6b5a45;margin:-4px 0 8px}@media(max-width:760px){.hint{display:block}}
+footer{border-top:1px solid #e2d6c3;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:10px}}
+@media print{
+ @page{size:letter landscape;margin:.4in}
+ body{background:#fff}
+ header,footer,.lead,.btns,aside,.noprint{display:none!important}
+ main{width:100%}h1{font-size:24px;margin:0 0 8px}
+ .card{border:0;padding:0;margin-bottom:10px;overflow:visible}
+ table{min-width:0}
+ input{border:0;border-bottom:1px solid #888;border-radius:0;padding:3px;background:none}
+ .grid{grid-template-columns:1fr 1fr}
+ .sig{display:flex;gap:40px;margin-top:18px;font-size:13px}.sig div{flex:1;border-top:1px solid #000;padding-top:3px}
+}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../offering-count-sheet/">Offering count sheet</a></header>
+<main>
+<h1>Fundraiser ticket reconciliation</h1>
+<p class="lead">For volunteers closing out a spaghetti supper, pancake breakfast or chili dinner. Enter each seller's tickets issued, returned unsold and given free. The sheet works out tickets sold, what the money should be, and compares it with the cash drawer (after the opening float) plus card or app payments. Entries stay in this browser tab.</p>
+<div class="btns"><button type="button" id="print">Print</button><button type="button" class="alt" id="blank">Clear for a blank sheet</button><button type="button" class="alt" id="add">Add a seller row</button></div>
+<div class="card">
+<div class="prices">
+<label>Event<input id="event" value="Spaghetti Supper"></label>
+<label>Adult ticket ($)<input type="number" id="pa" min="0" step=".01" value="10"></label>
+<label>Child ticket ($)<input type="number" id="pc" min="0" step=".01" value="5"></label>
+</div>
+</div>
+<div class="card">
+<h2>Tickets by seller</h2><p class="hint noprint">Swipe the table sideways to see child tickets and totals →</p>
+<table>
+<thead><tr><th rowspan="2" style="text-align:left">Seller</th><th colspan="4" class="grp">Adult</th><th colspan="4" class="grp">Child</th><th rowspan="2">Expected $</th></tr>
+<tr><th>Issued</th><th>Returned</th><th>Free</th><th>Sold</th><th>Issued</th><th>Returned</th><th>Free</th><th>Sold</th></tr></thead>
+<tbody id="rows"></tbody>
+<tfoot><tr><td>Total</td><td id="t0"></td><td id="t1"></td><td id="t2"></td><td id="t3"></td><td id="t4"></td><td id="t5"></td><td id="t6"></td><td id="t7"></td><td id="t8"></td></tr></tfoot>
+</table>
+<p class="warn" id="rowwarn" role="alert"></p>
+</div>
+<div class="grid">
+<div class="card cash">
+<h2>Money counted</h2>
+<label>Cash and checks in the drawer ($)<input type="number" id="drawer" min="0" step=".01" value="710"></label>
+<label>Opening float, change put in at the start ($)<input type="number" id="float" min="0" step=".01" value="50"></label>
+<label>Card / app payments before fees ($)<input type="number" id="elec" min="0" step=".01" value="330"></label>
+</div>
+<div class="card">
+<h2>Result</h2>
+<dl>
+<div><dt>Expected from tickets sold</dt><dd id="exp"></dd></div>
+<div><dt>Cash after removing float</dt><dd id="net"></dd></div>
+<div><dt>Card / app payments</dt><dd id="el"></dd></div>
+<div><dt>Total received</dt><dd id="rec"></dd></div>
+</dl>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+<p class="noprint" style="font-size:14px">Write down what you actually received, not the expected amount, and keep this sheet with the deposit slip.</p>
+</div>
+</div>
+<div class="sig"><div>Counted by</div><div>Verified by</div><div>Date</div></div>
+<aside><h2>Record the real total in your books</h2><p>The Church Treasurer Ledger (Excel and Google Sheets) keeps every fundraiser, offering and expense by fund, with a year-end summary for the council.</p>
+<a href="https://www.etsy.com/listing/4644411967?utm_source=tallywren&amp;utm_medium=referral&amp;utm_campaign=ticket_reconciliation" rel="noopener">See the treasurer ledger on Etsy</a></aside>
+</main>
+<footer>Record-keeping aid only, not accounting or tax advice. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const cents=id=>Math.round((parseFloat($(id).value)||0)*100)
+function addRow(d=['',' ',' ',' ',' ',' ',' ']){
+  const tr=document.createElement('tr')
+  tr.innerHTML='<td><input aria-label="Seller"></td>'+[0,1,2].map(k=>`<td><input type="number" min="0" step="1" aria-label="Adult ${['issued','returned','free'][k]}"></td>`).join('')+'<td class="out"></td>'+[0,1,2].map(k=>`<td><input type="number" min="0" step="1" aria-label="Child ${['issued','returned','free'][k]}"></td>`).join('')+'<td class="out"></td><td class="out"></td>'
+  const ins=tr.querySelectorAll('input');d.forEach((v,i)=>ins[i].value=String(v).trim())
+  $('rows').append(tr)
+}
+function update(){
+  const pa=cents('pa'),pc=cents('pc'),T=Array(9).fill(0),bad=[]
+  ;[...$('rows').children].forEach(tr=>{
+    const ins=[...tr.querySelectorAll('input')],n=ins.slice(1).map(i=>parseInt(i.value)||0),outs=tr.querySelectorAll('.out')
+    const sa=n[0]-n[1]-n[2],sc=n[3]-n[4]-n[5],ok=sa>=0&&sc>=0&&n.every(x=>x>=0)
+    tr.classList.toggle('bad',!ok)
+    if(!ok)bad.push(ins[0].value||'A seller')
+    const e=sa*pa+sc*pc
+    const any=n.some(x=>x)
+    outs[0].textContent=any?sa:'';outs[1].textContent=any?sc:'';outs[2].textContent=any?usd(e):''
+    ;[n[0],n[1],n[2],sa,n[3],n[4],n[5],sc].forEach((v,i)=>T[i]+=v);T[8]+=e
+  })
+  T.forEach((v,i)=>$('t'+i).textContent=i===8?usd(v):v)
+  $('rowwarn').textContent=bad.length?'Check: '+bad.join(', ')+' has more tickets returned or given free than issued.':''
+  const net=cents('drawer')-cents('float'),el=cents('elec'),rec=net+el,diff=rec-T[8]
+  $('exp').textContent=usd(T[8]);$('net').textContent=usd(net);$('el').textContent=usd(el);$('rec').textContent=usd(rec)
+  const v=$('verdict')
+  if(bad.length){v.className='verdict short';v.textContent='Fix the highlighted ticket counts before comparing.'}
+  else if(diff<0){v.className='verdict short';v.textContent=usd(-diff)+' short. Recount the drawer and check for unrecorded free tickets.'}
+  else if(diff>0){v.className='verdict over';v.textContent=usd(diff)+' over. Check for donations or tips mixed in with ticket money.'}
+  else{v.className='verdict even';v.textContent='Balanced: received matches tickets sold.'}
+}
+document.addEventListener('input',update)
+$('add').onclick=()=>{addRow();update()}
+$('print').onclick=()=>print()
+$('blank').onclick=()=>{if(!confirm('Clear all names, counts and money?'))return;$('rows').innerHTML='';for(let i=0;i<8;i++)addRow();['event','drawer','float','elec'].forEach(id=>$(id).value='');update()}
+addRow(['Front table',100,12,3,30,0,0]);addRow();addRow();addRow()
+update()
+</script>
+</body>
+</html>

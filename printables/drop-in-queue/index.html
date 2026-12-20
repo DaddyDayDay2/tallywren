@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pickleball Open Play Queue: Free Drop-In Rotation on Your Phone | Tallywren</title>
+<meta name="description" content="Free phone-friendly queue for pickleball open play and drop-in courts. Add players by number, call four to a court, send finished players to the back, skip absent players and undo.">
+<link rel="canonical" href="https://tallywren.net/printables/drop-in-queue/">
+<meta property="og:title" content="Drop-in court queue for open play">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/drop-in-queue/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f1;color:#1f2a1d;font:16px/1.5 Arial,sans-serif}
+header,main,footer{width:min(100% - 32px,980px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #d2dccd;font-size:15px}
+header a:first-child{font:bold 24px Georgia,serif;color:inherit;text-decoration:none}
+a{color:#2f6b2a;text-underline-offset:4px}
+main{padding:28px 0}
+small.k{display:block;font:bold 12px Arial;letter-spacing:2px;color:#2f6b2a;text-transform:uppercase;margin-bottom:8px}
+h1{font:bold clamp(30px,4vw,44px)/1.1 Georgia,serif;margin:0 0 10px}
+h2{font:bold 20px Georgia,serif;margin:0 0 10px}
+p{margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:bold 16px Arial;padding:12px 16px;border-radius:9px;border:0;background:#2f6b2a;color:#fff;cursor:pointer;min-height:48px}
+button.alt{background:#e1eadc;color:#1f2a1d}
+button:disabled{opacity:.45;cursor:default}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:#fff;border-radius:12px;padding:16px;box-shadow:0 6px 20px #1f2a1d12}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#eef3ea;border:1px solid #c6d4bf;border-radius:22px;padding:4px 4px 4px 12px;font:bold 18px Arial}
+.chip button{min-height:34px;padding:4px 10px;font-size:13px;border-radius:16px}
+.next .chip:nth-child(-n+4){background:#2f6b2a;color:#fff;border-color:#2f6b2a}
+.court{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e3e9df;padding:10px 0}
+.court b{font-size:15px;min-width:64px}
+.court span{flex:1;font:bold 20px Arial;letter-spacing:1px}
+.empty{color:#6b7867;font-size:14px}
+.status{font-size:14px;color:#4b5848;min-height:21px}
+aside{margin-top:24px;border-top:1px solid #d2dccd;padding-top:16px}
+footer{font-size:14px;color:#5a6656;padding:0 0 30px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="/">Tallywren</a><a href="/printables/">All printables</a></header>
+<main>
+<small class="k">Free tool for open play hosts</small>
+<h1>Drop-in court queue</h1>
+<p>Give each player a number as they arrive. Call the first four to an open court. When a game ends, those four go to the back of the line. Players can step out and come back without losing track. It saves on this device, so a refresh won’t lose the queue.</p>
+<div class="bar">
+  <button id="addBtn" type="button">+ Player arrives</button>
+  <button id="addCourt" type="button" class="alt">+ Court</button>
+  <button id="undoBtn" type="button" class="alt">Undo</button>
+  <button id="resetBtn" type="button" class="alt">New session</button>
+</div>
+<p class="status" id="status" aria-live="polite"></p>
+<div class="grid">
+  <div class="box">
+    <h2>Courts</h2>
+    <div id="courts"></div>
+  </div>
+  <div class="box">
+    <h2>Waiting (next four highlighted)</h2>
+    <div class="chips next" id="queue"></div>
+    <h2 style="margin-top:18px">On a break</h2>
+    <div class="chips" id="brk"></div>
+  </div>
+</div>
+<aside>
+<p><strong>Running a fixed group or a league night instead?</strong> Court Manager plans every round in advance, with fair sit-outs and substitutions.</p>
+<a href="https://cedarandledger.gumroad.com/l/mwlavr?ref=drop-in-queue">See Court Manager on Gumroad →</a>
+</aside>
+</main>
+<footer>Players are numbers only; nothing is sent to us. Made with AI assistance by Tallywren.</footer>
+<script>
+const KEY='tw-drop-in-queue-v1';
+const fresh=()=>({next:1,queue:[],brk:[],courts:[[],[]]});
+let S, hist=[];
+try{const d=JSON.parse(localStorage.getItem(KEY));S=d&&d.S?d.S:fresh();hist=d&&d.hist||[]}catch(e){S=fresh()}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S,hist:hist.slice(-50)}))}catch(e){}}
+function act(msg,fn){hist.push(JSON.stringify(S));fn();$('status').textContent=msg;save();draw()}
+function chip(n,label,fn){const c=document.createElement('span');c.className='chip';c.textContent='#'+n;const b=document.createElement('button');b.type='button';b.className='alt';b.textContent=label;b.setAttribute('aria-label',label+' player '+n);b.onclick=fn;c.appendChild(b);return c}
+function draw(){
+  const q=$('queue');q.innerHTML='';
+  S.queue.forEach(n=>q.appendChild(chip(n,'break',()=>act('#'+n+' is on a break.',()=>{S.queue=S.queue.filter(x=>x!==n);S.brk.push(n)}))));
+  if(!S.queue.length)q.innerHTML='<span class="empty">Nobody waiting.</span>';
+  const b=$('brk');b.innerHTML='';
+  S.brk.forEach(n=>b.appendChild(chip(n,'back',()=>act('#'+n+' is back, at the end of the line.',()=>{S.brk=S.brk.filter(x=>x!==n);S.queue.push(n)}))));
+  if(!S.brk.length)b.innerHTML='<span class="empty">Nobody.</span>';
+  const c=$('courts');c.innerHTML='';
+  S.courts.forEach((ct,i)=>{
+    const row=document.createElement('div');row.className='court';
+    row.innerHTML='<b>Court '+(i+1)+'</b><span>'+(ct.length?ct.map(n=>'#'+n).join('  '):'<em class="empty">open</em>')+'</span>';
+    const btn=document.createElement('button');btn.type='button';
+    if(ct.length){btn.textContent='Game over';btn.onclick=()=>act('Court '+(i+1)+' finished. '+ct.map(n=>'#'+n).join(', ')+' went to the back.',()=>{S.queue.push(...S.courts[i]);S.courts[i]=[]})}
+    else{btn.textContent='Call 4';btn.disabled=S.queue.length<4;btn.onclick=()=>act('Court '+(i+1)+': '+S.queue.slice(0,4).map(n=>'#'+n).join(', ')+'.',()=>{S.courts[i]=S.queue.splice(0,4)})}
+    row.appendChild(btn);c.appendChild(row)});
+  $('addBtn').textContent='+ Player arrives (#'+S.next+')';
+  $('undoBtn').disabled=!hist.length;
+}
+$('addBtn').onclick=()=>act('Player #'+S.next+' joined the line.',()=>{S.queue.push(S.next++)});
+$('addCourt').onclick=()=>act('Court '+(S.courts.length+1)+' added.',()=>{S.courts.push([])});
+$('undoBtn').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());$('status').textContent='Last step undone.';save();draw()};
+$('resetBtn').onclick=()=>{if(confirm('Start a new session? This clears the queue.')){S=fresh();hist=[];$('status').textContent='New session.';save();draw()}};
+draw();
+</script>
+</body>
+</html>
