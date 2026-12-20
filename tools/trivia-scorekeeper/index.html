@@ -99,10 +99,11 @@ $('body').addEventListener('input',e=>{const t=e.target;
   if(t.dataset.n!==undefined){st.names[+t.dataset.n]=t.value;save();rank();return}
   const k=t.dataset.k;if(!k)return;const v=t.value.trim();
   if(v!==''&&isNaN(parseFloat(v))){$('log').textContent='Scores must be numbers (half points like 0.5 are fine).';return}
-  const had=st.sc[k];st.sc[k]=v;
-  if(had!==undefined&&had!==''&&had!==v&&!st.ed[k]){st.ed[k]=1;t.classList.add('edited');const[i,r]=k.split('-');$('log').textContent='Corrected: '+nm(+i)+', round '+(+r+1)+'.'}
-  save();rank();});
-$('body').addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&st.ed[k]===1){st.ed[k]=2;save()}});
+  st.sc[k]=v;save();rank();});
+const orig={};
+$('body').addEventListener('focusin',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)orig[k]=st.sc[k]??''});
+$('body').addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;const o=orig[k]??'',v=t.value.trim();
+  if(o!==''&&o!==v){st.ed[k]=1;t.classList.add('edited');const[i,r]=k.split('-');$('log').textContent='Corrected: '+nm(+i)+', round '+(+r+1)+' ('+o+' → '+(v||'blank')+').';save()}orig[k]=v});
 function resize(){const t=Math.min(12,Math.max(2,Math.round(+$('nteams').value||8))),r=Math.min(10,Math.max(1,Math.round(+$('nrounds').value||6)));st.teams=t;st.rounds=r;save();table()}
 $('nteams').value=st.teams;$('nrounds').value=st.rounds;
 $('nteams').onchange=resize;$('nrounds').onchange=resize;
