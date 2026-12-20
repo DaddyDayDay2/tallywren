@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quilt binding calculator: strips and yardage (free, printable) | Tallywren</title>
+<meta name="description" content="How many binding strips and how much fabric for straight-grain quilt binding. Adds your finishing allowance, subtracts the overlap at each diagonal join, and rounds fabric up to the next eighth yard. Prints a shopping slip.">
+<meta property="og:description" content="Quilt perimeter plus allowance, strips after diagonal joins, yardage to the next 1/8 yard.">
+<link rel="canonical" href="https://tallywren.net/quilt-binding-calculator/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ee;color:#2b2118;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(95%,900px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #e2d6c3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#8a3b12}
+h1{font:bold clamp(30px,5vw,44px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 10px}
+.lead{max-width:700px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e2d6c3;border-radius:14px;padding:16px;margin-bottom:16px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:3px}
+label small{font-weight:400;color:#6b5a45}
+input{font:inherit;font-size:16px;padding:8px;border:1px solid #b9a88f;border-radius:7px;background:#fffdf9;color:inherit;width:100%;min-width:0}
+input[type=number]{text-align:right}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eee4d4}dd{margin:0;font-weight:bold;text-align:right}
+dl div.win{background:#e6f4ea;margin:0 -8px;padding:7px 8px;border-radius:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px;border:2px solid #2b2118;border-radius:10px;font:bold 24px Georgia,serif}
+.note{font-size:14px;color:#6b5a45;margin:8px 0 0}
+.warn{color:#9a1f12;font-weight:bold;font-size:14px;min-height:1em;margin:8px 0 0}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#8a3b12;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+aside{background:#2b2118;color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+aside a{display:inline-block;background:#f2c46d;color:#2b2118;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.how{font-size:15px}.how p{margin:0 0 8px}
+.sig{display:none}
+footer{border-top:1px solid #e2d6c3;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media print{
+ @page{size:letter;margin:.6in}
+ body{background:#fff}
+ header,footer,.lead,.btns,aside,.noprint{display:none!important}
+ main{width:100%}h1{font-size:26px;margin:0 0 10px}
+ .card{border:1px solid #999;break-inside:avoid}
+ input{border:0;border-bottom:1px solid #888;border-radius:0;padding:3px;background:none}
+ dl div.win{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sig{display:flex;gap:40px;margin-top:30px;font-size:13px}.sig div{flex:1;border-top:1px solid #000;padding-top:3px}
+}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../longarm-quilting-price-calculator/">Longarm quilting calculator</a></header>
+<main>
+<h1>Quilt binding calculator</h1>
+<p class="lead">For straight-grain binding cut across the width of fabric. Enter the quilt size, your finishing allowance, the strip width and the usable width of your fabric. The calculator adds the allowance to the perimeter, subtracts one strip width for each diagonal join, and tells you how many strips to cut and how much fabric to buy. It does not cover bias binding. Nothing you type leaves this browser tab.</p>
+<div class="btns"><button type="button" id="print">Print the shopping slip</button></div>
+<div class="card">
+<h2>Quilt and strips</h2>
+<div class="f">
+<label>Quilt width <small>inches</small><input type="number" id="w" min="0" step=".25" value="60"></label>
+<label>Quilt length <small>inches</small><input type="number" id="l" min="0" step=".25" value="80"></label>
+<label>Finishing allowance <small>extra inches for corners and joining ends</small><input type="number" id="extra" min="0" step="1" value="12"></label>
+<label>Strip width <small>inches, cut</small><input type="number" id="sw" min="0" step=".125" value="2.5"></label>
+<label>Usable fabric width <small>inches, selvage to selvage</small><input type="number" id="fw" min="0" step=".5" value="40"></label>
+<label>Fabric <small>for the shopping slip</small><input id="fab" value="Binding print"></label>
+</div>
+<p class="warn" id="warn" role="alert"></p>
+</div>
+<div class="card">
+<h2>Shopping slip</h2>
+<dl>
+<div><dt>Binding needed</dt><dd id="need"></dd></div>
+<div class="win"><dt>Strips to cut</dt><dd id="n"></dd></div>
+<div><dt>Binding length after joins</dt><dd id="got"></dd></div>
+<div><dt>Fabric used</dt><dd id="used"></dd></div>
+</dl>
+<div class="total"><span>Buy</span><span id="buy"></span></div>
+<p class="note" id="why" aria-live="polite"></p>
+<p class="note">Fabric is rounded up to the next 1/8 yard (4.5 inches). Some quilters buy an extra 1/8 yard in case the fabric was cut off-grain.</p>
+</div>
+<div class="card how noprint">
+<h2>How it works</h2>
+<p>Binding needed = 2 × (width + length) + allowance. Each strip gives its usable width, but each diagonal join uses up one strip width, so n strips give n × fabric width − (n − 1) × strip width.</p>
+<p>Example: a 60 × 80 inch quilt with 12 inches extra needs 292 inches. Seven 40-inch strips at 2.5 inches give only 265 inches after joins. Eight give 302.5 inches and use 20 inches of fabric, so buy 5/8 yard.</p>
+</div>
+<aside><h2>Pricing quilts you sell?</h2><p>The Product Pricing Calculator ($7, Excel and Google Sheets) adds up fabric, batting, your time, packaging and fees for each item and shows the price that covers them.</p>
+<a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=tallywren-quilt-binding-calculator" rel="noopener">See the Product Pricing Calculator</a> <a href="https://cedarandledger.gumroad.com/?ref=tallywren-quilt-binding-calculator" rel="noopener" style="background:#efe4d2">All Cedar &amp; Ledger templates</a></aside>
+</main>
+<footer>Estimate only. Check your measurements before cutting. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+const fmt=x=>(+x.toFixed(3)).toLocaleString('en-US')+' in'
+function yd(e){const w=Math.floor(e/8),r=e%8,g=(a,b)=>b?g(b,a%b):a;let s=w?String(w):'';if(r){const d=g(r,8);s+=(w?' ':'')+(r/d)+'/'+(8/d)}return (s||'0')+' yard'+(e>8?'s':'')}
+function update(){
+  const w=num('w'),l=num('l'),extra=parseFloat($('extra').value)||0,sw=num('sw'),fw=num('fw')
+  const need=2*(w+l)+Math.max(0,extra)
+  const warn=$('warn');warn.textContent=''
+  if(!w||!l||!sw||!fw||fw<=sw){['n','got','used','buy'].forEach(i=>$(i).textContent='');$('need').textContent=w&&l?fmt(need):'';$('why').textContent='Enter the quilt size, strip width and a fabric width wider than the strip.';return}
+  const n=Math.max(1,Math.ceil((need-sw)/(fw-sw)-1e-9)),got=n*fw-(n-1)*sw,used=n*sw,eighths=Math.ceil(used/4.5-1e-9)
+  $('need').textContent=fmt(need);$('n').textContent=n+' strips × '+sw+' in';$('got').textContent=fmt(got);$('used').textContent=fmt(used)
+  $('buy').textContent=yd(eighths)
+  const less=(n-1)*fw-(n-2)*sw
+  $('why').textContent=n>1?(n-1)+(n-1===1?' strip gives':' strips would give')+' only '+fmt(less)+(n-1===1?'':' after joins')+', so cut '+n+'.':'One strip is enough.'
+  if(sw>4)warn.textContent='Check the strip width: most binding strips are 2 to 2.5 inches.'
+  else if(fw>60)warn.textContent='Usable width is over 60 inches: check you entered inches, not centimeters.'
+}
+document.addEventListener('input',update)
+$('print').onclick=()=>print()
+update()
+</script>
+</body>
+</html>
