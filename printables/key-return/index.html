@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printable key and fob return log for move-out | Tallywren</title>
+<meta name="description" content="Count door keys, mailbox keys, remotes and fobs issued and returned at move-out. Missing items and extra returns are counted separately. Print blank or filled, Letter or A4.">
+<link rel="canonical" href="https://tallywren.net/printables/key-return/">
+<meta property="og:title" content="Free printable key and fob return log">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#203956;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:22px auto}
+header,.bar,aside,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:1px solid #bbcfc9}
+a{color:#075f53;font-weight:700;text-underline-offset:4px}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+h1,h2{font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:24px 0 10px}
+h2{font-size:24px;margin:0}
+p{margin:5px 0}
+section{background:white;border:1px solid #b8cac6;border-radius:14px;overflow:hidden;margin:18px 0}
+button,input{font:inherit;border:1px solid #95a7af;border-radius:6px;min-height:42px;color:inherit;background:white;padding:6px 9px}
+input{width:100%;min-width:0;font-variant-numeric:tabular-nums}
+button{font-weight:bold;cursor:pointer;padding-inline:16px}
+#print{background:#087565;color:white;border-color:transparent}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #2782b3;outline-offset:1px}
+.bar,aside{padding:16px 20px}
+.bar label{display:flex;align-items:center;gap:10px;font-weight:600}
+#unit{width:135px}
+#date{width:170px}
+.line{display:grid;grid-template-columns:1.5fr .8fr .8fr .9fr .9fr 1.4fr;align-items:center;gap:12px;padding:7px 20px;border-top:1px solid #d6e0e3}
+.line label{min-width:0}
+.line label span,.paper{display:none}
+.head,#totals{font-weight:bold;background:#203956;color:white;padding-block:12px}
+.line output{text-align:center;font-weight:bold;font-variant-numeric:tabular-nums}
+.miss{color:#923720}
+#totals{background:#e1f1ec;color:#104439;font-variant-numeric:tabular-nums}
+#totals b:nth-child(2){grid-column:4;text-align:center}
+#totals b:nth-child(3){text-align:center}
+aside{background:#e0eee9;border-radius:12px}
+footer,header span{font-size:14px}
+footer{margin-top:16px}
+#error{color:#923720;font-weight:bold}
+#error:not(:empty){padding:12px 20px}
+[aria-invalid=true]{border:2px solid #a13a1a}
+@media screen and (max-width:860px){
+main{width:92%}
+.bar,aside{padding:14px}
+.actions{width:100%}
+button{flex:auto}
+.head{display:none}
+.line:not(.head){grid-template-columns:1fr 1fr;padding:14px;gap:8px}
+.line label span,#totals span,.line output span{display:block;font-size:14px;font-weight:500}
+.line>label:first-child,.line>label:last-child{grid-column:1/-1}
+.line output{text-align:left}
+#totals b:nth-child(2){grid-column:auto;text-align:left}
+#totals b:nth-child(3){text-align:left}
+#totals b:first-child{grid-column:1/-1}
+}
+@media screen and (min-width:861px){#totals span,.line output span{display:none}}
+@page{margin:.45in}
+@media print{
+body{background:white;color:#111;font:10pt Arial,sans-serif}
+main{width:100%;margin:0}
+header span,.actions,input,aside,.screen,#error,#totals span,.line output span{display:none}
+.paper,.line label .paper{display:block}
+header a{font-size:16pt;color:black}
+h1{font-size:24pt;margin:14pt 0}
+section{border:1px solid #444;border-radius:0}
+.bar{padding:10pt;justify-content:start;gap:50pt}
+.line{grid-template-columns:1.5fr .8fr .8fr .9fr .9fr 1.4fr;gap:0;padding:0;align-items:stretch;border-color:#888}
+.head,#totals{color:black;background:white;padding:0}
+.line>*{display:flex;align-items:center;justify-content:center;text-align:center;min-height:32pt;padding:3px;overflow-wrap:anywhere}
+.line>*+*{border-left:1px solid #888}
+.miss{color:black}
+.sign{display:grid!important;grid-template-columns:1fr 1fr;gap:30pt;margin-top:24pt}
+.sign div{border-top:1px solid #444;padding-top:4pt}
+footer{font-size:9pt}
+}
+.sign{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable · Letter or A4</span></header>
+<h1>Key and fob return log</h1>
+<p class="screen">Use at move-out to count what came back. Type how many of each item were issued and returned.</p>
+<p>Outstanding = issued − returned, never below zero. Extra returns are counted on their own, so an extra door key never cancels a missing remote.</p>
+<p class="screen">Use a short unit code only. Leave out the address, gate or alarm codes, and names. Nothing is saved.</p>
+<section aria-label="Key and fob return log">
+<div class="bar">
+<label>Unit <input id="unit" maxlength="10" autocomplete="off" placeholder="e.g. B2"><span class="paper"></span></label>
+<label>Move-out date <input id="date" type="date"><span class="paper"></span></label>
+<div class="actions"><button id="blank">Print blank</button><button id="print">Print entries</button></div>
+</div>
+<div class="line head" aria-hidden="true"><span>Item</span><span>Issued</span><span>Returned</span><span>Outstanding</span><span>Extra returned</span><span>Notes</span></div>
+<div id="rows"></div>
+<div id="totals" class="line"><b>Total</b><b><span>Outstanding</span><output></output></b><b><span>Extra returned</span><output></output></b></div>
+<div role="alert" id="error"></div>
+</section>
+<div class="sign"><div>Returned by</div><div>Received by</div></div>
+<aside><div><h2>Tracking rent and expenses too?</h2><p>Our landlord spreadsheet tracks rent and expenses across up to 10 properties.</p></div>
+<a href="https://www.etsy.com/listing/4644412031?utm_source=tallywren-key-return" rel="noreferrer" target="_blank">View the paid tracker on Etsy →</a></aside>
+<p class="screen"><a href="/printables/rent-ledger/">Free rent payment ledger</a> · <a href="/rental-photo-report/">Free move-out photo report</a></p>
+<footer><span class="screen">Entries stay in this tab and clear on reload. </span>For record keeping only. Created with AI assistance.</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const items=['Front door key','Back door key','Mailbox key','Garage remote','Building fob','Other'];
+const cols=['Issued','Returned'];
+for(const name of items){
+  const row=document.createElement('div');
+  row.className='line';
+  const other=name==='Other';
+  row.innerHTML=(other?'<label><span>Item</span><input class="item" maxlength="24" autocomplete="off" aria-label="Other item" placeholder="Other item"><span class="paper"></span></label>':'<label><strong>'+name+'</strong></label>')+
+    cols.map(c=>'<label><span>'+c+'</span><input class="n" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="'+name+' '+c.toLowerCase()+'"><span class="paper"></span></label>').join('')+
+    '<output class="out"><span>Outstanding</span><i></i></output><output class="ext"><span>Extra returned</span><i></i></output>'+
+    '<label><span>Notes</span><input maxlength="30" autocomplete="off" aria-label="'+name+' notes"><span class="paper"></span></label>';
+  get('rows').append(row);
+}
+function render(blank=false){
+  let out=0,ext=0,invalid=false;
+  for(const input of document.querySelectorAll('input')){
+    input.nextElementSibling.textContent=blank||!input.value?(input.closest('.bar')?'____________':''):input.value;
+    input.removeAttribute('aria-invalid');
+    if(!input.validity.valid){invalid=true;input.setAttribute('aria-invalid','true')}
+  }
+  for(const row of get('rows').children){
+    const [i,r]=Array.from(row.querySelectorAll('input.n'),input=>{
+      const v=input.value.trim();
+      if(!v)return 0;
+      if(!/^\d{1,3}$/.test(v)){invalid=true;input.setAttribute('aria-invalid','true');return NaN}
+      return Number(v);
+    });
+    const used=Array.from(row.querySelectorAll('input.n')).some(x=>x.value.trim());
+    const o=Math.max(i-r,0),e=Math.max(r-i,0),ok=Number.isFinite(i)&&Number.isFinite(r);
+    const oc=row.querySelector('.out'),ec=row.querySelector('.ext');
+    oc.querySelector('i').textContent=blank?'':!used?'—':ok?o:'Check';
+    ec.querySelector('i').textContent=blank?'':!used?'—':ok?e:'Check';
+    oc.classList.toggle('miss',!blank&&ok&&o>0);
+    if(ok){out+=o;ext+=e}
+  }
+  const t=document.querySelectorAll('#totals output');
+  t[0].textContent=blank?'':invalid?'—':out;
+  t[1].textContent=blank?'':invalid?'—':ext;
+  get('totals').querySelector('b:nth-child(2)').classList.toggle('miss',!blank&&!invalid&&out>0);
+  get('error').textContent=invalid?'Check highlighted fields. Use whole numbers from 0 to 999 and a complete date.':'';
+}
+document.addEventListener('input',()=>render());
+get('blank').onclick=()=>{render(true);window.print()};
+get('print').onclick=()=>{
+  const bad=document.querySelector('[aria-invalid=true]');
+  if(bad){bad.focus();return}
+  window.print();
+};
+window.addEventListener('afterprint',()=>render());
+render();
+</script>
+</body>
+</html>
