@@ -338,5 +338,23 @@
     <enclosure url="https://tallywren.net/pins/craft-fair-sales-tally.png" type="image/png" length="123246"/>
     <media:content url="https://tallywren.net/pins/craft-fair-sales-tally.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
+  <item>
+    <title>Free weekly client timesheet for freelance hours and fees</title>
+    <link>https://tallywren.net/client-timesheet/</link>
+    <guid isPermaLink="true">https://tallywren.net/client-timesheet/</guid>
+    <pubDate>Sat, 02 Jan 2027 15:00:00 GMT</pubDate>
+    <description>At $60 per hour, 2 hours 15 minutes of design plus 90 minutes of revisions comes to $225. Add your own daily hours and minutes, then print or save a PDF for your client. Optional $9+ invoice tracker. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/pins/client-timesheet.png" type="image/png" length="84654"/>
+    <media:content url="https://tallywren.net/pins/client-timesheet.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>¿Cuánto cobrar por una docena de cupcakes?</title>
+    <link>https://tallywren.net/precio-docena-cupcakes/</link>
+    <guid isPermaLink="true">https://tallywren.net/precio-docena-cupcakes/</guid>
+    <pubDate>Sun, 03 Jan 2027 15:00:00 GMT</pubDate>
+    <description>Para vender 36 cupcakes en tandas de 24, cuenta también los 12 que sobran. Si gastas $63 con tu trabajo incluido y buscas un margen del 25 %, el precio es $28 por docena. Calcula tu ejemplo en dólares y copia una cotización gratis. Plantilla opcional en inglés por US$9. Creado con ayuda de IA.</description>
+    <enclosure url="https://tallywren.net/pins/precio-docena-cupcakes.png" type="image/png" length="225296"/>
+    <media:content url="https://tallywren.net/pins/precio-docena-cupcakes.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
 </channel>
 </rss>
