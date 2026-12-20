@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free cornhole scoreboard: cancellation scoring to 21 | Tallywren</title>
+<meta name="description" content="Free cornhole scoreboard for your phone. Tap bags in the hole and on the board, it does the cancellation (net) scoring for you, with undo and a bust-to-15 or 21-or-more game. No sign-up.">
+<link rel="canonical" href="https://tallywren.net/cornhole-scoreboard/">
+<meta property="og:title" content="Free cornhole scoreboard (cancellation scoring)">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1d2a1f;color:#f3f2ea;font:17px/1.45 system-ui,sans-serif}
+main{width:min(720px,94%);margin:0 auto;padding:16px 0 40px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff22;padding-bottom:10px}
+header a{color:#f2c46d;font:bold 22px Georgia,serif;text-decoration:none}
+header span{font-size:14px;color:#c4c9bd}
+h1{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif;margin:18px 0 6px}
+p{margin:6px 0}
+.sub{color:#d3d7cc;font-size:15px}
+.rule{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.rule label{display:flex;align-items:center;gap:8px;background:#283a2b;border:1px solid #45604a;border-radius:8px;padding:8px 12px;min-height:44px;font-size:15px;cursor:pointer}
+.rule input{width:20px;height:20px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.t{background:#283a2b;border:2px solid #3a523e;border-radius:12px;padding:12px;text-align:center}
+.t.lead{border-color:#f2c46d}
+.t input.nm{width:100%;font:inherit;font-weight:700;text-align:center;background:transparent;color:inherit;border:1px dashed #5d7a62;border-radius:6px;padding:6px;min-height:44px}
+.t .sc{font:800 clamp(60px,17vw,96px)/1 system-ui;font-variant-numeric:tabular-nums;margin:8px 0 4px}
+.t .wins{font-size:14px;color:#c4c9bd}
+.round{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.side{background:#f3f2ea;color:#1d2a1f;border-radius:12px;padding:10px 12px}
+.side h2{font:700 16px system-ui;margin:0 0 6px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1fr 44px 34px 44px;align-items:center;gap:6px;margin:6px 0;font-size:15px}
+.row b{text-align:center;font-size:22px;font-variant-numeric:tabular-nums}
+.row button{min-height:44px;padding:0;font-size:22px;background:#d9dccd;color:#1d2a1f}
+.rp{font-weight:700;border-top:1px solid #c9ccbd;padding-top:6px;margin-top:4px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;color:#1d2a1f;background:#f2c46d;min-height:52px;padding:0 20px}
+button.alt{background:#3a523e;color:#f3f2ea}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #8fd1ff;outline-offset:2px}
+#score{width:100%;margin-top:12px;font-size:20px;min-height:58px}
+.tools{display:flex;gap:10px;margin-top:10px}
+.tools button{flex:1}
+#msg{min-height:28px;text-align:center;font-weight:700;color:#f2c46d;margin-top:10px}
+#log{font-size:14px;color:#c4c9bd;margin:8px 0 0;padding-left:20px;max-height:180px;overflow:auto}
+.win{background:#283a2b;border:1px solid #f2c46d88;border-radius:12px;padding:16px 18px;margin-top:16px}
+.win h2{font:700 24px Georgia,serif;margin:0 0 6px;color:#f2c46d}
+.win a,footer a{color:#f2c46d;font-weight:700}
+footer{margin-top:24px;font-size:14px;color:#b4baad}
+@media(max-width:420px){.row{grid-template-columns:1fr 40px 26px 40px;font-size:14px}.side{padding:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free cornhole scoreboard</span></header>
+<h1>Cornhole scoreboard</h1>
+<p class="sub">Tap how many bags each side landed in the hole (3 points) and on the board (1 point), then score the round. Only the difference counts, so this does the cancellation math for you. Nothing is saved.</p>
+<div class="rule" role="radiogroup" aria-label="Game rule">
+<label><input type="radio" name="rule" value="exact" checked> Exactly 21 (over 21 drops back to 15)</label>
+<label><input type="radio" name="rule" value="over"> House rule: 21 or more wins</label>
+</div>
+<div class="board" id="board">
+<div class="t" id="t0"><input class="nm" id="n0" value="Team 1" maxlength="18" aria-label="Team 1 name"><div class="sc" id="s0">0</div><div class="wins" id="w0"></div></div>
+<div class="t" id="t1"><input class="nm" id="n1" value="Team 2" maxlength="18" aria-label="Team 2 name"><div class="sc" id="s1">0</div><div class="wins" id="w1"></div></div>
+</div>
+<div class="round" id="round"></div>
+<button id="score">Score this round</button>
+<div class="tools"><button class="alt" id="undo">Undo</button><button class="alt" id="newgame">New game</button></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="win" id="win" hidden><h2 id="wintitle"></h2>
+<p>Running a cornhole tournament? <a href="https://cedarandledger.gumroad.com/l/lengs?utm_source=tallywren&amp;utm_campaign=cornhole_score" rel="noopener">Bracket Desk</a> builds the bracket, handles byes and tracks every match result in one spreadsheet ($12).</p></div>
+<ol id="log" aria-label="Round history"></ol>
+<footer>How cancellation scoring works: each round both sides throw four bags. In the hole is 3, on the board is 1, and the side with more points scores only the difference (8 against 5 scores 3; a tie scores nothing). Standard rule: the first side to reach exactly 21 wins, and going over drops you back to 15. Many backyard games use 21 or more instead, so pick your rule above. Also free: <a href="/printables/cornhole-blind-draw/">printable blind draw doubles kit</a>. Created with AI assistance.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fresh=()=>({sc:[0,0],bags:[[0,0],[0,0]],round:0,over:false,log:[]});
+let s=fresh(),hist=[];
+const name=i=>($('n'+i).value.trim()||'Team '+(i+1)).replace(/[<&>]/g,'');
+const rule=()=>document.querySelector('input[name=rule]:checked').value;
+const pts=i=>s.bags[i][0]*3+s.bags[i][1];
+// pure scoring step, exposed for tests: returns new scores and winner index (or -1)
+function applyRound(sc,a,b,r){
+  const n=[...sc],d=a-b;let msg='';
+  if(d!==0){const i=d>0?0:1;n[i]+=Math.abs(d);
+    if(r==='exact'&&n[i]>21){n[i]=15;msg='bust'}}
+  const w=r==='exact'?n.findIndex(x=>x===21):n.findIndex(x=>x>=21);
+  return {sc:n,winner:w,bust:msg==='bust',to:d>0?0:d<0?1:-1,net:Math.abs(d)};
+}
+window.applyRound=applyRound;
+function drawRound(){
+  $('round').innerHTML=[0,1].map(i=>'<div class="side"><h2>'+name(i)+'</h2>'+
+    [['In the hole',0],['On the board',1]].map(([l,k])=>'<div class="row"><span>'+l+'</span><button type="button" data-i="'+i+'" data-k="'+k+'" data-d="-1" aria-label="'+name(i)+' '+l+' minus one">−</button><b>'+s.bags[i][k]+'</b><button type="button" data-i="'+i+'" data-k="'+k+'" data-d="1" aria-label="'+name(i)+' '+l+' plus one">+</button></div>').join('')+
+    '<div class="rp">Round points: '+pts(i)+'</div></div>').join('');
+}
+function draw(){
+  for(const i of [0,1]){$('s'+i).textContent=s.sc[i];$('t'+i).classList.toggle('lead',s.sc[i]>s.sc[1-i]);$('w'+i).textContent=(21-s.sc[i]>0&&!s.over)?(21-s.sc[i])+' to go':''}
+  drawRound();
+  $('undo').disabled=!hist.length;$('score').disabled=s.over;
+  $('win').hidden=!s.over;
+  $('log').innerHTML=s.log.map(x=>'<li>'+x+'</li>').join('');
+}
+$('round').onclick=e=>{const b=e.target.closest('button');if(!b||s.over)return;const i=+b.dataset.i,k=+b.dataset.k,d=+b.dataset.d;
+  const v=s.bags[i][k]+d,other=s.bags[i][1-k];
+  if(v<0)return;if(v+other>4){$('msg').textContent='Each side throws four bags per round.';return}
+  s.bags[i][k]=v;$('msg').textContent='';drawRound();};
+$('score').onclick=()=>{
+  if(s.over)return;hist.push(JSON.stringify(s));
+  const a=pts(0),b=pts(1),r=applyRound(s.sc,a,b,rule());s.round++;s.sc=r.sc;
+  let line='Round '+s.round+': '+a+'–'+b+', ';
+  if(r.to<0){line+='cancels out, no score';$('msg').textContent='Tie round. Nobody scores.'}
+  else{line+=name(r.to)+' +'+r.net;$('msg').textContent=name(r.to)+' scores '+r.net+'.';
+    if(r.bust){line+=', over 21, back to 15';$('msg').textContent=name(r.to)+' went over 21 and drops back to 15.'}}
+  s.log.unshift(line);s.bags=[[0,0],[0,0]];
+  if(r.winner>=0){s.over=true;$('wintitle').textContent=name(r.winner)+' wins '+s.sc[r.winner]+'–'+s.sc[1-r.winner]+'!';$('msg').textContent=''}
+  draw();};
+$('undo').onclick=()=>{if(!hist.length)return;s=JSON.parse(hist.pop());$('msg').textContent='Last round undone.';draw()};
+$('newgame').onclick=()=>{s=fresh();hist=[];$('msg').textContent='';draw()};
+$('n0').oninput=$('n1').oninput=draw;
+draw();
+</script>
+</body>
+</html>

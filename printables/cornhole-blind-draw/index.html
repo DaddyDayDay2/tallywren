@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printable cornhole blind draw kit: numbered slips, sign-in, roster | Tallywren</title>
+<meta name="description" content="Printable blind draw doubles kit for cornhole tournaments. Pick your player count and print matching pairs of numbered cut slips, a sign-in sheet and a team roster. Letter or A4, free.">
+<link rel="canonical" href="https://tallywren.net/printables/cornhole-blind-draw/">
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5ef;color:#1f2a20;font:17px/1.5 system-ui,sans-serif;margin:0}
+header{border-bottom:1px solid #d8d6c8}
+nav,main,footer{max-width:900px;padding:0 22px;margin:auto}
+nav{display:flex;align-items:center;gap:18px;padding-block:16px;font-size:15px}
+a{color:#2f5d34;text-underline-offset:3px}
+.logo{font-size:21px;font-weight:750;text-decoration:none;color:#1f2a20}
+main{padding-top:28px}
+.label{font-size:14px;color:#9a4a12;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;max-width:720px}
+h2{font-size:22px;margin:0 0 4px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:#fff;border:1px solid #d8d6c8;border-radius:12px;padding:16px;margin:18px 0}
+.controls label{display:flex;flex-direction:column;font-size:14px;font-weight:700;gap:4px}
+.controls input{font:inherit;width:110px;min-height:46px;border:1px solid #b9b6a4;border-radius:8px;padding:6px 10px}
+button,.button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;background:#2f5d34;color:#fff;min-height:46px;padding:0 20px;text-decoration:none;display:inline-flex;align-items:center}
+.buy{font-size:15px;max-width:360px}
+#note{font-size:15px;color:#5a5f52;width:100%;margin:0}
+.sheet{background:#fff;border:1px solid #d8d6c8;border-radius:12px;padding:18px;margin:18px 0}
+.sheet .hint{font-size:14px;color:#5a5f52;margin:0 0 10px}
+.slips{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px dashed #8d8a78;border-top:1px dashed #8d8a78}
+.slip{border-right:1px dashed #8d8a78;border-bottom:1px dashed #8d8a78;height:1.05in;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid}
+.slip b{font:800 38px/1 system-ui;font-variant-numeric:tabular-nums}
+.slip span{font-size:11px;color:#5a5f52;letter-spacing:.06em;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #b9b6a4;padding:0 8px;height:30px;text-align:left;font-size:14px}
+th{background:#eeede4}
+td.n{width:44px;text-align:center}
+tr{break-inside:avoid}
+.how{max-width:680px}
+footer{color:#5a5f52;font-size:15px;padding-block:28px}
+@media(max-width:600px){.slips{grid-template-columns:repeat(3,1fr)}.slip b{font-size:30px}}
+@media print{
+  @page{margin:0.45in}
+  body{background:#fff;font-size:12pt}
+  header,footer,.controls,.how,.label,h1,.screen{display:none}
+  main{padding:0;max-width:none}
+  .sheet{border:0;border-radius:0;padding:0;margin:0;break-after:page}
+  .sheet:last-of-type{break-after:auto}
+  .slips{grid-template-columns:repeat(4,1fr)}
+  .slip{height:0.95in}
+  th,td{height:0.3in}
+}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="../../">Tallywren</a><a href="../">All printables</a></nav></header>
+<main>
+<p class="label">Free printable · Cornhole blind draw doubles</p>
+<h1>Cornhole blind draw kit: numbered slips, sign-in sheet and team roster</h1>
+<p class="screen">In a blind draw, every player pulls a numbered slip from a hat and the two players holding the same number become a team. Enter your player count, print, cut the slips and you are ready.</p>
+<div class="controls">
+<label for="players">Players signed up<input id="players" type="number" min="4" max="128" value="18" inputmode="numeric"></label>
+<button id="print" type="button">Print kit</button>
+<p class="buy">Running the bracket too? <a href="https://cedarandledger.gumroad.com/l/lengs?utm_source=tallywren&amp;utm_campaign=cornhole_draw" rel="noopener"><strong>Bracket Desk</strong></a> seeds the teams, handles byes and tracks every match in one spreadsheet ($12).</p>
+<p id="note" role="status" aria-live="polite"></p>
+</div>
+<section class="sheet" id="s-slips"><h2 id="slips-title">Draw slips</h2><p class="hint">Cut along the dashed lines, fold, and put them in a hat. Each number appears twice: matching numbers are partners.</p><div class="slips" id="slips"></div></section>
+<section class="sheet"><h2>Player sign-in</h2><p class="hint">Write each name as players arrive. Write the slip number they draw in the last column.</p><table><thead><tr><th class="n">#</th><th>Player name</th><th style="width:120px">Paid</th><th style="width:110px">Slip drawn</th></tr></thead><tbody id="signin"></tbody></table></section>
+<section class="sheet"><h2>Team roster</h2><p class="hint">Fill in both partners as slips are matched. Use the team number on the bracket.</p><table><thead><tr><th class="n">Team</th><th>Partner A</th><th>Partner B</th></tr></thead><tbody id="roster"></tbody></table></section>
+<section class="how screen"><h2>Odd number of players?</h2><p>One player is left without a partner. Common fixes: the late arrival is paired with the tournament director or a volunteer, or the odd player gets a free entry into the next event. The kit adds one extra slip marked “Sub” so the draw still works.</p></section>
+</main>
+<footer>Free to print and share. Also free: <a href="../../cornhole-scoreboard/">phone cornhole scoreboard</a>. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id);
+// exposed for tests: returns array of slip labels for n players
+function slipsFor(n){const teams=Math.floor(n/2),out=[];for(let t=1;t<=teams;t++)out.push(String(t),String(t));if(n%2)out.push('Sub');return out}
+window.slipsFor=slipsFor;
+function build(){
+  let n=Math.round(+$('players').value||0);
+  if(n<4||n>128){$('note').textContent='Enter between 4 and 128 players.';return}
+  const teams=Math.floor(n/2),sl=slipsFor(n);
+  $('note').textContent=n+' players → '+teams+' teams, '+sl.length+' slips'+(n%2?' (one odd player: see below)':'')+'.';
+  $('slips-title').textContent='Draw slips: '+n+' players, '+teams+' teams';
+  $('slips').innerHTML=sl.map(x=>'<div class="slip"><span>'+(x==='Sub'?'Odd player':'Team')+'</span><b>'+x+'</b></div>').join('');
+  $('signin').innerHTML=Array.from({length:n},(_,i)=>'<tr><td class="n">'+(i+1)+'</td><td></td><td></td><td></td></tr>').join('');
+  $('roster').innerHTML=Array.from({length:teams},(_,i)=>'<tr><td class="n">'+(i+1)+'</td><td></td><td></td></tr>').join('');
+}
+$('players').oninput=build;
+$('print').onclick=()=>window.print();
+build();
+</script>
+</body>
+</html>

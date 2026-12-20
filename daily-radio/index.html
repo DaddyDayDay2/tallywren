@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Radio Trio: Three Word Clues a Day | Tallywren</title>
+<meta name="description" content="A free daily word game: solve a rhyme, a double meaning and a compound word in three quick rounds. Same clues for everyone today. Share your score without spoilers.">
+<link rel="canonical" href="https://tallywren.net/daily-radio/">
+<meta property="og:title" content="Daily Radio Trio">
+<meta property="og:description" content="Three quick word clues a day: a rhyme, a double meaning and a compound word. Free, no sign-up.">
+<meta property="og:url" content="https://tallywren.net/daily-radio/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf4e6;color:#142f31;font:18px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:0 20px 40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #a8aea2;font-size:16px}
+a{color:#12534e;text-underline-offset:4px}
+nav a{font-weight:700}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.12}
+h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.03em;margin-top:24px}
+.sub{margin-top:6px;color:#425c5a}
+.dots{display:flex;gap:8px;margin:18px 0 4px}
+.dots span{flex:1;height:8px;border-radius:4px;background:#d9d6c6}
+.dots .on{background:#153e3e}.dots .ok{background:#2f7d4f}.dots .no{background:#b4421c}
+section{margin-top:14px;border:2px solid #153e3e;border-radius:15px;background:#fffdf6;padding:clamp(16px,4vw,30px);box-shadow:0 5px #153e3e}
+.label{font:bold 14px/1.3 system-ui;letter-spacing:.07em;text-transform:uppercase;color:#913514}
+h2{font-size:28px;margin:8px 0 4px}
+.rule{color:#425c5a}
+.clue{border-top:1px dashed #a2ada5;margin-top:16px;padding-top:16px;font-size:clamp(22px,3.6vw,28px);font-weight:650;line-height:1.3}
+.choices{display:grid;gap:10px;margin-top:18px}
+button{font:bold 18px system-ui;color:#142f31;background:#fff;border:1.5px solid #153e3e;border-radius:10px;padding:12px 16px;min-height:50px;cursor:pointer;text-align:left}
+button:hover:enabled{background:#f3ecd9}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:4px solid #c45627;outline-offset:3px}
+button.right{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+button.wrong{background:#b4421c;border-color:#b4421c;color:#fff}
+.why{min-height:28px;margin-top:14px;font-weight:600}
+.go{margin-top:12px;background:#153e3e;color:#fff;text-align:center;width:100%}
+.go:hover:enabled{background:#0f2e2e}
+.big{font-family:Georgia,serif;font-size:56px;font-weight:700;margin:6px 0}
+.offer{margin-top:22px;border:2px dashed #153e3e;border-radius:12px;padding:16px 18px;background:#fbf0d9}
+.offer a.buy{display:inline-block;margin-top:10px;background:#a23415;color:#fff;padding:10px 16px;border-radius:9px;font-weight:700;text-decoration:none}
+.offer a.buy:hover{background:#86290f}
+#copied{margin-left:10px;font-size:15px;color:#2f7d4f}
+aside{margin:30px 0 18px}
+aside a{display:block;padding:10px 0;border-bottom:1px solid #b8baab;font-weight:650}
+footer{font-size:15px;color:#425c5a}
+[hidden]{display:none!important}
+@media(max-width:480px){main{padding:0 14px 30px}h2{font-size:24px}button{font-size:17px}.big{font-size:46px}}
+</style>
+<main>
+<nav><a href="/">Tallywren</a><a href="/printables/radio-word-game/">Full group game</a></nav>
+<h1>Daily Radio Trio</h1>
+<p class="sub" id="when"></p>
+<div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<section id="play" aria-live="polite">
+<p class="label" id="count"></p>
+<h2 id="title"></h2>
+<p class="rule" id="rule"></p>
+<p class="clue" id="clue"></p>
+<div class="choices" id="choices"></div>
+<p class="why" id="why"></p>
+<button class="go" id="next" hidden>Next clue</button>
+</section>
+
+<section id="done" hidden>
+<p class="label">Today's score</p>
+<p class="big" id="score"></p>
+<p id="recap"></p>
+<button class="go" id="share">Share my score (no spoilers)</button><span id="copied"></span>
+<p class="sub" style="margin-top:12px">New clues every day at midnight UTC.</p>
+<div class="offer">
+<b>Hosting a group?</b> The Radio Club Host Kit has 24 more clues about sounds, programs and studios, with large-print host pages and rights to use it at every branch or site.
+<br><a class="buy" href="https://cedarandledger.gumroad.com/l/radio-club-host-kit?utm_source=daily_radio&amp;utm_medium=site&amp;utm_campaign=trio">Get the $9 host kit</a>
+</div>
+</section>
+
+<aside><h2 style="font-size:22px">More for your group</h2>
+<a href="/printables/radio-word-game/?utm_source=daily_radio">Play the free 24-clue group game on screen</a>
+<a href="/printables/old-time-radio-word-search/?utm_source=daily_radio">Free large-print radio word searches</a>
+</aside>
+<footer>Created with AI assistance by Tallywren. Clue sets repeat on an eight-day rotation. No sign-up, no tracking of your answers; your score stays in this browser.</footer>
+</main>
+<script src="daily.js"></script>
+<script>
+const P=DailyRadio.puzzle(Date.now())
+const key='daily-radio-'+P.date
+let state=JSON.parse(localStorage.getItem(key)||'{"picks":[]}')
+const el=id=>document.getElementById(id)
+const dots=[...document.querySelectorAll('.dots span')]
+el('when').textContent='Puzzle #'+P.day+' · '+new Date(P.date+'T12:00:00Z').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'})+' · same clues for everyone today'
+const save=()=>localStorage.setItem(key,JSON.stringify(state))
+const right=i=>state.picks[i]===P.clues[i].answer
+function paintDots(cur){dots.forEach((d,i)=>d.className=i<state.picks.length?(right(i)?'ok':'no'):i===cur?'on':'')}
+function show(i){
+ if(i>=3)return finish()
+ const c=P.clues[i]
+ paintDots(i)
+ el('count').textContent='Clue '+(i+1)+' of 3'
+ el('title').textContent=c.round
+ el('rule').textContent=c.rule
+ el('clue').textContent=c.clue
+ el('why').textContent=''
+ el('next').hidden=true
+ const box=el('choices');box.innerHTML=''
+ c.choices.forEach(ch=>{
+  const b=document.createElement('button');b.textContent=ch
+  b.onclick=()=>{state.picks[i]=ch;save();reveal(i)}
+  box.append(b)
+ })
+ if(state.picks[i]!==undefined)reveal(i)
+}
+function reveal(i){
+ const c=P.clues[i]
+ for(const b of el('choices').children){b.disabled=true;if(b.textContent===c.answer)b.classList.add('right');else if(b.textContent===state.picks[i])b.classList.add('wrong')}
+ el('why').textContent=(right(i)?'Correct! ':'Not quite. The answer is '+c.answer+'. ')+c.why
+ paintDots(i+1)
+ el('next').textContent=i===2?'See my score':'Next clue'
+ el('next').hidden=false
+ el('next').onclick=()=>show(i+1)
+ el('next').focus()
+}
+function finish(){
+ paintDots(3)
+ const n=[0,1,2].filter(right).length
+ el('play').hidden=true;el('done').hidden=false
+ el('score').textContent=n+' / 3'
+ el('recap').textContent=['Static on the line today. Try again tomorrow!','One for three. Tune in tomorrow!','Two for three. Nearly a clean broadcast!','A perfect broadcast!'][n]
+ const grid=[0,1,2].map(i=>right(i)?'🟩':'🟥').join('')
+ el('share').onclick=async()=>{
+  const text='Daily Radio Trio #'+P.day+' '+grid+' '+n+'/3\nhttps://tallywren.net/daily-radio/'
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text});return}await navigator.clipboard.writeText(text);el('copied').textContent='Copied!'}catch(e){el('copied').textContent=text}
+ }
+}
+show(Math.min(state.picks.length,3))
+</script>
+</html>
