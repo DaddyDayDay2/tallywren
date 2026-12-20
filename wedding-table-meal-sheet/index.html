@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Table Meal Sheet: Free Printable Reception Service Sheet for Servers | Tallywren</title>
+<meta name="description" content="Free printable wedding table meal sheet. List each seat, guest and dish code so servers know which plate goes where, with served boxes, a dish key and room for last-minute swaps.">
+<link rel="canonical" href="https://tallywren.net/wedding-table-meal-sheet/">
+<meta property="og:title" content="Wedding table meal sheet for your servers">
+<meta property="og:description" content="One row per seat with guest, dish code and a served box. Dish counts for the kitchen. Free and printable, nothing leaves your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/wedding-table-meal-sheet/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.wm input,.wm textarea,.wm select{min-height:40px;padding:7px 10px;width:100%;box-sizing:border-box;font:inherit;margin:0}
+.wm textarea{min-height:124px}
+.wm .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wm .f{margin-bottom:12px}
+.seats{width:100%;border-collapse:collapse}
+.seats th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:4px 6px 4px 0}
+.seats td{padding:3px 6px 3px 0}
+.seats td.n{width:44px;font-weight:600}
+.seats td.c{width:110px}
+.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--tint);color:var(--brand)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.cta{border:2px solid var(--brand)}
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:8px}
+.doc h2{margin:0;font-size:26px}
+.doc .sub{margin:2px 0 14px;color:#444}
+.doc table{width:100%;border-collapse:collapse;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid #999;padding:8px 8px 8px 0;text-align:left;vertical-align:middle}
+.doc th{font-size:12px;color:#444}
+.doc .code{font-size:22px;font-weight:800;letter-spacing:.04em;width:70px}
+.doc .box{width:58px;text-align:center}.doc .box span{display:inline-block;width:18px;height:18px;border:2px solid #111;border-radius:3px}
+.doc .swap{width:34%}.doc .sn{width:44px}
+.doc .key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}
+.doc .key b{font-size:16px}
+@media(max-width:640px){
+  .wm .two{grid-template-columns:1fr;gap:0}
+  .seats td.n{width:30px}.seats td.c{width:86px}
+  .doc{padding:14px}.doc table{font-size:13px}.doc .code{font-size:18px;width:48px}.doc .swap{width:22%}.doc .box{width:40px}
+}
+@media print{
+  @page{size:letter;margin:0.5in}
+  body{background:#fff}
+  header.top,main>h1,footer,.lead,.noprint,.prose{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .doc{border:0;padding:0;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Wedding Table Meal Sheet</h1>
+<p class="lead">A free printable service sheet for reception servers. Enter your dish codes, then each seat's guest and meal. Print one sheet per table so the right plate reaches the right guest, with a box to tick when it is served and room for last-minute swaps. Nothing you type leaves your browser.</p>
+
+<form class="wm card noprint" id="wm" autocomplete="off" onsubmit="return false">
+  <div class="two">
+    <div class="f"><label for="tbl">Table name or number</label><input type="text" id="tbl" value="Table 4"></div>
+    <div class="f"><label for="evt">Event (optional)</label><input type="text" id="evt" value="Sam &amp; Riley's reception"></div>
+  </div>
+  <div class="f"><label for="dishes">Dishes, one per line as CODE = name</label><textarea id="dishes">B = Braised beef
+C = Lemon chicken
+V = Mushroom risotto (vegetarian)
+K = Kids' pasta</textarea></div>
+  <table class="seats">
+    <thead><tr><th>Seat</th><th>Guest name</th><th>Dish</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="actions"><button class="btn ghost" type="button" id="add">+ Add seat</button><button class="btn ghost" type="button" id="rem">&minus; Remove last seat</button></div>
+</form>
+
+<div class="actions noprint"><button class="btn cta" type="button" id="print">Print or save as PDF</button><button class="btn ghost" type="button" id="clear">Clear example</button></div>
+
+<section class="doc" id="doc" aria-label="Printable table meal sheet"></section>
+
+<div class="prose noprint">
+<p class="card cta" style="margin-top:24px"><strong>Still collecting RSVPs and meal choices?</strong> The <a href="https://cedarandledger.gumroad.com/l/wedding-event-budget?ref=wedding-table-meal-sheet">Wedding Budget Spreadsheet</a> keeps your guest list with RSVPs and each guest's meal choice next to vendor payments, with headcounts on one dashboard. $7, one-time.</p>
+<h2>How to use it on the day</h2>
+<ol>
+<li><strong>Give each dish a short code.</strong> One letter is easiest for servers to read at a glance.</li>
+<li><strong>Number seats clockwise</strong> from a fixed point, such as the seat facing the head table, and tell the catering captain which point you used.</li>
+<li><strong>Print one sheet per table</strong> and hand the stack to the catering captain with the dish counts at the bottom.</li>
+<li><strong>Swaps happen.</strong> If a guest changes seats or dishes, servers write it in the swaps column instead of guessing.</li>
+</ol>
+<p>Write allergies in the guest name box, for example "Ana (nut allergy)", and tell the caterer separately. This sheet doesn't replace the caterer's own allergy process.</p>
+</div>
+</main>
+<footer><div class="wrap">Free printable. What you type stays in your browser and is never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function dishes(){return $('dishes').value.split('\n').map(function(l){var m=l.split('=');return{code:(m[0]||'').trim().toUpperCase().slice(0,4),name:m.slice(1).join('=').trim()}}).filter(function(d){return d.code})}
+  function opts(sel,val){var ds=dishes();sel.innerHTML='<option value="">-</option>'+ds.map(function(d){return '<option value="'+esc(d.code)+'">'+esc(d.code)+'</option>'}).join('');sel.value=val||''}
+  function row(name,code){
+    var tr=document.createElement('tr'),n=$('rows').children.length+1;
+    tr.innerHTML='<td class="n">'+n+'</td><td><input type="text" class="g" aria-label="Guest at seat '+n+'"></td><td class="c"><select class="d" aria-label="Dish for seat '+n+'"></select></td>';
+    tr.querySelector('.g').value=name||'';opts(tr.querySelector('.d'),code);$('rows').appendChild(tr);
+  }
+  function draw(){
+    var ds=dishes(),cnt={};ds.forEach(function(d){cnt[d.code]=0});
+    var h='<h2>'+esc($('tbl').value||'Table')+'</h2><p class="sub">'+esc($('evt').value)+'</p><table><thead><tr><th class="sn">Seat</th><th>Guest</th><th>Dish</th><th class="box">Served</th><th class="swap">Swaps / notes</th></tr></thead><tbody>';
+    [].forEach.call($('rows').children,function(tr,i){
+      var g=tr.querySelector('.g').value,c=tr.querySelector('.d').value;if(c in cnt)cnt[c]++;
+      h+='<tr><td class="sn">'+(i+1)+'</td><td>'+esc(g)+'</td><td class="code">'+esc(c)+'</td><td class="box"><span></span></td><td class="swap"></td></tr>';
+    });
+    h+='</tbody></table><div class="key">'+ds.map(function(d){return '<div><b>'+esc(d.code)+'</b> '+esc(d.name)+' &times; '+cnt[d.code]+'</div>'}).join('')+'</div>';
+    $('doc').innerHTML=h;
+  }
+  [['Jordan Lee','B'],['Priya Shah','V'],['Marcus Hill','C'],['Elena Rossi','C'],['Tom Brady-Okafor','B'],['Ana Lima (nut allergy)','V'],['Leo Hill','K'],['Grace Park','B']].forEach(function(s){row(s[0],s[1])});
+  $('wm').addEventListener('input',function(e){if(e.target.id==='dishes')[].forEach.call($('rows').querySelectorAll('.d'),function(s){opts(s,s.value)});draw()});
+  $('wm').addEventListener('change',draw);
+  $('add').onclick=function(){row();draw()};
+  $('rem').onclick=function(){var r=$('rows');if(r.children.length>1)r.lastElementChild.remove();draw()};
+  $('clear').onclick=function(){$('evt').value='';$('rows').innerHTML='';for(var i=0;i<8;i++)row();draw()};
+  $('print').onclick=function(){window.print()};
+  draw();
+})();
+</script>
+</body>
+</html>

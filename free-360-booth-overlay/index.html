@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 1072 square 360 booth overlay | Midnight Marquee</title>
+<meta name="description" content="Download a transparent 1072 × 1072 PNG for 360 photo booth videos. Try a gold frame with a blank sponsor plaque at your next event.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://tallywren.net/free-360-booth-overlay/">
+<meta property="og:image" content="https://tallywren.net/free-360-booth-overlay/gold-fan-1072.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f9efdc;background:#101021;font:17px/1.52 "Segoe UI",sans-serif}
+header,main,footer{max-width:1090px;margin:auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff26;font:21px Georgia;color:#fcc979}
+header a{color:inherit;text-decoration:none;font:600 15px "Segoe UI"}
+main{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:center;padding-block:52px}
+h1{font:normal clamp(40px,5.45vw,65px)/1.02 Georgia;letter-spacing:-.04em;margin:14px 0 22px}
+h1 em{color:#ffce84}
+label{font-weight:600}
+.k{font:bold 13px Arial;letter-spacing:.17em;color:#ffcd85}
+p{color:#e1dbea;margin:14px 0}
+a{color:#ffce84;text-underline-offset:4px}
+.download{display:inline-block;border-radius:6px;background:#ffce84;color:#121120;text-decoration:none;padding:14px 20px;font-weight:700;margin:10px 0}
+.download:hover{background:#ffdfaa}
+figure{margin:0;grid-column:2;grid-row:1 / span 2}section{align-self:end}.buy{align-self:start}
+#scene{position:relative;isolation:isolate;aspect-ratio:1;display:grid;place-items:center;container-type:inline-size;overflow:hidden;background:radial-gradient(ellipse at 8% 18%,#af4f64,transparent 46%),radial-gradient(ellipse at 100% 66%,#4441a5,transparent 54%),#220e29}
+#scene img{position:absolute;inset:0;width:100%}
+#scene span{position:absolute;border-radius:50%;background:radial-gradient(#ffdfaccc,#ffbc7d88 58%,#ffa28500 72%);mix-blend-mode:screen;z-index:-1}
+.event{font:italic 13cqw/1 Georgia;text-align:center;color:#fff0da;text-shadow:0 2px 26px #180b1e}
+.event b{display:block;font:600 3cqw "Segoe UI";letter-spacing:.29em;margin-top:3cqw}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px;color:#c6bdd6}
+button{background:#282442;color:white;border:1px solid #8c7ba8;border-radius:5px;padding:9px 12px;font:600 14px "Segoe UI";cursor:pointer}
+button:hover{background:#403961}
+.buy{border-top:1px solid #ffffff26;margin-top:22px;padding-top:20px}
+.buy p{font-size:16px;margin:0 0 9px}
+.buy a{font-weight:700}
+footer{border-top:1px solid #ffffff26;font-size:14px;padding-bottom:36px;color:#d4cbe2}
+footer p{margin-top:5px}
+@media(max-width:790px){main{grid-template-columns:1fr;gap:26px;padding-block:28px}header,main,footer{padding-inline:20px}.buy{grid-row:3;margin-top:0}figure{grid-column:1;grid-row:2;max-width:480px;width:100%;margin:auto}header{font-size:18px}figcaption{font-size:13px}h1{font-size:clamp(42px,10.9vw,63px)}button{flex-shrink:0}}
+</style>
+<header>Midnight Marquee<a href="/">Tallywren</a></header>
+<main>
+<section>
+<div class="k">FREE DOWNLOAD &nbsp; / &nbsp; 1072 × 1072</div>
+<h1>Gold frame for<br><em>360 booth videos</em></h1>
+<p>Layer the transparent PNG over a square clip. Add your client’s name to the bottom plaque in your editor and export a short test before the event.</p>
+<a class="download" href="gold-fan-1072.png" download>Download free PNG ↓</a>
+</section>
+<div class="buy"><p>Need more sizes? Midnight Marquee includes three additional designs in four sizes, each with a 2027 and a blank version. Get 24 PNGs and their editable SVGs.</p>
+<a href="https://cedarandledger.gumroad.com/l/ubwtkw?ref=booth-sample">Get the full pack on Gumroad · $15 ↗</a></div>
+<figure><div id="scene"><div class="event">Solstice<b>WINTER GALA</b></div><img id="overlay" src="gold-fan-1072.png" alt="Transparent gold fan corners with a blank plaque"></div>
+<figcaption>Fictional event preview <button type="button" aria-controls="overlay">Hide frame</button></figcaption></figure>
+</main>
+<footer><strong>Free sample license</strong><p>One person or business may use this PNG at unlimited events, including paid bookings. You may customize the frame and deliver finished videos to clients. Keep the standalone frame private. You may not resell it or share it as a template.</p>
+The name, lights and background are for demonstration only. Created with AI assistance using original vector shapes and code.</footer>
+<script>
+const scene=document.querySelector('#scene'),overlay=document.querySelector('#overlay'),btn=document.querySelector('button');
+let seed=902;
+const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+for(let i=0;i<175;i++){
+ const x=rand(),y=rand(),size=rand()**4*13+.4;
+ if(y>.30&&y<.7&&x>.12&&x<.88)continue;
+ const dot=document.createElement('span');
+ Object.assign(dot.style,{opacity:rand()*.64+.06,left:x*100+'%',top:y*100+'%',width:size+'%',aspectRatio:'1'});
+ scene.appendChild(dot)
+}
+btn.onclick=()=>{overlay.hidden=!overlay.hidden;btn.textContent=overlay.hidden?'Show frame':'Hide frame'}
+</script>
+</html>
