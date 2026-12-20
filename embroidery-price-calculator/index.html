@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embroidery price calculator for bulk logo orders (free) | Tallywren</title>
+<meta name="description" content="Quote a run of embroidered uniforms: your rate per 1,000 stitches, stitches per garment, quantity and a one-time digitizing fee. See the first order and a reorder of the same design side by side. Free and printable.">
+<meta property="og:description" content="Stitches × rate × quantity, plus digitizing once. First order and repeat order side by side.">
+<link rel="canonical" href="https://tallywren.net/embroidery-price-calculator/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ee;color:#2b2118;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(95%,900px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #e2d6c3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#8a3b12}
+h1{font:bold clamp(30px,5vw,44px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 10px}
+.lead{max-width:700px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e2d6c3;border-radius:14px;padding:16px;margin-bottom:16px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:3px}
+label small{font-weight:400;color:#6b5a45}
+input{font:inherit;font-size:16px;padding:8px;border:1px solid #b9a88f;border-radius:7px;background:#fffdf9;color:inherit;width:100%;min-width:0}
+input[type=number]{text-align:right}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eee4d4}dd{margin:0;font-weight:bold;text-align:right}
+dl div.win{background:#e6f4ea;margin:0 -8px;padding:7px 8px;border-radius:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px;border:2px solid #2b2118;border-radius:10px;font:bold 24px Georgia,serif}
+.note{font-size:14px;color:#6b5a45;margin:8px 0 0}
+.warn{color:#9a1f12;font-weight:bold;font-size:14px;min-height:1em;margin:8px 0 0}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#8a3b12;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+aside{background:#2b2118;color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+aside a{display:inline-block;background:#f2c46d;color:#2b2118;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.how{font-size:15px}.how p{margin:0 0 8px}
+.sig{display:none}
+footer{border-top:1px solid #e2d6c3;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media print{
+ @page{size:letter;margin:.6in}
+ body{background:#fff}
+ header,footer,.lead,.btns,aside,.noprint{display:none!important}
+ main{width:100%}h1{font-size:26px;margin:0 0 10px}
+ .card{border:1px solid #999;break-inside:avoid}
+ input{border:0;border-bottom:1px solid #888;border-radius:0;padding:3px;background:none}
+ dl div.win{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sig{display:flex;gap:40px;margin-top:30px;font-size:13px}.sig div{flex:1;border-top:1px solid #000;padding-top:3px}
+}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cmp h3{font:bold 18px Georgia,serif;margin:0 0 6px}@media(max-width:600px){.cmp{grid-template-columns:1fr}}
+@media print{.cmp{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../longarm-quilting-price-calculator/">Longarm quilting calculator</a></header>
+<main>
+<h1>Embroidery price calculator</h1>
+<p class="lead">For embroidery shops quoting a run of uniforms or team shirts. Enter your rate per 1,000 stitches, the stitch count of the logo, the number of garments and your digitizing fee. The calculator shows the first order and a reorder with the same digitized file side by side, decoration only. Nothing you type leaves this browser tab.</p>
+<div class="btns"><button type="button" id="print">Print the estimate</button></div>
+<div class="card">
+<h2>Job</h2>
+<div class="f">
+<label>Customer<input id="cust" value="Example team"></label>
+<label>Design<input id="design" value="Left chest logo"></label>
+<label>Date<input id="date" type="date"></label>
+</div>
+</div>
+<div class="card">
+<h2>Stitches and rates</h2>
+<div class="f">
+<label>Stitches per garment <small>from your digitizing file</small><input type="number" id="st" min="0" step="100" value="8500"></label>
+<label>Garments <small>in this run</small><input type="number" id="qty" min="0" step="1" value="24"></label>
+<label>Rate <small>dollars per 1,000 stitches</small><input type="number" id="rate" min="0" step=".05" value="1.20"></label>
+<label>Digitizing fee <small>once per new design</small><input type="number" id="dig" min="0" step="1" value="35"></label>
+</div>
+<p class="warn" id="warn" role="alert"></p>
+</div>
+<div class="card">
+<h2>Estimate, decoration only</h2>
+<p class="note" style="margin:0 0 10px">Per garment: <strong id="per"></strong> (<span id="perx"></span>)</p>
+<div class="cmp">
+<div><h3>First order</h3><dl><div><dt>Embroidery</dt><dd id="e1"></dd></div><div><dt>Digitizing</dt><dd id="d1"></dd></div></dl><div class="total"><span>Total</span><span id="t1"></span></div></div>
+<div><h3>Reorder, same file</h3><dl><div><dt>Embroidery</dt><dd id="e2"></dd></div><div><dt>Digitizing</dt><dd>$0.00</dd></div></dl><div class="total"><span>Total</span><span id="t2"></span></div></div>
+</div>
+<p class="note" id="why" aria-live="polite"></p>
+<p class="note">Garments, extra locations, thread changes, rush fees, tax and shipping are not included unless listed separately.</p>
+</div>
+<div class="sig"><div>Customer</div><div>Shop</div></div>
+<div class="card how noprint">
+<h2>How it works</h2>
+<p>Per garment = stitches ÷ 1,000 × your rate. Embroidery = per garment × garments. A first order adds the digitizing fee once. A reorder with the same digitized file skips it.</p>
+<p>Example: 24 shirts at 8,500 stitches and $1.20 per 1,000 is $10.20 a shirt, $244.80 for the run. With a $35 digitizing fee the first order is $279.80 and a reorder is $244.80.</p>
+<p>Many shops also set a minimum per garment for small logos. Check the stitch count in your digitizing software rather than estimating from the size.</p>
+</div>
+<aside><h2>Price the whole job, not just the stitches</h2><p>The Product Pricing Calculator ($7, Excel and Google Sheets) adds up materials, your time, packaging and fees for each item and shows the price that covers them.</p>
+<a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=tallywren-embroidery-price-calculator" rel="noopener">See the Product Pricing Calculator</a> <a href="https://cedarandledger.gumroad.com/?ref=tallywren-embroidery-price-calculator" rel="noopener" style="background:#efe4d2">All Cedar &amp; Ledger templates</a></aside>
+</main>
+<footer>Estimate only, not business or tax advice. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function update(){
+  const st=num('st'),qty=Math.floor(num('qty')),rate=num('rate'),dig=Math.round(num('dig')*100)
+  const per=Math.round(st/1000*rate*100),emb=per*qty
+  $('per').textContent=usd(per);$('perx').textContent=st.toLocaleString('en-US')+' stitches ÷ 1,000 × $'+rate.toFixed(2)
+  $('e1').textContent=$('e2').textContent=usd(emb);$('d1').textContent=usd(dig)
+  $('t1').textContent=usd(emb+dig);$('t2').textContent=usd(emb)
+  $('why').textContent=qty&&st&&rate?'The reorder saves '+usd(dig)+' because the design is already digitized. First order works out to '+usd(Math.round((emb+dig)/qty))+' a garment.':'Enter stitches, garments and your rate.'
+  $('warn').textContent=rate>20?'Check the rate: it is dollars per 1,000 stitches, usually between $0.50 and $2.00.':st&&st<500?'Check the stitch count: most logos are several thousand stitches.':''
+}
+$('date').value=new Date().toISOString().slice(0,10)
+document.addEventListener('input',update)
+$('print').onclick=()=>print()
+update()
+</script>
+</body>
+</html>
