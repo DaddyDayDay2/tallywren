@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free monthly document request for bookkeepers (gig worker clients) | Tallywren</title>
+<meta name="description" content="A blank, printable monthly document request a bookkeeper can send to a gig worker or side-business client: platform payouts, statement periods, processor fees, receipts, trip logs and a missing-records column.">
+<link rel="canonical" href="https://tallywren.net/bookkeeper-client-document-request/">
+<meta property="og:title" content="Free monthly document request for bookkeepers">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#203956;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:22px auto}
+header,aside{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:1px solid #bbcfc9}
+a{color:#075f53;font-weight:700;text-underline-offset:4px}
+header a{font:bold 24px Georgia,serif;text-decoration:none}
+h1,h2{font:700 clamp(32px,5vw,44px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:24px 0 10px}
+h2{font-size:22px;margin:0}
+p{margin:6px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+button{font:inherit;font-weight:bold;cursor:pointer;border:0;border-radius:6px;min-height:44px;padding:6px 18px;background:#087565;color:white}
+button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #2782b3;outline-offset:1px}
+.sheet{background:white;border:1px solid #b8cac6;border-radius:14px;padding:20px;margin:18px 0}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;margin-bottom:14px}
+.fields div{border-bottom:1px solid #8193a0;padding:14px 0 2px;font-weight:600;font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
+.cap{margin:0;text-align:left;font-weight:bold;font-size:15px;padding:16px 0 6px;color:#104439}
+th,td{border:1px solid #9fb0b8;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#203956;color:white;font-weight:600}
+td{height:34px}
+td:first-child{font-weight:600;width:28%}
+td.box{width:9%;text-align:center}
+.box:empty:before{content:"☐";font-size:18px;line-height:1}
+.note{font-size:14px;color:#4b5f6b}
+.portal{background:#fff7e6;border-left:4px solid #c58a17;padding:10px 14px;margin:14px 0 0;font-size:14px}
+aside{background:#e0eee9;border-radius:12px;padding:16px 20px}
+footer{margin-top:16px;font-size:14px}
+@media (max-width:700px){.fields{grid-template-columns:1fr}.sheet{padding:14px}}
+@page{size:auto;margin:.45in}
+@media print{
+body{background:white;color:#111;font:9.5pt Arial,sans-serif}
+main{width:100%;margin:0}
+.screen,.actions,aside,header span{display:none}
+header a{font-size:14pt;color:black}
+h1{font-size:20pt;margin:8pt 0}
+.sheet{border:0;padding:0;margin:0}
+.scroll{overflow:visible}
+table{min-width:0;font-size:9pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th{background:white;color:black;border-color:#555;font-weight:bold}
+td,th{border-color:#666;padding:4pt 5pt}
+td{height:21pt}
+.cap{color:black;padding:9pt 0 3pt}
+.portal{background:white;border:1px solid #666}
+footer{font-size:8pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free printable · Letter or A4</span></header>
+<h1>Monthly document request for gig worker clients</h1>
+<p class="screen">For bookkeepers and tax preparers. Print it or save it as a PDF and send it to a rideshare, delivery, marketplace or freelance client each month. The client ticks what they sent and notes what is missing.</p>
+<p class="screen note">The sheet is blank. This page collects nothing and has no uploads.</p>
+<div class="actions screen"><button id="print">Print or save as PDF</button></div>
+
+<div class="sheet">
+<div class="fields"><div>Client code</div><div>Month requested</div><div>Please send by</div></div>
+
+<h3 class="cap">1. Platform payouts (one line per platform: Uber, DoorDash, Etsy, Upwork…)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Platform</th><th>Statement period</th><th>Gross</th><th>Sent</th><th>Missing: why / when</th></tr></thead>
+<tbody><tr><td></td><td></td><td></td><td class="box"></td><td></td></tr><tr><td></td><td></td><td></td><td class="box"></td><td></td></tr><tr><td></td><td></td><td></td><td class="box"></td><td></td></tr><tr><td></td><td></td><td></td><td class="box"></td><td></td></tr></tbody>
+</table></div>
+
+<h3 class="cap">2. Payment processor and platform fee reports</h3>
+<div class="scroll"><table>
+<thead><tr><th>Processor (PayPal, Stripe, Square…)</th><th>Statement period</th><th>Fees shown</th><th>Sent</th><th>Missing: why / when</th></tr></thead>
+<tbody><tr><td></td><td></td><td></td><td class="box"></td><td></td></tr><tr><td></td><td></td><td></td><td class="box"></td><td></td></tr><tr><td></td><td></td><td></td><td class="box"></td><td></td></tr></tbody>
+</table></div>
+
+<h3 class="cap">3. Business statements, receipts and logs</h3>
+<div class="scroll"><table>
+<thead><tr><th>Document</th><th>Period covered</th><th>How many</th><th>Sent</th><th>Missing: why / when</th></tr></thead>
+<tbody>
+<tr><td>Business bank account statement</td><td></td><td></td><td class="box"></td><td></td></tr>
+<tr><td>Business card statement</td><td></td><td></td><td class="box"></td><td></td></tr>
+<tr><td>Supply and equipment receipts</td><td></td><td></td><td class="box"></td><td></td></tr>
+<tr><td>Phone and internet bills (business share)</td><td></td><td></td><td class="box"></td><td></td></tr>
+<tr><td>Trip or mileage log</td><td></td><td></td><td class="box"></td><td></td></tr>
+<tr><td>Other:</td><td></td><td></td><td class="box"></td><td></td></tr>
+</tbody>
+</table></div>
+
+<p class="portal"><strong>How to send:</strong> upload these through our secure client portal. Please do not email bank statements or tax forms, or send them by text message.</p>
+<div class="fields" style="margin-top:14px"><div>Client initials</div><div>Date sent</div><div>Received by</div></div>
+</div>
+
+<aside><div><h2>Clients with no records system?</h2><p>The Side-Gig Tax Tracker spreadsheet logs income by platform, expenses and miles for Excel and Google Sheets. Clients can send you one file instead of a pile of receipts.</p></div>
+<a href="https://cedarandledger.gumroad.com/l/side-gig-tax-tracker?ref=tallywren-bookkeeper-request" rel="noopener">See the tracker ($12) →</a></aside>
+<p class="screen">Clients filing on their own? Send them the <a href="/self-employed-tax-checklist-january-2027/">January self-employed tax checklist</a>. Also see the free <a href="/client-timesheet/">client timesheet</a>.</p>
+<footer>For record keeping only, not tax advice. Created with AI assistance.</footer>
+</main>
+<script>document.getElementById('print').onclick=()=>window.print();</script>
+</body>
+</html>
