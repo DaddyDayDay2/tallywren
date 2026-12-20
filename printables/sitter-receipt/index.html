@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babysitter Payment Receipt: Free Printable, Two Copies per Page | Tallywren</title>
+<meta name="description" content="Free babysitter and nanny payment receipt. Enter hours or a flat fee, expenses and the amount paid, see the balance, and print a family copy and a sitter copy on one page.">
+<link rel="canonical" href="https://tallywren.net/printables/sitter-receipt/">
+<meta property="og:title" content="Babysitter payment receipt, two copies per page">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tallywren.net/printables/sitter-receipt/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#1d2b2a;font:16px/1.5 Arial,sans-serif}
+header,main,footer{width:min(100% - 36px,1100px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #d3dedb;font-size:15px}
+header a:first-child{font:bold 24px Georgia,serif;color:inherit;text-decoration:none}
+a{color:#1d6b62;text-underline-offset:4px}
+main{display:grid;grid-template-columns:38% 1fr;gap:5%;align-items:start;padding:36px 0}
+small.k{display:block;font:bold 12px Arial;letter-spacing:2px;color:#1d6b62;text-transform:uppercase;margin-bottom:10px}
+h1{font:bold clamp(32px,4vw,46px)/1.08 Georgia,serif;margin:0 0 14px}
+p{margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid #a9bab6;border-radius:7px;background:#fff;color:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;margin:18px 0 8px;padding:13px;border:0;border-radius:8px;background:#1d6b62;color:#fff;font:bold 16px Arial;cursor:pointer}
+.hint{font-size:14px;color:#52625f}
+aside{border-top:1px solid #d3dedb;margin-top:22px;padding-top:18px}
+.sheet{background:#fff;box-shadow:0 10px 30px #1d2b2a1a;padding:26px}
+.rc{border:1.5px solid #1d2b2a;border-radius:6px;padding:16px 18px}
+.rc+.cut{border-top:1px dashed #7d8f8b;margin:22px -10px;position:relative}
+.cut span{position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:#fff;padding:0 8px;font-size:12px;color:#52625f}
+.rh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #1d2b2a;padding-bottom:6px;margin-bottom:8px}
+.rh b{font:bold 20px Georgia,serif}.rh i{font-size:13px;color:#52625f;font-style:normal}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:14px}
+.f{display:flex;gap:8px;align-items:end;min-height:26px}
+.f em{font-style:normal;color:#52625f;white-space:nowrap}
+.f u{flex:1;border-bottom:1px solid #8a9a97;text-decoration:none;min-height:20px;text-align:right;font-variant-numeric:tabular-nums}
+.f.tot u{font-weight:bold}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px;font-size:12px;color:#52625f}
+.sig div{border-top:1px solid #1d2b2a;padding-top:3px;margin-top:22px}
+footer{font-size:14px;color:#52625f;padding:0 0 30px}
+@media (max-width:860px){main{display:block}.sheet{margin-top:28px;padding:14px}.g{grid-template-columns:1fr}}
+@page{size:letter;margin:0.5in}
+@media print{
+  body{background:#fff;font-size:13px}
+  header,footer,section{display:none}
+  main{display:block;width:100%;padding:0}
+  .sheet{box-shadow:none;padding:0}
+  .g{grid-template-columns:1fr 1fr}
+  .rc{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><a href="/">Tallywren</a><a href="/printables/">All printables</a></header>
+<main>
+<section>
+<small class="k">Free printable for families and sitters</small>
+<h1>Babysitter payment receipt</h1>
+<p>Record what you owed and what was paid for one day or week of care. The receipt shows the balance, and prints twice on one page: a family copy and a sitter copy.</p>
+<p class="hint">Leave everything blank to print a blank receipt. What you type stays on this page. No child names or ID numbers are needed.</p>
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="row"><div><label for="fam">Family</label><input id="fam" placeholder="e.g. The Lee family"></div><div><label for="sit">Sitter</label><input id="sit" placeholder="e.g. Jordan P."></div></div>
+<label for="dates">Date(s) of care</label><input id="dates" placeholder="e.g. Jan 4–8, 2027">
+<label for="how">How care was charged</label>
+<select id="how"><option value="h">Hours × rate</option><option value="f">Flat fee</option></select>
+<div class="row" id="hr"><div><label for="hrs">Hours</label><input id="hrs" type="number" min="0" step="0.25" inputmode="decimal"></div><div><label for="rate">Rate per hour ($)</label><input id="rate" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+<div id="fl" hidden><label for="flat">Flat fee ($)</label><input id="flat" type="number" min="0" step="0.01" inputmode="decimal"></div>
+<div class="row"><div><label for="exp">Expenses repaid ($)</label><input id="exp" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 12"></div><div><label for="rec">Amount received ($)</label><input id="rec" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+<div class="row"><div><label for="pd">Date paid</label><input id="pd" placeholder="e.g. Jan 8, 2027"></div><div><label for="meth">Paid by</label><input id="meth" placeholder="e.g. cash, app, check"></div></div>
+<button type="button" onclick="window.print()">Print both copies</button>
+</form>
+<aside>
+<p><strong>Paying a sitter or nanny every week?</strong> Keep hours, pay and a year-to-date total in one workbook.</p>
+<a href="https://www.etsy.com/listing/4644404666?utm_source=sitter-receipt">See the payroll records workbook on Etsy →</a>
+</aside>
+</section>
+<div class="sheet" id="sheet"></div>
+</main>
+<footer>Record-keeping tool only, not tax or legal advice. Made with AI assistance by Tallywren.</footer>
+<script>
+const $=id=>document.getElementById(id), money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
+function receipt(copy,d){return `<div class="rc"><div class="rh"><b>Child care payment receipt</b><i>${copy}</i></div><div class="g">
+<div class="f"><em>Family</em><u>${d.fam}</u></div><div class="f"><em>Sitter</em><u>${d.sit}</u></div>
+<div class="f"><em>Date(s) of care</em><u>${d.dates}</u></div><div class="f"><em>${d.basis}</em><u>${d.care}</u></div>
+<div class="f"><em>Expenses repaid</em><u>${d.exp}</u></div><div class="f tot"><em>Total due</em><u>${d.due}</u></div>
+<div class="f"><em>Amount received</em><u>${d.rec}</u></div><div class="f tot"><em>Balance still owed</em><u>${d.bal}</u></div>
+<div class="f"><em>Date paid</em><u>${d.pd}</u></div><div class="f"><em>Paid by</em><u>${d.meth}</u></div>
+</div><div class="sig"><div>Family signature</div><div>Sitter signature</div></div></div>`}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){
+  const flat=$('how').value==='f'; $('hr').hidden=flat; $('fl').hidden=!flat;
+  const h=num('hrs'),r=num('rate'),fl=num('flat'),e=num('exp'),rc=num('rec');
+  const care=flat?fl:(h!=null&&r!=null?Math.round(h*r*100)/100:null);
+  const due=care!=null?care+(e||0):null;
+  const d={fam:esc($('fam').value),sit:esc($('sit').value),dates:esc($('dates').value),pd:esc($('pd').value),meth:esc($('meth').value),
+    basis:flat?'Flat fee':(h!=null&&r!=null?`Care (${h} h × ${money(r)})`:'Care (hours × rate)'),
+    care:care!=null?money(care):'',exp:e!=null?money(e):'',due:due!=null?money(due):'',rec:rc!=null?money(rc):'',
+    bal:due!=null&&rc!=null?money(Math.round((due-rc)*100)/100):''};
+  $('sheet').innerHTML=receipt('Family copy',d)+'<div class="cut"><span>✂ cut here</span></div>'+receipt('Sitter copy',d);
+}
+document.querySelectorAll('#f input,#f select').forEach(i=>i.addEventListener('input',draw));
+draw();
+</script>
+</body>
+</html>
