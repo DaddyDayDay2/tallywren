@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free weekly client timesheet calculator and PDF | Tallywren</title>
+<meta name="description" content="Turn freelance hours and minutes into a billable total. Print a weekly timesheet for your client or save a PDF for free.">
+<meta property="og:description" content="Add hours and minutes, calculate your weekly fee and print a client-ready PDF.">
+<link rel="canonical" href="https://tallywren.net/client-timesheet/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:#143c3a;font:16px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(910px,93%);margin:auto;padding-bottom:36px}
+header,.bar,aside,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid #afc1b8;padding:15px 0}
+a{color:inherit;text-underline-offset:4px}
+header a:first-child{font:bold 24px Georgia;text-decoration:none}
+h1,h2,p{margin:0}
+h1{font:normal clamp(36px,6vw,58px)/1.12 Georgia;letter-spacing:-.04em;margin:26px 0 7px}
+h2{font:normal 26px Georgia;margin-bottom:5px}
+article{background:white;border:1px solid #bdcdc5;border-top:5px solid #176559;border-radius:8px;margin:22px 0 12px;padding:22px}
+.fields,.row{display:grid;align-items:end;gap:12px}
+.fields{grid-template-columns:1fr 1fr 180px 128px;margin-bottom:18px}
+label,.head,.cap{font-size:13px;font-weight:bold}
+input{display:block;width:100%;min-width:0;background:#fbfcf9;border:1px solid #aabfb7;color:inherit;border-radius:5px;font:16px Arial;padding:9px 7px;margin-top:4px;height:40px}
+input:focus,button:focus-visible{outline:3px solid #d29040}
+input:invalid{border:2px solid #ad3011}
+.row{grid-template-columns:100px 1fr 88px 88px 119px;align-items:center;padding:5px 0;border-bottom:1px solid #dee6df}
+.row input{margin:0}
+.row span:last-child{text-align:right}
+.head{background:#eef4ef;padding:8px 0}
+.bar{margin-top:16px}
+#total{font:bold 30px Georgia;overflow-wrap:anywhere}
+button,aside a{display:inline-block;padding:12px 17px;background:#12594f;color:white;font:bold 16px Arial;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#clear{background:transparent;color:#395653;text-decoration:underline}
+aside{background:#f4e6cd;border-radius:8px;padding:22px;margin:24px 0}
+aside a{background:#873b23;white-space:nowrap}
+footer,.note,header{font-size:14px}
+#printout{display:none}
+@media(max-width:760px){
+.fields{grid-template-columns:1fr 1fr}
+.row{grid-template-columns:80px minmax(0,1fr) 61px 61px 95px;gap:6px}
+aside,footer{align-items:start;flex-direction:column}
+}
+@media(max-width:560px){
+article{padding:12px}
+.fields{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.row{grid-template-columns:1fr 52px 52px 80px;padding:8px 0}
+.row input:nth-child(2){grid-column:1/-1;grid-row:2}
+.head span:nth-child(2){display:none}
+.row,.head{font-size:14px}
+.bar{flex-wrap:wrap;gap:8px}
+#total{font-size:24px}
+}
+@media print{
+body{background:white;color:black}
+main{display:none}
+#printout{display:block;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:24px 0}
+td,th{padding:10px 6px;border-bottom:1px solid #888;text-align:left}
+td:last-child,th:last-child{text-align:right}
+tr{break-inside:avoid}
+}
+</style></head>
+<body><main>
+<header><a href="/">Tallywren</a><a href="/freelance-hourly-rate-calculator/">Find your hourly rate ↗</a></header>
+<h1>Weekly client timesheet</h1>
+<p>Enter billable time after breaks. Print a copy for your client or choose Save as PDF.</p>
+<article>
+<div class="fields">
+<label>Client or project<input id="client" maxlength="64" placeholder="Project name"></label>
+<label>Prepared by<input id="by" maxlength="64" placeholder="Your name"></label>
+<label>Week starting<input type="date" id="start" required min="1900-01-01" max="9999-12-25"></label>
+<label>USD per hour<input id="rate" type="number" inputmode="decimal" min="0" max="9999.99" step=".01" value="60" required></label>
+</div>
+<div class="row head"><span>Day</span><span>Work completed</span><span>Hours</span><span>Min</span><span>Fee</span></div>
+<div id="days"></div>
+<div class="bar"><div aria-live="polite"><div class="cap" id="duration"></div><div id="total"></div></div>
+<div><button id="clear">Clear</button><button id="print">Print / PDF</button></div></div>
+</article>
+<p class="note">Each day’s fee rounds to the nearest cent. Your entries stay in this tab and clear on reload.</p>
+<aside><div><h2>Has the client paid?</h2><p>Enter this week’s fee as one line on the Cedar &amp; Ledger invoice. The workbook tracks due dates and unpaid balances in Excel or Google Sheets.</p></div>
+<a href="https://cedarandledger.gumroad.com/l/freelancer-invoice-tracker?ref=client-timesheet">View tracker · $9+ ↗</a></aside>
+<footer><a href="/milestone-example/">See how to track a split payment</a><span>Estimate only, not advice. Made with AI assistance.</span></footer>
+</main>
+<section id="printout"><h1>Weekly timesheet</h1><h2 id="project"></h2><p id="author"></p><p id="period"></p>
+<table><thead><tr><th>Day</th><th>Work completed</th><th>Time</th><th>Fee</th></tr></thead><tbody id="lines"></tbody></table><h2 id="summary"></h2><p>USD · Daily fees rounded to the nearest cent.</p></section>
+<script>
+const el=id=>document.getElementById(id), money=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'}), time=m=>Math.floor(m/60)+'h '+m%60+'m';
+const now=new Date();
+now.setDate(now.getDate()-(now.getDay()+6)%7);
+el('start').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+for(let i=0;i<7;i++){
+ const row=document.createElement('div');
+ row.className='row';
+ row.innerHTML='<span></span><input maxlength="90" placeholder="Work completed"><input type="number" min="0" max="24" inputmode="numeric" placeholder="0"><input type="number" min="0" max="59" inputmode="numeric" placeholder="0"><span></span>';
+ el('days').append(row);
+}
+function update(){
+ let minutes=0,cents=0,valid=el('rate').validity.valid&&el('start').validity.valid;
+ const rate=Math.round(Number(el('rate').value)*100);
+ el('lines').replaceChildren();
+ for(const [i,row] of [...el('days').children].entries()){
+  const [day,work,h,m,fee]=row.children;
+  const date=new Date(el('start').valueAsNumber+i*86400000);
+  day.textContent=el('start').validity.valid?date.toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric',timeZone:'UTC'}):'Day '+(i+1);
+  [work,h,m].forEach((field,k)=>field.setAttribute('aria-label',day.textContent+' '+['work','hours','minutes'][k]));
+  const t=Number(h.value)*60+Number(m.value);
+  m.setCustomValidity(t>1440?'Use at most 24 hours per day.':'');
+  const ok=h.validity.valid&&m.validity.valid&&el('rate').validity.valid;
+  valid=valid&&ok;
+  const amount=Math.round(t*rate/60);
+  minutes+=t;cents+=amount;
+  fee.textContent=ok?(t?money(amount):'—'):'Check';
+  const tr=el('lines').insertRow();
+  for(const value of [day.textContent,work.value,time(t),money(amount)])tr.insertCell().textContent=value;
+ }
+ el('duration').textContent=valid?time(minutes)+' · Weekly fee':'Check the date, rate and daily entries';
+ el('total').textContent=valid?money(cents):'Use 0–24 hours and 0–59 minutes';
+ el('print').disabled=!valid;
+ el('project').textContent=el('client').value;
+ el('author').textContent=el('by').value?'Prepared by '+el('by').value:'';
+ el('period').textContent='Week starting '+el('start').value+' · '+money(rate)+' per hour';
+ el('summary').textContent=valid?time(minutes)+' · '+money(cents):'Incomplete timesheet';
+ el('lines').parentElement.hidden=!valid;
+}
+document.addEventListener('input',update);
+el('clear').onclick=()=>{if(confirm('Clear names, work and hours? Keep the week and rate.')){document.querySelectorAll('#client,#by,#days input').forEach(field=>field.value='');update()}};
+el('print').onclick=()=>window.print();
+update();
+</script></body></html>
