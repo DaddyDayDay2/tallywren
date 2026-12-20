@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free pickleball challenge ladder for 8 doubles teams | Tallywren</title>
+<meta name="description" content="Run a multiweek pickleball doubles ladder: eight ranked teams, a dated challenge log, automatic moves when a lower team wins, undo, and a printable standings board.">
+<meta property="og:description" content="Eight-team challenge ladder with a dated log and printable standings board. Free.">
+<link rel="canonical" href="https://tallywren.net/printables/pickleball-challenge-ladder/">
+<link rel="icon" href="../../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f1;color:#183022;font:16px/1.45 system-ui,sans-serif}
+main,header,footer{width:min(94%,980px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #cfe0cf;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#1f6b3a}
+h1{font:bold clamp(30px,5vw,46px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 10px}
+.lead{max-width:720px;margin:0 0 10px}
+.rule{background:#fff8dc;border-left:5px solid #c79a1a;padding:10px 14px;border-radius:6px;margin:0 0 16px;max-width:760px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+.card{background:#fff;border:1px solid #cfe0cf;border-radius:14px;padding:16px}
+ol.ladder{list-style:none;padding:0;margin:0}
+ol.ladder li{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #e5eee5}
+ol.ladder b{width:34px;height:34px;flex:none;border-radius:50%;background:#1f6b3a;color:#fff;display:grid;place-items:center}
+ol.ladder li.moved{background:#eaf6ec}
+input,select{font:inherit;font-size:16px;padding:7px;border:1px solid #a9c2ab;border-radius:7px;background:#fbfdfb;color:inherit;width:100%;min-width:0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column}
+.wide{grid-column:1/-1}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#1f6b3a;color:#fff}
+button.alt{background:#e2eee3;color:#183022}
+button:disabled{opacity:.45;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{font-size:14px;margin-top:8px;min-height:1.4em}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #e5eee5}
+aside{background:#183022;color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+aside a{display:inline-block;background:#f4d35e;color:#183022;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.printonly{display:none}
+footer{border-top:1px solid #cfe0cf;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+@media print{
+ @page{size:letter;margin:.5in}
+ body{background:#fff}
+ header,footer,.lead,aside,.noprint,.btns,.form,.msg{display:none!important}
+ main{width:100%}h1{font-size:26px;margin:0 0 6px}
+ .rule{border:1px solid #999;background:none}
+ .grid{display:block}.card{border:0;padding:0;margin-bottom:14px}
+ ol.ladder li{padding:9px 0;border-bottom:1px solid #777;font-size:17px}
+ ol.ladder b{background:none;color:#000;border:2px solid #000}
+ ol.ladder input{border:0}
+ .printonly{display:table-row-group}
+ td{height:.34in}
+}
+</style>
+</head>
+<body>
+<header><a href="../../"><img alt="" src="../../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../pickleball-8-players/">8-player round robin</a></header>
+<main>
+<h1>Pickleball challenge ladder</h1>
+<p class="lead">For captains running a multiweek doubles ladder with eight teams. Type the team names in starting order, record each challenge as it is played, and print the standings board for the club wall. Entries stay in this browser tab.</p>
+<p class="rule"><b>House rule:</b> a team may challenge a team up to two spots above it. If the challenger wins, it takes the higher spot and every team in between moves down one. If the higher team wins, the order stays the same.</p>
+<div class="grid">
+<div class="card">
+<h2>Standings</h2>
+<ol class="ladder" id="ladder"></ol>
+<div class="btns"><button type="button" class="alt" id="print">Print standings and log</button><button type="button" class="alt" id="blank">Clear for a blank board</button></div>
+</div>
+<div>
+<div class="card noprint">
+<h2>Record a challenge</h2>
+<div class="form">
+<label>Date<input type="date" id="date"></label>
+<label>Score (optional)<input id="score" placeholder="11-7, 9-11, 11-8" maxlength="30"></label>
+<label>Challenger<select id="ch"></select></label>
+<label>Challenged (1–2 spots up)<select id="df"></select></label>
+<label class="wide">Winner<select id="win"><option value="ch">Challenger won</option><option value="df">Challenged team held its spot</option></select></label>
+</div>
+<div class="btns"><button type="button" id="rec">Record result</button><button type="button" class="alt" id="undo">Undo last</button></div>
+<div class="msg" id="msg" role="status"></div>
+</div>
+<div class="card">
+<h2>Challenge log</h2>
+<table><thead><tr><th>Date</th><th>Challenger</th><th>Challenged</th><th>Score</th><th>Result</th></tr></thead><tbody id="log"></tbody>
+<tbody class="printonly" id="blanklog"></tbody></table>
+</div>
+</div>
+</div>
+<aside class="noprint"><h2>Seed the ladder with an opening night</h2><p>Not sure of the starting order? Play one round-robin night first. The round-robin spreadsheet schedules partners and courts and totals points for that night. It doesn't track the ladder; use this page for that.</p>
+<a href="https://www.etsy.com/listing/4644003704?ref=tallywren-ladder" rel="noopener">See the $8 round-robin kit on Etsy</a></aside>
+</main>
+<footer>Free printable from Tallywren. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+let order=['Dink Dynasty','Kitchen Crew','Third Shot Drop','Lob Stars','Net Gains','Paddle Battle','Erne Express','Soft Hands'].map((n,i)=>({id:i,name:n}))
+let log=[],last=new Set()
+const nm=id=>order.find(t=>t.id===id).name||('Team '+(id+1))
+function drawLadder(){
+  const ol=$('ladder');ol.innerHTML=''
+  order.forEach((t,i)=>{const li=document.createElement('li');if(last.has(t.id))li.className='moved';li.innerHTML=`<b>${i+1}</b>`;const inp=document.createElement('input');inp.value=t.name;inp.setAttribute('aria-label','Team in spot '+(i+1));inp.oninput=()=>{t.name=inp.value;drawSelects(true);drawLog()};li.append(inp);ol.append(li)})
+  drawSelects()
+}
+function drawSelects(keep){
+  const ch=$('ch'),prev=keep?ch.value:'';ch.innerHTML=order.map((t,i)=>i?`<option value="${i}">${i+1}. ${esc(t.name||'Team')}</option>`:'').join('');if(prev&&ch.querySelector(`[value="${prev}"]`))ch.value=prev
+  const c=+ch.value,df=$('df'),pd=keep?df.value:'';df.innerHTML=[c-1,c-2].filter(i=>i>=0).map(i=>`<option value="${i}">${i+1}. ${esc(order[i].name||'Team')}</option>`).join('');if(pd&&df.querySelector(`[value="${pd}"]`))df.value=pd
+  $('undo').disabled=!log.length
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function drawLog(){
+  $('log').innerHTML=log.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(nm(e.chId))} (#${e.from+1})</td><td>${esc(nm(e.dfId))} (#${e.to+1})</td><td>${esc(e.score)}</td><td>${e.won?esc(nm(e.chId))+' moves to #'+(e.to+1):'No change'}</td></tr>`).join('')
+}
+$('ch').onchange=()=>drawSelects(true)
+$('rec').onclick=()=>{
+  const from=+$('ch').value,to=+$('df').value
+  if(!(from-to>=1&&from-to<=2)){$('msg').textContent='Pick a team one or two spots above the challenger.';return}
+  const won=$('win').value==='ch',before=order.slice()
+  const e={date:$('date').value,score:$('score').value.trim(),chId:order[from].id,dfId:order[to].id,from,to,won,before}
+  if(won){const [t]=order.splice(from,1);order.splice(to,0,t);last=new Set(order.slice(to,from+1).map(t=>t.id))}else last=new Set()
+  log.push(e);$('score').value=''
+  $('msg').textContent=won?`${nm(e.chId)} moves up to #${to+1}. Order: `+order.map((t,i)=>(i+1)+' '+(t.name||'Team')).join(', '):`${nm(e.dfId)} held #${to+1}. No change.`
+  drawLadder();drawLog()
+}
+$('undo').onclick=()=>{const e=log.pop();if(!e)return;order=e.before;last=new Set();$('msg').textContent='Last result undone.';drawLadder();drawLog()}
+$('print').onclick=()=>print()
+$('blank').onclick=()=>{if(!confirm('Clear team names and the log?'))return;order.forEach(t=>t.name='');log=[];last=new Set();$('msg').textContent='';drawLadder();drawLog()}
+$('blanklog').innerHTML='<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(14)
+const d=new Date();$('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+drawLadder();drawLog()
+</script>
+</body>
+</html>

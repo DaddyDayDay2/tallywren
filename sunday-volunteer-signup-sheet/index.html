@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunday Volunteer Sign-Up Sheet: Free Printable for Churches | Tallywren</title>
+<meta name="description" content="Free printable church volunteer sign-up sheet. Enter your service times, roles like greeter, usher and reader, and how many people each needs. Print blank sign-up lines for one Sunday.">
+<link rel="canonical" href="https://tallywren.net/sunday-volunteer-signup-sheet/">
+<meta property="og:title" content="Sunday volunteer sign-up sheet you can print">
+<meta property="og:description" content="Type your service times and roles, choose how many slots each needs, and print one page of sign-up lines for the welcome table. Free, nothing leaves your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/sunday-volunteer-signup-sheet/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sunday volunteer sign-up sheet","url":"https://tallywren.net/sunday-volunteer-signup-sheet/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+.vs{display:block}.vs .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vs .f{margin-bottom:12px}
+@media(max-width:600px){.vs .two{grid-template-columns:1fr;gap:0}}
+.vs input,.vs textarea{min-height:40px;padding:7px 10px;width:100%;box-sizing:border-box;font:inherit}
+.vs textarea{min-height:120px}
+.sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:22px}
+.sheet h2{margin:0 0 2px;font-size:24px}
+.sheet .sub{margin:0 0 14px;color:#444}
+.svc{margin-top:16px}
+.svc h3{margin:0 0 6px;font-size:17px;border-bottom:2px solid #111;padding-bottom:3px}
+.stab{width:100%;border-collapse:collapse;font-size:15px}
+.stab th{text-align:left;font-size:12px;color:#555;font-weight:600;padding:2px 6px 2px 0}
+.stab td{border-bottom:1px solid #999;height:34px;padding:0 6px 0 0;vertical-align:bottom}
+.stab td.role{width:28%;font-weight:600;border-bottom-color:#ddd}
+.stab td.n{width:24px;color:#666;font-size:13px}
+.stab .ph{width:28%}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.cta{border:2px solid var(--brand)}
+#count{color:var(--soft);font-size:14px}
+@media print{
+  @page{size:letter;margin:0.5in}
+  body{background:#fff}
+  header.top,main>h1,footer,.lead,.noprint,.prose,.actions,.cta{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .sheet{border:0;padding:0;border-radius:0}
+  .sheet h2{font-size:20px}
+  .svc{margin-top:10px;break-inside:avoid}
+  .stab{font-size:12px}.stab td{height:26px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Sunday Volunteer Sign-Up Sheet</h1>
+<p class="lead">A free printable sign-up sheet for one Sunday. Type your service times and the roles you need, like greeters, ushers, readers or coffee, and choose how many people each role needs. Then print it for the welcome table. Nothing you type leaves your browser.</p>
+
+<form class="vs noprint card" id="vs" autocomplete="off" onsubmit="return false" style="margin-bottom:20px">
+  <div class="two">
+    <div class="f"><label for="church">Church name</label><input type="text" id="church" value="Grace Community Church"></div>
+    <div class="f"><label for="date">Sunday date</label><input type="date" id="date"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="svcs">Service times (separate with commas)</label><input type="text" id="svcs" value="9:00 am, 11:00 am"></div>
+    <div class="f"><label for="slots">People needed per role</label><input type="number" id="slots" min="1" max="12" value="2"></div>
+  </div>
+  <div class="f"><label for="roles">Roles (one per line)</label><textarea id="roles">Greeter
+Usher
+Scripture reader
+Coffee and refreshments</textarea></div>
+  <div class="f"><label><input type="checkbox" id="phone" style="width:auto;min-height:0" checked> Add a phone column</label></div>
+</form>
+
+<div class="actions noprint"><button class="btn cta" id="print" type="button">Print or save as PDF</button><span id="count" aria-live="polite"></span></div>
+
+<section class="sheet" id="sheet" aria-label="Printable sign-up sheet"></section>
+
+<div class="prose noprint">
+<p class="card cta" style="margin-top:24px"><strong>Church treasurer?</strong> The <a href="https://www.etsy.com/listing/4644411967?utm_source=tallywren-volunteer-signup">Church Treasurer Ledger</a> (Google Sheets + Excel) keeps weekly offering counts, deposits, fund reports and year-end giving summaries in one file. $14, one-time.</p>
+
+<h2>How to use the sheet</h2>
+<ol>
+<li><strong>List the services.</strong> Type each service time, separated by commas. Each one gets its own block on the page.</li>
+<li><strong>List the roles.</strong> One per line. Keep them short so they fit the first column.</li>
+<li><strong>Choose how many people each role needs.</strong> Every role gets that many sign-up lines in every service. Two services with four roles and two people each make 16 lines, which fit on one letter page.</li>
+<li><strong>Print it.</strong> Put it on a clipboard at the welcome table a week ahead, and copy the names into your schedule afterwards.</li>
+</ol>
+<p>Phone numbers written on a public sheet can be seen by anyone at the table. Untick the phone column if people would rather give their number to the coordinator directly.</p>
+<p>Counting the offering after the service? Use our free <a href="../offering-count-sheet/">offering count sheet</a>. Volunteers who buy supplies can list receipts on the <a href="../church-reimbursement-form/">church expense reimbursement form</a>.</p>
+</div>
+</main>
+<footer><div class="wrap">Free printable. What you type stays in your browser and is never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7||7));
+  $('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  function draw(){
+    var svcs=$('svcs').value.split(',').map(function(s){return s.trim()}).filter(Boolean);
+    var roles=$('roles').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+    var n=Math.max(1,Math.min(12,parseInt($('slots').value,10)||1));
+    var ph=$('phone').checked, dt=$('date').value, when='';
+    if(dt){var p=dt.split('-');when=new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});}
+    if(!svcs.length)svcs=['Service'];
+    var h='<h2>Volunteer sign-up</h2><p class="sub">'+esc($('church').value)+(when?' &middot; '+esc(when):'')+'</p>', lines=0;
+    svcs.forEach(function(s){
+      h+='<div class="svc"><h3>'+esc(s)+'</h3><table class="stab"><thead><tr><th>Role</th><th></th><th>Name</th>'+(ph?'<th class="ph">Phone</th>':'')+'</tr></thead><tbody>';
+      roles.forEach(function(r){for(var i=1;i<=n;i++){lines++;h+='<tr><td class="role">'+(i===1?esc(r):'')+'</td><td class="n">'+i+'</td><td></td>'+(ph?'<td class="ph"></td>':'')+'</tr>';}});
+      h+='</tbody></table></div>';
+    });
+    $('sheet').innerHTML=h;
+    $('count').textContent=lines+' sign-up line'+(lines===1?'':'s');
+  }
+  $('vs').addEventListener('input',draw);
+  $('print').addEventListener('click',function(){window.print()});
+  draw();
+})();
+</script>
+</body>
+</html>
