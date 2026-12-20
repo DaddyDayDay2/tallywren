@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubble Hockey Doubles Tournament Planner: 32 Guests, One Table | Bracket Desk</title><link rel="canonical" href="https://tallywren.net/printables/bubble-hockey-doubles/"><meta name="description" content="Plan a staffed bubble hockey doubles tournament: how long 16 pairs take on one table, a printable 15-match bracket, and a timing calculator. Free, no signup.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#152f2d;font:16px/1.5 "Segoe UI",sans-serif}
+header{background:#103733;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{font-weight:800;font-size:23px;letter-spacing:-1px;display:flex;gap:12px;align-items:center}svg{width:35px;height:35px}
+header a{color:#fff}button,input{font:inherit;color:inherit;border:1px solid #b6c8c2;border-radius:8px;padding:9px 12px;background:#fff}
+button{font-weight:600;cursor:pointer}.primary{background:#cbf269;color:#153732;border-color:transparent}.primary:hover{background:#a4dc31}
+main{margin:28px auto;width:90%;max-width:1100px}.kicker,h2{font:700 12px/1.5 Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase;color:#436862}
+h1{font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-.03em;margin:8px 0 12px}p{margin:8px 0 14px;max-width:760px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:#fff;border:1px solid #cbd9d1;border-radius:14px;padding:18px;margin:18px 0}
+.calc label{font-weight:600;font-size:14px}.calc input{display:block;width:100%;margin-top:6px}
+.out{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.out div{background:#dcebe4;border-radius:10px;padding:12px 16px}.out b{display:block;font-size:26px}.out span{font-size:13px;color:#3b5954}
+.warn{color:#97350e;font-weight:600}
+aside{padding:16px 20px;background:#103733;color:#fff;border-radius:12px;margin:20px 0}aside a{display:inline-block;margin-top:10px;background:#cbf269;color:#153732;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none}aside small{display:block;color:#c9dad4;margin-top:8px}
+.rounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.round h2{margin:6px 0}.m{background:#fff;border:1px solid #cbd9d1;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:14px}
+.m .f{font:700 11px Consolas,monospace;color:#436862;display:flex;justify-content:space-between}.m .p{display:flex;gap:6px;border-top:1px solid #e3ebe5;padding:4px 0}.m .p:first-of-type{border-top:0}
+.m .p span{flex:1;border-bottom:1px dotted #96afa6;min-height:20px;overflow-wrap:anywhere}.m .p i{width:34px;background:#eff3f0;border-radius:4px}
+footer{border-top:1px solid #cad7cf;margin-top:20px;padding:16px 0;font-size:13px;color:#5a706b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}footer a{color:inherit}
+@media(max-width:760px){.calc,.out{grid-template-columns:1fr}.rounds{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.rounds{grid-template-columns:1fr}}
+@page{size:portrait;margin:10mm}
+@media print{header,aside,.calc,footer,.noprint{display:none}body{background:#fff;font-size:10pt}main{margin:0;width:100%}h1{font-size:16pt}.rounds{grid-template-columns:repeat(4,1fr);gap:8px}.m{padding:3px 5px;margin-bottom:5px;font-size:9pt;break-inside:avoid}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#cbf269"/><path d="M7 9H17V27H7M17 18H29" stroke="#103733" stroke-width="4" fill="none"/></svg>Bracket Desk</div>
+<nav><a href="../">Tallywren printables</a> <button type="button" class="primary" onclick="print()">Print bracket</button></nav></header>
+<main><div class="kicker">Staffed events · one table · doubles</div><h1>Bubble hockey doubles: fit 32 guests on one table</h1>
+<p>Running bubble hockey at a party or corporate event? Pairing guests into teams of two halves the number of matches. Sixteen pairs need 15 single-elimination games instead of 31 for singles. Time one game plus the puck reset at your own table, enter it below, and see whether the bracket fits your booked slot.</p>
+<div class="calc">
+<label>Guests playing<input id="g" type="number" min="2" max="256" value="32"></label>
+<label>Minutes per game incl. reset<input id="mpg" type="number" min="1" max="30" step="0.5" value="5"></label>
+<label>Booked slot (minutes)<input id="slot" type="number" min="10" max="600" value="90"></label>
+<div class="out"><div><span>Doubles</span><b id="d">-</b><span id="dm"></span></div><div><span>Singles</span><b id="s">-</b><span id="sm"></span></div><div><span>Time left in slot (doubles)</span><b id="left">-</b><span id="lm"></span></div></div>
+</div>
+<aside>Want scores to advance on their own and a big-screen bracket for guests to watch? Bracket Desk Operator handles 2–128 teams with a TV view, offline in any browser.<br><a href="https://cedarandledger.gumroad.com/l/lengs?utm_source=bubble_doubles&amp;utm_medium=demo&amp;variant=Operator%3A%20up%20to%20128%20teams%20%2B%20TV%20view">Get the Operator edition · $79</a><small>Licensed for your own staffed events. It does not connect to the table; you type each score.</small></aside>
+<h2 class="noprint">Printable 16-pair bracket</h2>
+<div class="rounds" id="rounds"></div>
+<footer><span>Bracket Desk · Created with AI assistance · Times are estimates; time your own table.</span><a href="../eight-team-bracket/">Free 8-team bracket →</a></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+function games(teams){return Math.max(teams-1,0)}
+function fmt(m){m=Math.round(m);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'}
+function calc(){const g=Math.max(2,+$('g').value||2),t=Math.max(1,+$('mpg').value||1),slot=+$('slot').value||0;
+const pairs=Math.ceil(g/2),dg=games(pairs),sg=games(g),dt=dg*t,st=sg*t,left=slot-dt;
+$('d').textContent=fmt(dt);$('dm').textContent=pairs+' pairs · '+dg+' games'+(g%2?' (one guest needs a partner)':'');
+$('s').textContent=fmt(st);$('sm').textContent=g+' players · '+sg+' games';
+$('left').textContent=left>=0?fmt(left):'over by '+fmt(-left);$('left').className=left<0?'warn':'';$('lm').textContent=left<0?'Shorten games or add a second table':'for introductions and overtime';}
+['g','mpg','slot'].forEach(id=>$(id).addEventListener('input',calc));calc();
+const R=[['Round of 16',8],['Quarterfinals',4],['Semifinals',2],['Final',1]];let n=1,h='';
+R.forEach(([name,c],ri)=>{h+='<div class="round"><h2>'+name+'</h2>';for(let i=0;i<c;i++){let a,b;if(ri===0){a='Pair '+(2*i+1);b='Pair '+(2*i+2)}else{const prev=R.slice(0,ri).reduce((s,r)=>s+r[1],0)-R[ri-1][1];a='Winner M'+(prev+2*i+1);b='Winner M'+(prev+2*i+2)}
+h+='<div class="m"><div class="f"><span>Match '+n+'</span><span>Table 1</span></div><div class="p"><span>'+a+'</span><i></i></div><div class="p"><span>'+b+'</span><i></i></div></div>';n++}h+='</div>'});
+$('rounds').innerHTML=h+'';
+</script></html>
