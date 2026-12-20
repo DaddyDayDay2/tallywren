@@ -1,0 +1,123 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free craft fair price card maker | Tallywren</title>
+<meta name="description" content="Paste your product list and print matching price signs for your craft fair table. Six cards per US Letter sheet, with shop name and bundle prices.">
+<link rel="canonical" href="https://tallywren.net/craft-fair-price-cards/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#213e35;background:#faf8f1;font:16px/1.5 Arial,sans-serif}
+main{width:min(1120px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:20px 0;font-size:14px}
+header{border-bottom:1px solid #cccfc3}
+a{color:inherit;text-underline-offset:3px}
+header a:first-child{text-decoration:none;font:bold 25px Georgia}
+h1{font:normal clamp(36px,5vw,61px)/1 Georgia;margin:32px 0 10px;letter-spacing:-.035em}
+p{margin:0 0 20px}
+.workspace{display:grid;grid-template-columns:2fr 3fr;gap:28px;align-items:start;margin:28px 0}
+section{min-width:0}
+label{display:block;font-weight:bold;margin:0 0 6px}
+input,textarea,select{width:100%;border:1px solid #919e91;border-radius:6px;padding:10px 12px;background:white;font:inherit;color:inherit}
+input{margin-bottom:16px}
+textarea{font:16px/1.6 Consolas,monospace;resize:vertical;display:block}
+small,.row,footer{font-size:14px}
+small{display:block;margin:4px 0 9px}
+button{cursor:pointer;font:bold 14px Arial;color:inherit;border:0;background:transparent;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+#print{background:#204e3f;color:white;font-size:17px;width:100%;padding:15px;border-radius:6px;text-decoration:none;margin:6px 0}
+#print:disabled{background:#68746e;cursor:default}
+button:hover,a:hover{color:#ae4421}
+#print:hover:enabled{background:#133b30}
+#status{font-weight:bold}
+#status.error{color:#a13218}
+.preview{background:#e6e7da;padding:18px 22px 22px;border-radius:12px}
+select{width:auto;padding:6px;font-size:16px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;color:#204e3f}
+.card{background:white;aspect-ratio:1.167;container-type:inline-size;box-shadow:0 2px 4px #1c271015}
+.face{height:100%;display:flex;align-items:center;flex-direction:column;justify-content:center;outline:1px solid;outline-offset:-3cqw;text-align:center;padding:5cqw;overflow-wrap:anywhere}
+.face>*{max-width:100%}
+.brand{font:bold 4cqw/1.15 Arial;text-transform:uppercase;letter-spacing:.12em}
+svg{width:24cqw;height:7cqw;margin:2cqw 0;flex:none}
+.name{font:7.7cqw/1.05 Georgia}
+.price{font:bold 15cqw/1.1 Georgia;margin-top:2cqw}
+aside{margin-top:22px;background:#f3e7d5;padding:16px 20px;border-radius:8px}aside strong{display:block;margin-bottom:4px}footer{border-top:1px solid #cccfc3}
+@media screen and (max-width:840px){.workspace{display:block}.preview{margin-top:20px;padding:14px}#cards{gap:8px}header a:first-child{font-size:21px}}
+@page{size:letter;margin:.5in}
+@media print{
+body,main,.workspace,.preview{display:block;width:auto;background:white;padding:0;margin:0}
+header,h1,p,.editor,.row,aside,footer{display:none}
+#cards{margin:0;gap:.15in;grid-template-columns:repeat(2,3.675in)}
+.card{height:3.15in;aspect-ratio:auto;box-shadow:none;border:1px dashed #999;break-inside:avoid}
+.card:nth-child(6n+1):not(:first-child){break-before:page}
+body.invalid main{display:none}
+body.invalid:after{content:"Check the price list before printing."}
+}
+</style>
+<main>
+<header><a href="/">Tallywren</a><a href="/craft-fair-booth-calculator/">Booth fee calculator →</a></header>
+<h1>Craft fair price cards</h1>
+<p>Paste your list, choose an ink color and print six signs per US Letter sheet.</p>
+<div class="workspace">
+<section class="editor">
+<label for="shop">Shop name (optional)</label>
+<input id="shop" maxlength="28" placeholder="Your shop">
+<label for="items">Products and prices</label>
+<small>Enter up to 12 lines. Separate each name and price with a | or paste two spreadsheet columns.</small>
+<textarea id="items" rows="7" spellcheck="false" placeholder="Soap | 2 for $10"></textarea>
+<div class="row"><button id="sample">Load example</button><button id="clear">Clear all</button></div>
+<div id="status" role="status"></div>
+<button id="print">Print or save PDF</button>
+<small>Choose Letter, portrait and 100% scale. Turn off headers and footers. Cut along the dashed lines.</small>
+<small>Your list stays in this tab. Save a PDF before leaving.</small>
+<aside><strong>Still deciding what to charge?</strong> Compare costs and prices for up to 30 products in <a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=tallywren-price-cards">our $7 pricing workbook</a>.</aside>
+</section>
+<section class="preview">
+<div class="row"><strong>Print preview</strong><label style="margin:0">Ink <select id="ink"><option value="#204e3f">Pine</option><option value="#943c23">Clay</option><option value="#213763">Indigo</option><option value="#111111">Black</option></select></label></div>
+<div id="cards"></div>
+</section>
+</div>
+<footer>Made with AI assistance by Tallywren. <a href="/">More free tools</a></footer>
+</main>
+<template id="design"><div class="card"><div class="face"><div class="brand"></div>
+<svg viewBox="0 0 100 28" fill="currentColor" aria-hidden="true"><path d="M0 15h28v1H0zm72 0h28v1H72zM50 24Q37 13 50 1Q63 13 50 24M46 24Q30 24 30 9Q44 9 46 24M54 24Q70 24 70 9Q56 9 54 24"/></svg>
+<div class="name"></div><div class="price"></div></div></div></template>
+<script>
+const el=id=>document.getElementById(id), shop=el('shop'), items=el('items'), cards=el('cards');
+function render(){
+ cards.replaceChildren();
+ cards.style.color=el('ink').value;
+ const rows=items.value.split('\n').filter(s=>s.trim());
+ let error=rows.length>12?'Use up to 12 cards per batch.':'';
+ rows.slice(0,12).forEach((row,i)=>{
+  const [name,price,...extra]=row.split(/[|\t]/).map(s=>s.trim());
+  if(!name||!price||extra.length||name.length>32||price.length>14){
+   error ||= 'Item '+(i+1)+' needs a name (up to 32 characters) and price (up to 14), separated by |.';
+   return;
+  }
+  const card=el('design').content.firstElementChild.cloneNode(true);
+  for(const [key,value,max,size] of [['brand',shop.value.trim(),14,4],['name',name,16,7.7],['price',price,7,15]]){
+   const part=card.querySelector('.'+key);
+   part.textContent=value;
+   if(value.length>max)part.style.fontSize=(size*max/value.length)+'cqw';
+  }
+  cards.append(card);
+ });
+ const n=cards.childElementCount;
+ el('status').className=error?'error':'';
+ el('status').textContent=error||(n?n+' card'+(n===1?'':'s')+' · '+(n>6?'2 sheets':'1 sheet'):'Add a product to start.');
+ document.body.classList.toggle('invalid',!!error||!n);
+ el('print').disabled=!!error||!n;
+}
+function example(){
+ shop.value='Fern & Finch';
+ items.value=['Linen tote | $24','Tea towel | $14','Coasters | 4 for $18','Zip pouch | $12','Market apron | $32','Scrunchies | 2 for $8'].join('\n');
+ render();
+}
+el('sample').onclick=example;
+el('clear').onclick=()=>{shop.value=items.value='';render();shop.focus()};
+el('print').onclick=()=>window.print();
+document.addEventListener('input',render);
+example();
+</script>
+</html>

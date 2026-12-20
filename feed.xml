@@ -302,5 +302,14 @@
     <enclosure url="https://tallywren.net/pins/craft-fair-booth.png" type="image/png" length="110940"/>
     <media:content url="https://tallywren.net/pins/craft-fair-booth.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
+<item>
+    <title>Two invoices for one freelance project: what’s still unpaid?</title>
+    <link>https://tallywren.net/milestone-example/</link>
+    <guid isPermaLink="true">https://tallywren.net/milestone-example/</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Follow a $1,200 design project from a $480 first payment to a $720 balance. Switch dates to see when the second invoice becomes overdue and when it clears. Free example with an optional $9 tracker. Fictional records. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/pins/milestone-example.png" type="image/png" length="1395886"/>
+    <media:content url="https://tallywren.net/pins/milestone-example.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
 </channel>
 </rss>

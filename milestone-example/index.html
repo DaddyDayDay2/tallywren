@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two invoices for one project | Freelance milestone invoice example | Tallywren</title>
+<meta name="description" content="Track a $1,200 freelance project billed in two stages. See what changes when the final $720 invoice goes from open to overdue to paid.">
+<link rel="canonical" href="https://tallywren.net/milestone-example/">
+<meta property="og:image" content="https://tallywren.net/pins/milestone-example.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103f3d;--line:#c1c9bf;--rust:#a13b23}
+body{margin:0;background:#faf6ed;color:var(--ink);font:17px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(920px,92%);margin:0 auto 3em}
+header,.line,nav,.offer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:2px solid;padding:18px 0;margin-bottom:32px}
+a{color:inherit;text-underline-offset:4px}
+header a:first-child{font:700 26px Georgia;text-decoration:none;letter-spacing:-1px}
+header a:last-child{font-size:15px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(36px,5.2vw,51px)/1.07 Georgia;letter-spacing:-.04em;margin:9px 0 16px;text-wrap:balance}
+.kicker,dt,th{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.09em}
+.kicker{color:var(--rust)}
+nav{justify-content:flex-start;margin:24px 0 13px;flex-wrap:wrap;gap:8px}
+button,.offer a{font:bold 16px Arial;border:1px solid var(--ink);background:transparent;color:inherit;border-radius:5px;cursor:pointer;padding:13px 19px}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+button:hover{box-shadow:0 0 0 2px #d57a5c}
+:focus-visible{outline:3px solid #b14729;outline-offset:3px}
+section{background:white;border:1px solid var(--line);border-top:5px solid var(--ink);padding:25px 28px 20px;box-shadow:4px 5px 0 #e0ddcd}
+h2{font:700 26px Georgia}
+table{width:100%;border-collapse:collapse;text-align:left;margin:20px 0}
+td,th{padding:13px 5px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{padding-left:0}
+td:nth-child(4),th:nth-child(4){text-align:right;padding-right:30px}
+td:last-child,th:last-child{width:21%}
+.status{background:#e1f0e7;border-radius:3px;padding:4px 8px;color:#154d39;font-weight:bold;font-size:15px}
+.open{background:#ffedc2;color:#72460d}.late{color:#922c1b;background:#fbe1d8}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 16px;gap:12px}
+dd{margin:0;font:700 33px Georgia}
+#explain{padding:12px 15px;background:#f7f3e9;border-left:4px solid #c75a39}
+.note{margin:22px 0;max-width:76ch}
+.offer{padding:23px;background:#124743;color:white;border-radius:6px}
+.offer a{background:#ffd1ac;text-decoration:none;color:#123d38;flex-shrink:0;text-align:center}
+.offer p{margin-top:6px;font-size:16px}
+footer{margin-top:22px;font-size:14px}
+@media(max-width:680px){
+body{font-size:16px}header{margin-bottom:22px}header a:first-child{font-size:22px}header a:last-child{font-size:14px}
+h2{font-size:22px}section{padding:17px 14px}button{flex:1;padding:12px 3px}
+.line{flex-wrap:wrap;gap:4px}.line span{font-size:14px}table,tbody{display:block}table{margin:14px 0}
+thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+tr{display:grid;grid-template-columns:1fr auto;gap:5px;border-top:1px solid var(--line);padding:12px 0}
+td,td:nth-child(4),td:last-child{border:0;padding:0;width:auto}
+td:first-child{grid-column:1;grid-row:2;font-size:14px}
+td:nth-child(2){font-weight:bold;grid-column:1;grid-row:1}
+td:nth-child(3){grid-column:1;grid-row:3;font-size:14px}
+td:nth-child(3):before{content:"Due "}
+td:nth-child(4){grid-column:2;grid-row:1;font-weight:bold}
+td:last-child{grid-column:2;grid-row:2/4;text-align:right}
+dl{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:0;padding-top:15px}dd{font-size:28px}
+.offer{align-items:stretch;flex-direction:column;padding:18px}
+}
+@media print{nav,header,.offer{display:none}body{background:white}section{margin-top:20px;box-shadow:none}}
+</style></head>
+<body><main>
+<header><a href="/">Tallywren</a><a href="/freelance-hourly-rate-calculator/">Hourly rate calculator</a></header>
+<p class="kicker">Freelance milestone invoice example</p>
+<h1>One $1,200 project, two invoices</h1>
+<p>Sample Studio paid $480 for initial concepts. You billed $720 for the final artwork. Pick a date to see what’s still unpaid.</p>
+<nav aria-label="View the project on a different date"><button aria-pressed="true">Jan 20</button><button aria-pressed="false">Jan 26</button><button aria-pressed="false">Jan 27</button></nav>
+<section aria-live="polite">
+<div class="line"><h2>Sample Studio</h2><span id="asof">As of January 20, 2027</span></div>
+<table aria-label="Sample Studio invoice log"><thead><tr><th>Invoice</th><th>Milestone</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody><tr><td>#101</td><td>Initial concepts</td><td>Jan 8</td><td>$480</td><td><span class="status">Paid Jan 7</span></td></tr>
+<tr><td>#102</td><td>Final artwork</td><td>Jan 25</td><td>$720</td><td><span id="status" class="status open">Open</span></td></tr></tbody></table>
+<dl><div><dt>Billed</dt><dd>$1,200</dd></div><div><dt>Collected</dt><dd id="paid">$480</dd></div><div><dt>Unpaid</dt><dd id="balance">$720</dd></div><div><dt>Overdue</dt><dd id="late">$0</dd></div></dl>
+<p id="explain">$1,200 billed minus $480 collected leaves $720 unpaid. It’s due January 25, so none is overdue.</p>
+</section>
+<p class="note">Give each invoice its own row under the same client. When the second payment arrives, mark #102 paid. Adding a third invoice for that payment would count the same work twice.</p>
+<div class="offer"><div><h2>Track your own invoices</h2><p>Get a printable invoice, payment log and automatic client totals for Excel and Google Sheets.</p></div><a href="https://cedarandledger.gumroad.com/l/freelancer-invoice-tracker?ref=milestone-example">View the $9 tracker ↗</a></div>
+<footer>Fictional example · Created with AI assistance · Estimates only, not financial advice.</footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('button')];
+const byId=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('en-US');
+buttons.forEach((b,i)=>b.onclick=()=>{
+ const day=[20,26,27][i],paid=day>=27,late=!paid&&day>25;
+ buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ byId('asof').textContent='As of January '+day+', 2027';
+ byId('status').textContent=paid?'Paid Jan 27':late?'Overdue':'Open';
+ byId('status').className='status '+(paid?'':late?'late':'open');
+ byId('paid').textContent=money(480+(paid?720:0));
+ byId('balance').textContent=money(paid?0:720);
+ byId('late').textContent=money(late?720:0);
+ byId('explain').textContent=['$1,200 billed minus $480 collected leaves $720 unpaid. It’s due January 25, so none is overdue.','Invoice #102 is one day late. The $720 overdue is already included in the $720 unpaid balance.','Sample Studio paid the final $720 on January 27. The two payments add up to $1,200, so the balance is zero.'][i];
+});
+</script></body></html>

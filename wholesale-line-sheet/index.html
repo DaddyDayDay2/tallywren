@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Wholesale Line Sheet Maker | Print or Save a PDF | Tallywren</title>
+<meta name="description" content="Make a wholesale price list with SKUs, case packs, unit prices and suggested retail prices. Print a buyer-ready line sheet or save a PDF for free.">
+<meta property="og:description" content="Turn unit prices and pack sizes into a printable wholesale price list for retail buyers.">
+<link rel="canonical" href="https://tallywren.net/wholesale-line-sheet/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ed;color:#163d36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:0 24px 50px}
+a{color:#125c4d;text-underline-offset:3px}
+nav,.bar,aside{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #c3cec4;padding:18px 0}
+nav a:first-child{font:bold 24px Georgia;text-decoration:none}
+nav a:last-child,footer{font-size:14px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(36px,5vw,58px);margin:30px 0 10px}
+h2{font-size:30px}
+header p,footer,.note{color:#47605a}
+form,#preview{background:#fff;border:1px solid #d5dad1;padding:26px;margin:24px 0;border-radius:14px}
+label,th,.eyebrow{font-size:13px;font-weight:650}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#a44221;font-size:12px}
+input,textarea,button{font:inherit;font-size:16px;border-radius:7px;color:inherit}
+input,textarea{width:100%;min-width:0;border:1px solid #a8b9b1;background:#fcfcf9;padding:9px}
+textarea{resize:vertical;display:block}
+label input,label textarea{margin-top:5px;font-weight:400}
+:focus-visible{outline:3px solid #bd592e;outline-offset:2px}
+button{cursor:pointer;background:white;border:1px solid #8caaa1;padding:9px 15px;font-weight:600;font-size:14px;min-height:42px}
+button:hover{background:#edf5f0}
+.primary{background:#125749;color:white;border-color:transparent}
+.primary:hover{background:#153f36}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.fields label:last-child{grid-column:1/-1}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+form table{margin:8px 0}
+form th,form td{padding:4px}
+form tr>*:first-child{padding-left:0;width:15%}
+form tr>*:nth-child(2){width:31%}
+form tr>*:last-child{width:46px;padding-right:0}
+td button{width:100%;padding:0;font-size:20px;border:0;color:#994025}
+.note{font-size:14px}
+aside{background:#efe4cb;border-radius:10px;padding:18px 24px;margin:22px 0}
+aside a{font-weight:700}
+#preview{border-radius:2px;border-top:6px solid #163d36;overflow-wrap:anywhere;padding:36px}
+#preview h2{font-size:36px;margin:12px 0 5px}
+#preview table{margin:24px 0 18px}
+#preview td,#preview th{padding:12px 5px;border-bottom:1px solid #d1d9d5;text-align:right}
+#preview th{border-block:1px solid #163d36}
+#preview tr>*:first-child{text-align:left;width:32%}
+#preview small{display:block;color:#50665f}
+#preview p{white-space:pre-wrap}
+footer{margin-top:20px}
+#warning{color:#994025}
+@media screen and (max-width:760px){
+main{padding:0 14px 30px}
+form,#preview,aside{padding:16px}
+.fields{grid-template-columns:1fr}
+thead{display:none}
+table,tbody{display:block}
+tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid #ccd6cd;padding:12px 0}
+form tr>*,#preview tr>*{padding:0!important;width:auto!important;border:0!important;text-align:left!important}
+form td:nth-child(2){grid-column:span 2}
+form td:last-child{grid-column:3;justify-self:end;min-width:42px}
+td[data-label]:before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:#496059;margin-bottom:4px}
+#preview tr{grid-template-columns:1fr 1fr}
+#preview tr>*:first-child{grid-column:1/-1}
+#preview h2{font-size:30px}
+#preview table{margin:14px 0}
+}
+@page{margin:15mm}
+@media print{
+body{background:white;color:#162d29;font-size:11pt}
+main{padding:0;max-width:none}
+main>:not(#preview){display:none}
+#preview{margin:0;border:0;border-top:4px solid;padding:18px 0}
+tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">Tallywren</a><a href="/craft-fair-booth-calculator/">Booth calculator ↗</a></nav>
+<header>
+<h1>Wholesale line sheet maker</h1>
+<p>Show retailers what comes in a case and what it costs. Print your price list or save it as a PDF.</p>
+</header>
+<form id="editor">
+<div class="bar"><h2>Your collection</h2><button type="button" id="clear">Start blank</button></div>
+<p class="note">Edit the example below. Changes stay in this tab and disappear on reload.</p>
+<div class="fields">
+<label>Business name<input id="brand" required maxlength="100" value="Fern &amp; Fold"></label>
+<label>How to order<input id="contact" maxlength="160" value="orders@example.com"></label>
+<label>Order minimum, lead time and shipping<textarea id="terms" rows="2" maxlength="900">Opening order $120 · Reorders $60
+Ships in 7–10 business days. Shipping billed separately.</textarea></label>
+</div>
+<div class="eyebrow">Products · USD per unit</div>
+<table><thead><tr><th>SKU</th><th>Product / variant</th><th>Wholesale $</th><th>Retail $</th><th>Units / case</th><th aria-label="Remove"></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="bar"><button id="add" type="button">+ Add product</button><span class="note">Retail is optional. Use 1 for singles.</span></div>
+</form>
+<aside><div><strong>Does your wholesale price cover your time?</strong><br>Check materials, labor and packaging before you quote.</div>
+<a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=tallywren-wholesale">Our $7 pricing workbook ↗</a></aside>
+<div class="bar"><h2>Buyer preview</h2><button class="primary" form="editor">Print / Save PDF</button></div>
+<p id="warning" role="status"></p>
+<section id="preview">
+<div class="eyebrow">Wholesale line sheet · USD</div>
+<h2 id="business"></h2><p id="order"></p>
+<table><thead><tr><th>Product / SKU</th><th>Unit price</th><th>Retail</th><th>Case qty</th><th>Case price</th></tr></thead><tbody id="items"></tbody></table>
+<p id="conditions"></p>
+</section>
+<footer>Case price equals wholesale unit price × units per case. Retail is the suggested selling price per unit. Check the preview before sharing. For a clean PDF, turn off browser headers and footers in print settings. Estimates only, not advice. Made with AI assistance.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const rows = el('rows')
+const money = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const labels = Array.from(document.querySelectorAll('form th'), th=>th.textContent)
+function addRow(values=['','','','','']){
+  const row = rows.insertRow()
+  values.forEach((value,i)=>{
+    const cell=row.insertCell()
+    cell.dataset.label=labels[i]
+    const input=document.createElement('input')
+    input.setAttribute('aria-label',labels[i])
+    input.required=i!==0 && i!==3
+    if(i>=2){
+      input.type='number'
+      input.min=i===4?'1':'0.01'
+      input.max=i===4?'9999':'999999.99'
+      input.step=i===4?'1':'0.01'
+      input.inputMode=i===4?'numeric':'decimal'
+    }else input.maxLength=i?140:40
+    input.value=value
+    cell.append(input)
+  })
+  const remove=document.createElement('button')
+  remove.type='button'
+  remove.textContent='×'
+  remove.setAttribute('aria-label','Remove product')
+  remove.onclick=()=>{row.remove();render()}
+  row.insertCell().append(remove)
+  return row
+}
+function render(){
+  el('business').textContent=el('brand').value
+  el('order').textContent=el('contact').value
+  el('conditions').textContent=el('terms').value
+  el('items').replaceChildren()
+  for(const row of rows.rows){
+    const [sku,name,unit,retail,pack]=row.querySelectorAll('input')
+    name.setCustomValidity(name.value.trim()?'':'Enter a product name.')
+    if(row.querySelector(':invalid')) continue
+    const line=el('items').insertRow()
+    const product=line.insertCell()
+    const code=document.createElement('small')
+    code.textContent=sku.value
+    product.append(name.value,code)
+    const cents=Math.round(unit.valueAsNumber*100)
+    const prices=[money(cents),retail.value?money(Math.round(retail.valueAsNumber*100)):'—',pack.value,money(cents*pack.valueAsNumber)]
+    prices.forEach((value,i)=>{
+      const cell=line.insertCell()
+      cell.dataset.label=document.querySelectorAll('#preview th')[i+1].textContent
+      cell.textContent=value
+    })
+  }
+  el('brand').setCustomValidity(el('brand').value.trim()?'':'Enter a business name.')
+  el('warning').textContent=!rows.rows.length?'Add a product to print.':rows.rows.length!==el('items').rows.length?'Incomplete products are hidden. Finish each row or remove it before printing.':''
+}
+el('clear').onclick=()=>{
+  if(!confirm('Clear all fields and products?'))return
+  for(const id of ['brand','contact','terms'])el(id).value=''
+  rows.replaceChildren()
+  addRow()
+  render()
+  el('brand').focus()
+}
+el('add').onclick=()=>{addRow().querySelector('input').focus();render()}
+el('editor').oninput=render
+el('editor').onsubmit=e=>{e.preventDefault();render();if(rows.rows.length && el('editor').reportValidity())window.print()}
+addRow(['FF-01','Fern greeting card','2.50','5.00','12'])
+addRow(['FF-02','Meadow notepad','6.00','12.00','6'])
+addRow(['FF-03','Botanical gift tags','4.50','9.00','8'])
+render()
+</script>
+</body>
+</html>

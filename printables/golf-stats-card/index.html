@@ -1,0 +1,49 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18-hole golf stats card | Tallywren</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:8.5in;color:#123c32;font:16px/1.35 Arial}
+article{padding:1em}h1{font:bold 1.6em Georgia;margin:0 0 .3em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;margin:.5em 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+td,th{border:1px solid #57796e;height:1.7em}
+th{background:#eef6ed}p{margin:.4em 0}a{color:#105d68}
+@media screen{article~article{display:none}
+nav{padding:1em;background:#edf5ed;display:flex;align-items:center;justify-content:space-between;gap:.8em;flex-wrap:wrap}
+nav a{padding:.7em 1em;border-radius:.35em;color:white;background:#123c32;text-decoration:none;font-weight:bold}
+@media(max-width:400px){table{font-size:14px}td,th{height:2em}}}
+@media print{nav,.offer{display:none}}
+article span{display:inline-block}
+@media screen and (max-width:750px){section{grid-template-columns:1fr;gap:.8em}}
+@page{size:letter;margin:0}
+@media print{article{height:5.5in;padding:.33in .43in;font:11pt/1.2 Arial}
+article~article{border-top:1px dashed #678477}td,th{height:.28in}p{font-size:10pt}}
+</style>
+<body><nav><strong>Golf stats · Two cards per Letter sheet</strong><a href="golf-stats.pdf" download>Download free PDF</a></nav><article>
+<h1>My round &nbsp; • &nbsp; 18 holes</h1>
+<span>Course ______________________</span> &nbsp; <span>Tees __________</span> &nbsp; <span>Date __________</span>
+<section></section>
+<b>Round</b> &nbsp; Par ____ &nbsp; Score ____ &nbsp; FW ____ / ____ &nbsp; GIR ____ / 18 &nbsp; Putts ____ &nbsp; Pen ____
+<p>FW · Mark 1 for a fairway hit or 0 for a miss on par 4s and 5s. Dash out par 3s. Divide hits by attempts.</p>
+<p>GIR · Mark 1 if on the green in par minus two strokes or fewer, otherwise 0. Pen · Penalty strokes already included in score.</p>
+<p><span class="offer"><a href="https://cedarandledger.gumroad.com/l/golf-stats-tracker?ref=tallywren-golf-card">Compare your last five rounds with our $7 spreadsheet</a> · </span>Tallywren · AI-assisted</p>
+</article>
+<script>
+const card=document.querySelector('article');
+for(let side=0;side<2;side++){
+ const table=document.createElement('table');
+ const row=table.insertRow();
+ for(const word of ['Hole','Par','Score','FW','GIR','Putts','Pen']){
+  const h=document.createElement('th');h.textContent=word;row.append(h)
+ }
+ for(let i=1;i<=10;i++){
+  const r=table.insertRow(),h=document.createElement('th');
+  h.textContent=i===10?(side?'In':'Out'):9*side+i;
+  r.append(h);
+  for(let c=0;c<6;c++)r.insertCell()
+ }
+ card.querySelector('section').append(table)
+}
+document.body.append(card.cloneNode(true))
+</script></body></html>
