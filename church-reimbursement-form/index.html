@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Church Expense Reimbursement Form: Free Printable for Volunteers | Tallywren</title>
+<meta name="description" content="Free church volunteer expense reimbursement form. List receipts by ministry and event, see the running total, then print it for approval. Nothing you type leaves your browser.">
+<link rel="canonical" href="https://tallywren.net/church-reimbursement-form/">
+<meta property="og:title" content="Church volunteer expense reimbursement form">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/church-reimbursement-form/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.rf input[type=text],.rf input[type=date],.rf input[type=number]{min-height:40px;padding:7px 10px}
+.etab{width:100%;border-collapse:collapse;font-size:15px}
+.etab th,.etab td{padding:4px 6px 4px 0;border-top:1px solid var(--line);vertical-align:middle;text-align:left}
+.etab thead th{border-top:0;color:var(--soft);font-size:13px;font-weight:600}
+.etab .amt{width:110px}.etab .amt input{text-align:right}
+.etab .dt{width:150px}
+.etab input{margin-top:0;width:100%}
+.etab .del{background:none;border:0;color:var(--soft);font-size:20px;cursor:pointer;min-width:32px;min-height:36px}
+.total{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--brand);background:var(--tint);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:700}
+.total strong{font-size:24px;font-variant-numeric:tabular-nums}
+.checks{list-style:none;padding:0;margin:14px 0 0}.checks li{margin:6px 0}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}.sigs .ln{border-bottom:1px solid var(--ink);height:34px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.rf .btn{border:0;font:inherit;font-weight:600;cursor:pointer}.btn.ghost{background:var(--tint);color:var(--brand)}
+.cta{border:2px solid var(--brand)}
+.wide{overflow-x:auto}
+@media(max-width:760px){.sigs{grid-template-columns:1fr}.etab{min-width:560px}}
+@media print{
+  @page{size:letter;margin:0.5in}
+  body{background:#fff;color:#000;font-size:12px}
+  header.top,footer,.lead,.prose,.info,.actions,.del,noscript{display:none!important}
+  .card{border:0;padding:0}.wrap{max-width:none;padding:0}h1{font-size:20px}
+  .rf input{border:0;border-bottom:1px solid #999;border-radius:0;background:none;min-height:0;padding:2px 0}
+  .rf input::placeholder{color:transparent}
+  .total{background:none;border:1px solid #000}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Church Expense Reimbursement Form</h1>
+<p class="lead">A free form for volunteers who paid for church supplies out of pocket. List each receipt with its ministry or event, watch the total add up, then print the form and attach your receipts for approval. For a blank form, print without typing anything.</p>
+<noscript><p class="note">The total needs JavaScript. You can still print the blank form and add it up by hand.</p></noscript>
+<form class="rf" id="rf" autocomplete="off" onsubmit="return false">
+<div class="card" style="margin-bottom:24px">
+  <div class="two">
+    <div class="f"><label for="who">Volunteer name</label><input type="text" id="who" placeholder="e.g. Sam Rivera"></div>
+    <div class="f"><label for="min">Ministry or event</label><input type="text" id="min" placeholder="e.g. Youth retreat, March 2027"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="sub">Date submitted</label><input type="date" id="sub"></div>
+    <div class="f"><label for="bud">Budget line (if known)</label><input type="text" id="bud" placeholder="e.g. Youth supplies"></div>
+  </div>
+  <div class="wide">
+  <table class="etab" style="margin-top:18px">
+    <thead><tr><th class="dt">Receipt date</th><th>Store and what you bought</th><th class="amt">Amount ($)</th><th></th></tr></thead>
+    <tbody id="lines"></tbody>
+  </table>
+  </div>
+  <div class="actions" style="margin-top:10px"><button type="button" class="btn ghost" id="add">+ Add a receipt</button></div>
+  <div class="total"><span>Total to reimburse</span><strong id="tot">$0.00</strong></div>
+  <ul class="checks">
+    <li>☐ Every receipt is attached and shows the store, date and amount</li>
+    <li>☐ Personal items bought on the same receipt are crossed out</li>
+    <li>☐ Nothing on this form was paid for by the church already</li>
+  </ul>
+  <div class="two" style="margin-top:18px">
+    <div class="f"><label for="ref">Payment reference (filled in by treasurer)</label><input type="text" id="ref" placeholder="e.g. check number"></div>
+    <div class="f"><label for="paid">Date paid</label><input type="date" id="paid"></div>
+  </div>
+  <div class="sigs">
+    <div><div class="ln"></div>Volunteer signature</div>
+    <div><div class="ln"></div>Approved by (ministry lead or treasurer)</div>
+  </div>
+  <div class="actions"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+</div>
+</form>
+<div class="info cta">
+  <p><strong>Treasurers: record each reimbursement in one place.</strong> The <a href="https://www.etsy.com/listing/4644411967?utm_source=tallywren-church-reimbursement-form">Church Treasurer Ledger</a> (Google Sheets + Excel) includes a worked January example where monthly expenses, deposits and fund reports add up on their own.</p>
+  <p class="rel">Record-keeping tool only, not tax or legal advice.</p>
+</div>
+<div class="prose">
+<h2>How to use this form</h2>
+<ol>
+<li>Write one line per receipt. Staple or tape the receipts behind the printed form.</li>
+<li>Name the ministry or event so the treasurer knows which budget line to charge.</li>
+<li>Sign it, then give it to the ministry lead or treasurer for approval.</li>
+<li>The treasurer fills in the payment reference and date paid, and keeps the form with the receipts.</li>
+</ol>
+<h3>Is what I type saved or sent anywhere?</h3>
+<p>No. The form runs entirely in your browser and nothing is sent to us. If you close the page, the entries are gone, so print or save a PDF first. There are no bank fields: the church pays you its usual way.</p>
+</div>
+</main>
+<footer><div class="wrap">Record-keeping tool only, not tax or legal advice. Your entries stay in your browser and are never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script>
+const lines=document.getElementById('lines'),tot=document.getElementById('tot');
+function sum(){let t=0;lines.querySelectorAll('.a').forEach(i=>{const v=parseFloat(i.value);if(isFinite(v))t+=v});tot.textContent='$'+t.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function add(){const r=document.createElement('tr');r.innerHTML='<td class="dt"><input type="date" aria-label="Receipt date"></td><td><input type="text" aria-label="Store and what you bought" placeholder="e.g. Walmart, craft paper and glue"></td><td class="amt"><input class="a" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount"></td><td><button type="button" class="del" aria-label="Remove line">×</button></td>';r.querySelector('.del').onclick=()=>{r.remove();sum()};r.querySelector('.a').oninput=sum;lines.appendChild(r)}
+for(let i=0;i<5;i++)add();
+document.getElementById('add').onclick=add;
+</script>
+</body>
+</html>
