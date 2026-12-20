@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Radio Word Game for Groups | Tallywren</title>
+<meta name="description" content="Host 24 read-aloud word puzzles with rhymes, double meanings and weather clues. Reveal answers on screen or print three free host sheets.">
+<link rel="canonical" href="https://tallywren.net/printables/radio-word-game/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf4e6;color:#142f31;font:18px/1.5 system-ui,sans-serif}
+main{max-width:840px;margin:auto;padding:0 20px 40px}
+nav,.controls,.status,header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:18px 0;border-bottom:1px solid #a8aea2}
+a{color:#12534e;text-underline-offset:4px}
+nav a{font-weight:700;font-size:16px}
+button{color:inherit;background:transparent;font:bold 17px system-ui;border:1.5px solid;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:46px}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled{text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:4px solid #c45627;outline-offset:3px}
+header{padding:28px 0 20px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.12}
+h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.04em}
+header p{margin-top:8px}
+svg{width:150px;flex:none}
+.rounds{display:flex;gap:8px}
+.rounds button{flex:1;padding:10px 4px}
+[aria-pressed=true]{background:#153e3e;color:white;border-color:#153e3e}
+section{margin-top:14px;border:2px solid #153e3e;border-radius:15px;background:#fffdf6;padding:clamp(16px,4vw,32px);box-shadow:0 5px #153e3e}
+.status{font:bold 15px/1.3 system-ui;letter-spacing:.07em;text-transform:uppercase;color:#913514}
+meter{width:110px;accent-color:#12534e}
+h2{font-size:32px;margin:13px 0 8px}
+#hint{color:#425c5a}
+#clue{border-top:1px dashed #a2ada5;margin-top:20px;padding:20px 0 0;font-size:clamp(25px,4vw,34px);font-weight:650;line-height:1.25}
+#answer{font-weight:bold;font-size:26px;color:#913514;min-height:52px;padding-top:6px}
+#reveal{background:#a23415;color:white;border-color:#a23415;flex:1}
+aside{margin:34px 0 22px}
+aside a{display:block;padding:12px 0;border-bottom:1px solid #b8baab;font-weight:650}
+footer{font-size:15px}
+article{display:none}
+@media(max-width:580px){svg{width:80px}header{align-items:flex-start;padding:18px 0}header p{font-size:16px}main{padding:0 14px 30px}.controls{gap:6px}button{padding:8px;font-size:16px}.status{font-size:13px}meter{width:80px}h2{font-size:28px}#hint{font-size:17px}}
+@media(max-width:370px){svg{display:none}.controls{flex-wrap:wrap}#reveal{order:-1;flex-basis:100%}}
+@page{margin:16mm}
+@media print{main{display:none}body{background:white;color:black;font:14pt/1.32 Arial}article{display:block;break-after:page}article:last-child{break-after:auto}li{margin-bottom:12pt}ol{padding-left:26pt}article p{margin:14pt 0}}
+</style>
+<main>
+<nav><a href="/printables/">Tallywren / Printables</a><button id="print">Print host sheets</button></nav>
+<header><div><h1>Radio word game</h1><p>Read each clue aloud. Give the room a moment to guess.</p></div>
+<svg viewBox="0 0 160 106" aria-hidden="true" fill="none" stroke="#153e3e" stroke-width="4">
+<path d="M26 38V23Q26 9 40 9H116Q130 9 130 23V38"/>
+<rect x="5" y="26" width="149" height="75" rx="12" fill="#efa450"/>
+<circle cx="47" cy="64" r="28" fill="#faf4e6"/>
+<path stroke-linecap="round" d="M36 49h22M29 59h36M29 69h36M36 79h22"/>
+<rect x="86" y="42" width="56" height="16" rx="3" fill="#fffdf6"/>
+<path d="M105 41v18" stroke="#a23415"/>
+<circle cx="99" cy="78" r="9" fill="#fffdf6"/><circle cx="130" cy="78" r="9" fill="#fffdf6"/>
+</svg></header>
+<div class="rounds"><button>Round 1</button><button>Round 2</button><button>Round 3</button></div>
+<section>
+<div aria-live="polite" aria-atomic="true">
+<div class="status"><span id="count"></span><meter min="0" max="8" aria-label="Clue number"></meter></div>
+<h2 id="title"></h2><p id="hint"></p><p id="clue"></p><p id="answer"></p>
+</div>
+<div class="controls"><button id="back">Back</button><button id="reveal">Show answer</button><button id="next">Next</button></div>
+</section>
+<aside><h2>More for your group</h2>
+<a href="/printables/old-time-radio-word-search/">Free large-print radio word searches</a>
+<a href="https://www.etsy.com/listing/4643705826?utm_source=tallywren-radio-game">Our winter activity pack · 19 pages on Etsy</a>
+<a href="https://www.etsy.com/listing/4644411855?utm_source=tallywren-radio-game">Our Valentine word searches · 40 puzzles on Etsy</a>
+</aside>
+<footer>Created with AI assistance by Tallywren. You may print these free host sheets and run this game at all your branches. Paid downloads have their own terms.</footer>
+</main>
+<script>
+const rounds=[{"title":"Callers in Rhyme","instructions":"Each caller left a clue. Name the missing word that rhymes with the caller's name. For example, the pet that purrs for Pat is a cat.","questions":[["What does Jake bake for a birthday and top with candles?","Cake"],["What does Rose use to water the garden from a tap?","Hose"],["What does Claire pull up to the table to sit on?","Chair"],["What does Lou lace up and wear on one foot?","Shoe"],["What does Dwight fly on a string on a windy day?","Kite"],["What does Jill climb to get a view from the top of a grassy slope?","Hill"],["What does Lee turn in a lock to open the studio door?","Key"],["What does Blair breathe in just before going on the radio?","Air"]]},{"title":"Two Jobs, One Word","instructions":"Our studio words have second jobs. Find one word that fits both clues. For example, a music group and a loop of rubber can both be a band.","questions":[["A place to catch a train and a place that broadcasts radio shows.","Station"],["The person who welcomes guests to a party and the person who runs a talk show.","Host"],["A little bell sound and a catchy tune in an ad.","Jingle"],["A motion you make to say hello and what carries a radio signal through the air.","Wave"],["A person giving a speech and the part of a radio that sound comes out of.","Speaker"],["A short rest at work and a pause in the show for commercials.","Break"],["A book in a set of encyclopedias and the setting that makes a radio louder or softer.","Volume"],["A path for runners at a stadium and one selection on an album.","Track"]]},{"title":"The Split Forecast","instructions":"Our weather reporter split each answer in two. Join the clue words in order. For example, a warm season plus what a clock tells you gives summertime.","questions":[["Water falling from clouds, plus a jacket you wear outdoors. What keeps you dry?","Raincoat"],["White flakes falling from the sky, plus a round toy you bounce.","Snowball"],["The star that lights our day, plus a bloom in the garden.","Sunflower"],["Moving air, plus the sound of a clock striking the hour. What hangs on a porch?","Wind chime"],["A loud rumble after lightning, plus a spell of wild weather.","Thunderstorm"],["Frozen water, plus a thick dairy liquid you can whip. What goes in a cone?","Ice cream"],["A gray mass in the sky, plus what a balloon does when it pops. What brings sudden heavy rain?","Cloudburst"],["The opposite of dark, plus the building you live in. What guides ships at night?","Lighthouse"]]}]
+const el=id=>document.getElementById(id)
+const tabs=[...document.querySelectorAll('.rounds button')]
+let index=0
+function draw(i){
+ index=i
+ const r=Math.floor(i/8),n=i%8,round=rounds[r]
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===r))
+ el('count').textContent='On air · Clue '+(n+1)+' of 8'
+ document.querySelector('meter').value=n+1
+ el('title').textContent=round.title
+ el('hint').textContent=round.instructions
+ el('clue').textContent=round.questions[n][0]
+ el('answer').textContent=''
+ el('reveal').textContent='Show answer'
+ el('back').disabled=!i
+ el('next').textContent=i===23?'Restart':n===7?'Round '+(r+2):'Next'
+}
+el('reveal').onclick=()=>{
+ const a=el('answer')
+ a.textContent=a.textContent?'':rounds[Math.floor(index/8)].questions[index%8][1]
+ el('reveal').textContent=a.textContent?'Hide answer':'Show answer'
+}
+tabs.forEach((b,r)=>b.onclick=()=>draw(r*8))
+el('back').onclick=()=>draw(index-1)
+el('next').onclick=()=>draw((index+1)%24)
+el('print').onclick=()=>window.print()
+for(const [r,round] of rounds.entries()){
+ const sheet=document.createElement('article')
+ sheet.innerHTML='<b>TALLYWREN &nbsp; / &nbsp; RADIO WORD GAME &nbsp; / &nbsp; ROUND '+(r+1)+'</b><h2>'+round.title+'</h2><p>'+round.instructions+'</p><ol>'+round.questions.map(([q,a])=>'<li>'+q+'<br><b>'+a+'</b></li>').join('')+'</ol><small>Host sheet · Read each clue, pause for guesses, then share the bold answer.<br>Tallywren.net · Created with AI assistance · Free for group use across locations.</small>'
+ document.body.append(sheet)
+}
+draw(0)
+</script>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Craft Fair Sales Tally | Cash, Card &amp; Stock Tracker</title>
+<meta name="description" content="Tap once for each item sold at your market stall. See remaining inventory, cash sales and card sales for one product. Free, no sign-in.">
+<link rel="canonical" href="https://tallywren.net/craft-fair-sales-tally/">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#103d35;background:#faf6ec;font:17px/1.45 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}main{width:min(680px,92%);margin:30px auto}
+nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{font:600 14px 'Segoe UI',sans-serif}nav b{letter-spacing:.13em}h1,h2{font:normal clamp(32px,5vw,48px) Georgia;margin:24px 0 6px}h2{font-size:26px;margin:0}
+a{color:inherit;text-underline-offset:4px}p{margin:6px 0 16px}
+section,aside{padding:24px;background:white;border:1px solid #dedbcf;border-radius:18px;margin:18px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}label,small,footer{font-size:14px}
+input,button{min-width:0;width:100%;font:600 17px 'Segoe UI',sans-serif;background:white;border:1px solid #a7b7af;border-radius:10px;color:inherit;padding:12px}
+input{margin-top:5px}button{cursor:pointer}button:disabled{background:#eaece8;color:#56685d;cursor:default}button:hover:enabled{outline:2px solid #698d7b}
+.cash{background:#103d35;color:white}.card{background:#ffbd52;border-color:#ffbd52}
+#report{background:#e1ebe2;border-radius:12px;padding:16px;margin:18px 0}
+strong{font-size:clamp(20px,4vw,29px);display:block;overflow-wrap:anywhere}.pair>*{min-width:0}
+#undo,#reset{width:auto;font-size:14px;padding:10px 12px}
+aside{background:#103d35;color:white}aside a{color:#ffce7e;font-weight:600}footer{padding-bottom:20px}
+@media(max-width:500px){main{margin:16px auto}section,aside{padding:15px}.pair{gap:9px}button{padding:12px 5px}nav{font-size:12px}}
+</style>
+<main>
+<nav><b>STALL FINCH</b><a href="/">Tallywren tools</a></nav>
+<h1>Craft fair sales tally</h1>
+<p>One product, one price. Enter your starting stock and tap once per item after you collect payment.</p>
+<section>
+<div class="pair"><label>Price each ($)<input id="price" type="number" min=".01" max="99999" step=".01" value="12"></label><label>Starting stock<input id="stock" type="number" min="1" max="99999" step="1" value="24"></label></div>
+<div id="report" class="pair" aria-live="polite"></div>
+<div class="pair"><button class="cash" id="cash">+1 cash</button><button class="card" id="card">+1 card</button></div>
+<p><small id="note"></small></p>
+<div class="row"><button id="undo">Undo last</button><button id="reset">Reset tally</button></div>
+</section>
+<aside><h2>What should you charge?</h2>
+<p>Compare the cost of materials, labor and fees across 30 products with our downloadable pricing workbook.</p>
+<a href="https://cedarandledger.gumroad.com/l/product-pricing-calculator?ref=stallfinch-tally">See the $7 workbook on Gumroad →</a></aside>
+<p>Planning your next show? <a href="/craft-fair-booth-calculator/">Check how many sales cover your booth fee.</a></p>
+<footer>Free Booth Tally mini by Stall Finch · Built with AI assistance. No payments processed. Record your totals before closing or refreshing this tab. Estimates only, no tax advice.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),p=el('price'),s=el('stock'),sales=[];
+const money=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function show(){
+ const ok=p.value&&s.value&&p.validity.valid&&s.validity.valid,n=sales.length,left=Number(s.value)-n,unit=Math.round(Number(p.value)*100),cash=sales.filter(x=>x==='cash').length;
+ s.disabled=p.disabled=!!n;el('undo').disabled=!n;el('cash').disabled=el('card').disabled=!ok||left<=0;
+ el('report').innerHTML=['Gross sales','Stock left','Cash · '+cash,'Card · '+(n-cash)].map((k,i)=>'<div>'+k+'<strong>'+(ok?[money(unit*n),left,money(unit*cash),money(unit*(n-cash))][i]:'—')+'</strong></div>').join('');
+ el('note').textContent=!ok?'Enter a positive price and whole stock count.':!left?'Sold out. Copy your totals before closing.':n?n+' sold. Price and stock lock after the first sale.':'Check price and stock before your first sale.'
+}
+for(const id of ['cash','card'])el(id).onclick=()=>{sales.push(id);show()};
+el('undo').onclick=()=>{sales.pop();show()};
+el('reset').onclick=()=>{if(!sales.length||confirm('Clear all logged sales?')){sales.length=0;show()}};
+p.oninput=s.oninput=show;show()
+</script></html>

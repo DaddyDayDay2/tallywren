@@ -311,5 +311,14 @@
     <enclosure url="https://tallywren.net/pins/milestone-example.png" type="image/png" length="1395886"/>
     <media:content url="https://tallywren.net/pins/milestone-example.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
+  <item>
+    <title>Free craft fair price cards for single items and bundles</title>
+    <link>https://tallywren.net/craft-fair-price-cards/</link>
+    <guid isPermaLink="true">https://tallywren.net/craft-fair-price-cards/</guid>
+    <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+    <description>Paste two spreadsheet columns, add your shop name and print six matching price signs per Letter sheet. Try a single price like $24 or a bundle like 2 for $8. Free editor with an optional $7 pricing workbook. Made with AI assistance.</description>
+    <enclosure url="https://tallywren.net/pins/craft-fair-price-cards.png" type="image/png" length="456302"/>
+    <media:content url="https://tallywren.net/pins/craft-fair-price-cards.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
 </channel>
 </rss>

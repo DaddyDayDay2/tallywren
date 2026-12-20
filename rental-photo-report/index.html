@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta property="og:description" content="Label walkthrough photos by room and save a move-in or move-out PDF without uploading your images.">
+<title>Free rental photo report builder for move-in and move-out | Tallywren</title>
+<meta name="description" content="Turn rental walkthrough photos into a printable PDF with room labels, dates and condition notes. Free, no account, no photo uploads.">
+<link rel="canonical" href="https://tallywren.net/rental-photo-report/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#173c37;font:16px/1.5 system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding-bottom:32px}
+header,.bar,aside{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #c8d4ca;font-size:14px}
+a{color:#105d52;text-underline-offset:4px;font-weight:650}
+header a{text-decoration:none;font:bold 23px Georgia;color:inherit}
+h1{font:normal clamp(35px,6vw,58px)/1.1 Georgia;letter-spacing:-.035em;margin:32px 0 10px}
+p{margin:0 0 20px}
+section{background:white;border:1px solid #ccd8d1;padding:clamp(16px,3vw,30px);border-radius:18px;box-shadow:0 6px 16px #163e3206}
+.details,.entry{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+label,.bar,button,.pick{font-size:14px;font-weight:650}
+label,.entry>*{min-width:0}
+input,select,textarea{display:block;font:400 16px/1.4 system-ui;width:100%;min-width:0;background:white;border:1px solid #9eafa9;border-radius:8px;color:inherit;padding:11px;margin-top:6px}
+textarea{resize:vertical;min-height:94px}
+button,.pick{cursor:pointer;padding:13px 19px;border:0;border-radius:9px;background:#155b4b;color:white}
+button:disabled{background:#e6eae7;color:#53655e;cursor:default}
+button:enabled:hover,.pick:hover{background:#0b413a}
+:focus-visible,.drop:focus-within{outline:3px solid #cc7026;outline-offset:3px}
+.drop{position:relative;background:#eef7f1;border:1.5px dashed #689589;border-radius:12px;margin:24px 0 12px;padding:24px;display:flex;gap:22px;align-items:center;justify-content:center;cursor:pointer}
+.drop input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.drop strong{display:block;font:normal 24px Georgia;margin-bottom:5px}
+small,footer,#status{font:400 14px/1.5 system-ui;color:#47635d}
+#status{margin-bottom:18px}
+.bar{border-top:1px solid #d8e1dd;padding-top:16px}
+.bar span{margin-right:auto}
+button.clear,button.remove{color:#704227;text-decoration:underline;background:transparent;padding:10px 5px;text-underline-offset:4px}
+button.clear:enabled:hover,button.remove:hover{background:#fff2e7}
+.entry{grid-template-columns:2fr 3fr;padding:20px 0;border-top:1px solid #d8e1dd}
+.entry img{width:100%;height:245px;object-fit:contain;background:#f5f6f4;border-radius:9px}
+.entry label{display:block;margin-top:10px}
+.entry .bar{border:0;padding:0}
+aside{background:#fbe9ce;padding:20px 24px;margin:24px 0;border-radius:14px;color:#4e331e}
+aside a{color:inherit}
+aside strong{display:block;font:normal 22px Georgia;margin-bottom:5px}
+footer{padding-bottom:16px}
+.paper{display:none}
+@media screen and (max-width:680px){
+.details,.entry{grid-template-columns:100%}
+.drop{flex-direction:column;text-align:center;padding:18px 8px;gap:12px}
+.bar{gap:8px}
+#print{width:100%}
+header{font-size:12px}
+h1{margin-top:20px}
+}
+@page{margin:15mm}
+@media print{
+body,section,main{background:white;padding:0;margin:0;width:100%;border:0;box-shadow:none;color:black}
+header,.details,.drop,#status,.bar,.entry .bar,.entry label,aside,footer,.screen{display:none}
+.paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+h1{font-size:22pt;margin:0 0 6pt}
+.entry{break-inside:avoid;grid-template-columns:52% 1fr;gap:14pt;padding:14pt 0}
+.entry img{height:3.2in}
+.entry .paper{font-size:11pt}
+.entry strong{display:block;margin-bottom:8pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">Tallywren</a><span>Free tools for landlords</span></header>
+<h1>Rental photo report</h1>
+<p class="screen">Label your walkthrough photos by room, add condition notes and save a PDF.</p>
+<p class="paper" id="heading"></p>
+<section aria-label="Walkthrough details">
+<div class="details">
+<label>Unit or property code<input id="unit" placeholder="e.g. Unit 4B" maxlength="48" autocomplete="off"></label>
+<label>Walkthrough date<input type="date" id="date"></label>
+<label>Visit type<select id="visit"><option>Move-in</option><option>Move-out</option><option>Maintenance</option><option>Routine visit</option></select></label>
+</div>
+<label class="drop" id="drop">
+<svg width="80" height="76" viewBox="0 0 90 80" aria-hidden="true">
+<g transform="rotate(-12 42 39)"><rect x="9" y="9" width="61" height="55" rx="5" fill="#f7d295" stroke="#194b40" stroke-width="2"/></g>
+<rect x="20" y="17" width="63" height="55" rx="5" fill="#fff" stroke="#194b40" stroke-width="2"/>
+<path fill="#cfe8df" d="M26 23H77V61H26Z"/><circle cx="65" cy="33" r="6" fill="#e59942"/>
+<path fill="#609989" d="M26 51L40 36L65 61H26Z"/><path fill="#27594d" d="M43 61L62 43L77 55V61Z"/>
+</svg>
+<span><strong>Add walkthrough photos</strong><small>Up to 24 JPG, PNG or WebP files · 15 MB each</small></span>
+<span class="pick">Choose photos</span><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+</label>
+<p id="status" role="status">Photos stay in this tab. Save before reloading or closing. Keep your originals.</p>
+<div id="list"></div>
+<div class="bar"><span id="count">0 photos</span><button id="clear" class="clear">Clear report</button><button id="print" disabled>Print / Save PDF</button></div>
+</section>
+<p class="screen" style="margin-top:14px"><small>Choose “Save as PDF” in your print dialog if available. Check the preview for names, faces and private details before sharing. Photos are resized for print.</small></p>
+<aside><div><strong>Tracking rent and repairs too?</strong>Log rent, late payments and expenses in Excel or Google Sheets.</div>
+<a target="_blank" rel="noopener noreferrer" href="https://cedarandledger.gumroad.com/l/rental-property-tracker?utm_source=tallywren&utm_medium=referral&utm_campaign=rental_photo_report">View the $14 tracker on Gumroad →</a></aside>
+<footer><a href="/printables/rent-ledger/">Free printable rent ledger</a> · For record keeping only. Created with AI assistance.</footer>
+</main>
+<template id="card">
+<div class="entry">
+<img alt="Walkthrough photo">
+<div>
+<div class="bar"><span></span><button class="remove">Remove</button></div>
+<label>Room or area<input class="room" maxlength="50" placeholder="Kitchen"></label>
+<label>Condition notes<textarea class="note" maxlength="320" placeholder="Small paint chip above the light switch."></textarea></label>
+<div class="paper"><strong></strong><div></div></div>
+</div>
+</div>
+</template>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const list=el('list'), picker=el('photos'), statusLine=el('status'), hint=statusLine.textContent;
+let busy=false;
+function today(){
+ const now=new Date();
+ el('date').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+today();
+function update(){
+ const n=list.children.length;
+ el('count').textContent=n+' photo'+(n===1?'':'s');
+ el('print').disabled=busy||!n;
+ el('clear').disabled=busy;
+ picker.disabled=busy||n>=24;
+ Array.from(list.children).forEach((row,i)=>{
+  row.querySelector('span').textContent='Photo '+(i+1);
+  row.querySelector('img').alt='Walkthrough photo '+(i+1);
+  row.querySelector('button').disabled=busy;
+ });
+}
+async function resize(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15000000)throw Error();
+ const src=URL.createObjectURL(file);
+ try{
+  const image=new Image();
+  image.src=src;
+  await image.decode();
+  const scale=Math.min(1,1600/Math.max(image.naturalWidth,image.naturalHeight));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='white';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL('image/jpeg',.87);
+ }finally{URL.revokeObjectURL(src)}
+}
+async function add(files){
+ if(busy)return;
+ busy=true;
+ update();
+ let skipped=0;
+ for(const file of files){
+  if(list.children.length>=24){skipped++;continue}
+  statusLine.textContent='Preparing photo '+(list.children.length+1)+' on this device…';
+  try{
+   const row=document.importNode(el('card').content.firstElementChild,true);
+   const img=row.querySelector('img');
+   img.src=await resize(file);
+   await img.decode();
+   row.querySelector('button').onclick=()=>{row.remove();statusLine.textContent=hint;update()};
+   list.append(row);
+  }catch{skipped++}
+ }
+ busy=false;
+ picker.value='';
+ statusLine.textContent=(skipped?'Skipped '+skipped+' file(s). Check the format, size and 24-photo limit. ':'')+(list.children.length===24?'Report full. Remove a photo to add another. ':'')+hint;
+ update();
+}
+picker.onchange=()=>add(Array.from(picker.files));
+document.ondragover=e=>e.preventDefault();
+document.ondrop=e=>{e.preventDefault();add(Array.from(e.dataTransfer.files))};
+el('clear').onclick=()=>{
+ if(!confirm('Clear all photos and report details from this tab?'))return;
+ list.replaceChildren();
+ el('heading').textContent='';
+ el('unit').value='';
+ el('visit').selectedIndex=0;
+ today();
+ statusLine.textContent=hint;
+ update();
+};
+function prepare(){
+ el('heading').textContent=[el('unit').value.trim(),el('visit').value,el('date').value].filter(Boolean).join('  ·  ');
+ Array.from(list.children).forEach((row,i)=>{
+  row.querySelector('strong').textContent=['Photo '+(i+1),row.querySelector('.room').value.trim()].filter(Boolean).join('  /  ');
+  const note=row.querySelector('.note').value.trim();
+  row.querySelector('.paper div').textContent=note.split('\n').length>10?note.replace(/\s+/g,' '):note;
+ });
+}
+el('print').onclick=()=>{prepare();window.print()};
+window.addEventListener('beforeprint',prepare);
+</script>
+</body>
+</html>
