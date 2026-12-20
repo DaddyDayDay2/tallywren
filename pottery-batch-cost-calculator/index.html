@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pottery batch cost calculator: clay, glaze and firing fees per piece (free) | Tallywren</title>
+<meta name="description" content="Work out what each mug or bowl really costs: clay, glaze, bisque and glaze firing fees and paid labor, divided over the pieces that survive the kiln. Prints a batch record for market day. Free.">
+<meta property="og:description" content="Batch costs divided over the pieces that survive the kiln, with a printable batch record.">
+<link rel="canonical" href="https://tallywren.net/pottery-batch-cost-calculator/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ee;color:#2b2118;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(95%,900px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #e2d6c3;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#8a3b12}
+h1{font:bold clamp(30px,5vw,44px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 10px}
+.lead{max-width:700px;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e2d6c3;border-radius:14px;padding:16px;margin-bottom:16px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:3px}
+label small{font-weight:400;color:#6b5a45}
+input{font:inherit;font-size:16px;padding:8px;border:1px solid #b9a88f;border-radius:7px;background:#fffdf9;color:inherit;width:100%;min-width:0}
+input[type=number]{text-align:right}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eee4d4}dd{margin:0;font-weight:bold;text-align:right}
+dl div.win{background:#e6f4ea;margin:0 -8px;padding:7px 8px;border-radius:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px;border:2px solid #2b2118;border-radius:10px;font:bold 24px Georgia,serif}
+.note{font-size:14px;color:#6b5a45;margin:8px 0 0}
+.warn{color:#9a1f12;font-weight:bold;font-size:14px;min-height:1em;margin:8px 0 0}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:#8a3b12;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+aside{background:#2b2118;color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+aside a{display:inline-block;background:#f2c46d;color:#2b2118;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;margin-top:10px}
+.how{font-size:15px}.how p{margin:0 0 8px}
+.sig{display:none}
+footer{border-top:1px solid #e2d6c3;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media print{
+ @page{size:letter;margin:.6in}
+ body{background:#fff}
+ header,footer,.lead,.btns,aside,.noprint{display:none!important}
+ main{width:100%}h1{font-size:26px;margin:0 0 10px}
+ .card{border:1px solid #999;break-inside:avoid}
+ input{border:0;border-bottom:1px solid #888;border-radius:0;padding:3px;background:none}
+ dl div.win{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sig{display:flex;gap:40px;margin-top:30px;font-size:13px}.sig div{flex:1;border-top:1px solid #000;padding-top:3px}
+}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../craft-fair-booth-calculator/">Craft fair booth calculator</a></header>
+<main>
+<h1>Pottery batch cost calculator</h1>
+<p class="lead">For potters pricing mugs, bowls or planters for a market. Enter what the batch cost: clay, glaze, the bisque and glaze firing invoices and any paid help. Then enter how many pieces you made and how many cracked, warped or crawled. Every cost is divided over the pieces you can actually sell, so a kiln loss raises the cost of the rest. Nothing you type leaves this browser tab.</p>
+<div class="btns"><button type="button" id="print">Print the batch record</button></div>
+<div class="card">
+<h2>Batch</h2>
+<div class="f">
+<label>Batch name<input id="batch" value="Speckled mugs, December"></label>
+<label>Glaze combination<input id="glaze" value=""></label>
+<label>Firing date<input id="date" type="date"></label>
+</div>
+</div>
+<div class="card">
+<h2>Costs for the whole batch</h2>
+<div class="f">
+<label>Clay <small>dollars</small><input type="number" id="clay" min="0" step=".01" value="60"></label>
+<label>Glaze <small>dollars</small><input type="number" id="glz" min="0" step=".01" value="40"></label>
+<label>Bisque firing fee <small>dollars</small><input type="number" id="bisque" min="0" step=".01" value="22"></label>
+<label>Glaze firing fee <small>dollars</small><input type="number" id="gfire" min="0" step=".01" value="38"></label>
+<label>Paid labor <small>dollars, if you pay anyone</small><input type="number" id="labor" min="0" step=".01" value="20"></label>
+</div>
+</div>
+<div class="card">
+<h2>Pieces</h2>
+<div class="f">
+<label>Pieces made <small>going into the bisque kiln</small><input type="number" id="made" min="0" step="1" value="12"></label>
+<label>Pieces lost <small>cracked, warped or not sellable</small><input type="number" id="lost" min="0" step="1" value="2"></label>
+</div>
+<p class="warn" id="warn" role="alert"></p>
+</div>
+<div class="card">
+<h2>Batch record</h2>
+<dl>
+<div><dt>Batch cost</dt><dd id="tot"></dd></div>
+<div><dt>Firing fees</dt><dd id="fire"></dd></div>
+<div><dt>Saleable pieces</dt><dd id="ok"></dd></div>
+<div><dt>Firing per saleable piece</dt><dd id="fpp"></dd></div>
+<div><dt>Cost if nothing had broken</dt><dd id="ideal"></dd></div>
+</dl>
+<div class="total"><span>Cost per saleable piece</span><span id="unit"></span></div>
+<p class="note" id="why" aria-live="polite"></p>
+<p class="note">This is your cost, not your price. Add your own time, booth fees and profit on top.</p>
+</div>
+<div class="card how noprint">
+<h2>How it works</h2>
+<p>Batch cost = clay + glaze + bisque fee + glaze firing fee + paid labor. Saleable pieces = pieces made − pieces lost. Cost per piece = batch cost ÷ saleable pieces.</p>
+<p>Example: a $180 batch of 12 mugs costs $15 a mug if every one survives. If two fail, the other ten carry the whole cost: $18 each. Firing alone at $22 bisque plus $38 glaze over 12 finished mugs is $5 a mug.</p>
+</div>
+<aside><h2>Selling at a market this season?</h2><p>Booth Tally ($15) is an offline sales and inventory tracker for craft fairs: count what you brought, tap each sale, and see what sold and what you made at the end of the day.</p>
+<a href="https://cedarandledger.gumroad.com/l/stall-finch-booth-tally?ref=tallywren-pottery-batch-cost-calculator" rel="noopener">See Booth Tally</a></aside>
+</main>
+<footer>Estimate only, not business or tax advice. Nothing you type is sent anywhere. Made with AI assistance.</footer>
+<script>
+const $=id=>document.getElementById(id)
+const usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const cents=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?Math.round(v*100):0}
+const int=id=>{const v=parseInt($(id).value);return isFinite(v)&&v>0?v:0}
+function update(){
+  const fire=cents('bisque')+cents('gfire'),tot=cents('clay')+cents('glz')+fire+cents('labor')
+  const made=int('made'),lost=Math.min(int('lost'),made),ok=made-lost
+  $('tot').textContent=usd(tot);$('fire').textContent=usd(fire);$('ok').textContent=made?ok+' of '+made:''
+  $('warn').textContent=int('lost')>made?'More pieces lost than made: check the counts.':''
+  if(!made){['fpp','ideal','unit'].forEach(i=>$(i).textContent='');$('why').textContent='Enter how many pieces went into the kiln.';return}
+  $('ideal').textContent=usd(Math.round(tot/made))
+  if(!ok){$('fpp').textContent='—';$('unit').textContent='—';$('why').textContent='No pieces survived, so there is no cost per piece: the whole '+usd(tot)+' is a loss for this batch. Your inputs are kept so you can record it, or spread it over your next batch.';return}
+  $('fpp').textContent=usd(Math.round(fire/ok));$('unit').textContent=usd(Math.round(tot/ok))
+  $('why').textContent=lost?'Losing '+lost+(lost===1?' piece':' pieces')+' adds '+usd(Math.round(tot/ok)-Math.round(tot/made))+' to the cost of each piece you can sell.':'Every piece survived.'
+}
+$('date').value=new Date().toISOString().slice(0,10)
+document.addEventListener('input',update)
+$('print').onclick=()=>print()
+update()
+</script>
+</body>
+</html>
