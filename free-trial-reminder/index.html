@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Trial Reminder: Calendar Alert Before You're Charged | Tallywren</title>
+<meta name="description" content="Enter the day your free trial ends and how much warning you want. Download a calendar reminder for your phone, so you decide before the first charge. Free, nothing sent anywhere.">
+<link rel="canonical" href="https://tallywren.net/free-trial-reminder/">
+<meta property="og:title" content="Free trial reminder for your phone calendar">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/free-trial-reminder/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css">
+<style>
+.tr input,.tr select{min-height:42px;padding:8px 10px}
+.tr input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:9px 12px;margin-top:5px;min-height:44px}
+.tr .btn:disabled{opacity:.45;cursor:default}
+.out .wait{font-size:17px;font-weight:400;color:var(--soft)}
+.out{border:1px solid var(--brand);background:var(--tint);border-radius:10px;padding:14px 16px;margin-top:18px}
+.out strong{display:block;font-size:24px;line-height:1.25}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tr .btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--tint);color:var(--brand);text-decoration:none;display:inline-flex;align-items:center}
+.cta{border:2px solid var(--brand)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Free trial reminder</h1>
+<p class="lead">Pick the day your free trial ends and how much warning you want. You get a calendar reminder for the day you need to decide: keep it, or cancel before the first charge.</p>
+<noscript><p class="note">This tool needs JavaScript.</p></noscript>
+<form class="tr card" id="tr" autocomplete="off" onsubmit="return false" style="margin-bottom:24px">
+  <div class="two">
+    <div class="f"><label for="svc">What's the trial for? (optional)</label><input type="text" id="svc" placeholder="e.g. Streaming service"></div>
+    <div class="f"><label for="end">Trial ends on</label><input type="date" id="end"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="warn">Remind me</label><select id="warn"><option value="1">1 day before</option><option value="2" selected>2 days before</option><option value="3">3 days before</option><option value="7">1 week before</option></select></div>
+    <div class="f"><label for="price">First charge (optional, $)</label><input type="number" id="price" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 14.99"></div>
+  </div>
+  <div class="out" id="out" aria-live="polite"><span class="wait">Choose the date your trial ends.</span></div>
+  <div class="actions"><button type="button" class="btn" id="ics" disabled>Download calendar reminder (.ics)</button><a class="btn ghost" id="gcal" href="#" target="_blank" rel="noopener" hidden>Add to Google Calendar</a></div>
+  <p class="k" style="margin-top:12px">The reminder is an all-day event, so it lands on the right date in any time zone, including across daylight saving changes. On iPhone, open the downloaded file and tap Add All.</p>
+</form>
+<div class="info cta">
+  <p><strong>Keep every monthly bill in view.</strong> The <a href="https://www.etsy.com/listing/4644421119?utm_source=tallywren-free-trial-reminder">2027 Budget Planner</a> (Google Sheets + Excel) lists each bill by due date, month by month.</p>
+</div>
+<div class="prose">
+<h2>Why remind yourself before the trial ends?</h2>
+<p>Many trials turn into a paid plan on the end date, and some charge the day before. A reminder a day or two earlier gives you time to check the price and cancel in the app or account settings if you don't want it.</p>
+<h3>Is anything I type saved or sent?</h3>
+<p>No. The reminder file is made in your browser and nothing is sent to us.</p>
+</div>
+</main>
+<footer><div class="wrap">Record-keeping tool only, not financial advice. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate());
+const nice=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+function calc(){
+  const v=$('end').value; if(!v)return null;
+  const [y,m,d]=v.split('-').map(Number); const end=new Date(Date.UTC(y,m-1,d));
+  const dec=new Date(end.getTime()-Number($('warn').value)*86400000);
+  const svc=$('svc').value.trim()||'free trial'; const pr=parseFloat($('price').value);
+  const title='Decide: keep or cancel '+svc;
+  const desc='Your '+svc+' ends '+nice(end)+'.'+(isFinite(pr)?' First charge: $'+pr.toFixed(2)+'.':'')+' Cancel before then if you do not want to pay.';
+  return {end,dec,title,desc};
+}
+function draw(){
+  const c=calc(); $('ics').disabled=!c; $('gcal').hidden=!c;
+  if(!c){$('out').innerHTML='<span class="wait">Choose the date your trial ends.</span>';return}
+  $('out').innerHTML='Decide by<strong>'+nice(c.dec)+'</strong>'+c.desc.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const next=new Date(c.dec.getTime()+86400000);
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.title)+'&dates='+ymd(c.dec)+'/'+ymd(next)+'&details='+encodeURIComponent(c.desc);
+}
+const icsEsc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,');
+$('ics').onclick=()=>{
+  const c=calc(); if(!c)return; const next=new Date(c.dec.getTime()+86400000);
+  const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tallywren//Free trial reminder//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+    'UID:'+now+'-'+Math.random().toString(36).slice(2)+'@tallywren.net','DTSTAMP:'+now,
+    'DTSTART;VALUE=DATE:'+ymd(c.dec),'DTEND;VALUE=DATE:'+ymd(next),'SUMMARY:'+icsEsc(c.title),'DESCRIPTION:'+icsEsc(c.desc),'TRANSP:TRANSPARENT',
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(c.title),'TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='trial-reminder.ics';a.click();
+};
+document.querySelectorAll('#tr input,#tr select').forEach(i=>i.addEventListener('input',draw));
+draw();
+</script>
+</body>
+</html>

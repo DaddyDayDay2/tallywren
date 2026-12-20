@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Valentine word bingo caller for the classroom projector | Tallywren</title>
+<meta name="description" content="Call Valentine's Day word bingo from your classroom projector: one big word at a time, a called-word list, undo and a new game. Includes a printable blank bingo card and word bank.">
+<meta property="og:description" content="A free Valentine bingo caller for the class projector, plus a printable blank card.">
+<link rel="canonical" href="https://tallywren.net/valentine-bingo-caller/">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff5f6;color:#3a1622;font:16px/1.45 system-ui,sans-serif}
+main,header,footer{width:min(94%,980px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #f0cdd4;font-size:14px}
+header a:first-child{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:inherit;font-size:19px}
+a{color:#b0244a}
+h1{font:bold clamp(30px,5vw,46px)/1.1 Georgia,serif;margin:24px 0 8px}
+h2{font:bold 21px/1.2 Georgia,serif;margin:0 0 8px}
+.lead{max-width:720px;margin:0 0 16px}
+.shop{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#ffe1e7;border-radius:14px;padding:14px 18px;margin-bottom:16px}
+.shop a{background:#b0244a;color:#fff;font-weight:bold;text-decoration:none;padding:10px 16px;border-radius:30px;white-space:nowrap}
+.stage{background:#fff;border:2px solid #f0cdd4;border-radius:20px;padding:22px;text-align:center}
+.count{font-weight:bold;color:#8a5662}
+.word{font:bold clamp(64px,14vw,180px)/1.05 Georgia,serif;color:#b0244a;margin:14px 0;min-height:1.1em;overflow-wrap:anywhere}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:12px 20px;cursor:pointer;background:#b0244a;color:#fff;font-size:18px}
+button.alt{background:#fbe3e8;color:#3a1622;font-size:16px}
+button:disabled{opacity:.45;cursor:default}
+.hist{margin-top:18px;text-align:left}
+.hist ol{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 0;list-style:none}
+.hist li{background:#fbe3e8;border-radius:20px;padding:3px 10px;font-size:15px}
+.hist li:first-child{background:#b0244a;color:#fff}
+.bank{margin-top:16px;font-size:14px;color:#6c4450}
+body.proj header,body.proj footer,body.proj .lead,body.proj .shop,body.proj h1,body.proj .noproj,body.proj .printables{display:none!important}
+body.proj main{width:96%}body.proj .stage{border:0;min-height:96vh;display:flex;flex-direction:column;justify-content:center}
+body.proj .word{font-size:clamp(90px,18vw,260px)}
+.printables{margin-top:18px;background:#fff;border:1px solid #f0cdd4;border-radius:14px;padding:16px}
+.sheet{display:none}
+footer{border-top:1px solid #f0cdd4;padding:18px 0 36px;font-size:14px;margin-top:20px}
+@media(max-width:640px){.shop{display:block}.shop a{display:inline-block;margin-top:10px}.stage{padding:14px}}
+@media print{
+ @page{size:letter;margin:.45in}
+ body{background:#fff}
+ header,footer,main>*:not(.sheet){display:none!important}
+ .sheet{display:block}
+ .card{break-inside:avoid;margin-bottom:22px}
+ .card h3{font:bold 22px Georgia,serif;text-align:center;margin:0 0 6px}
+ .card table{border-collapse:collapse;margin:auto}
+ .card td{width:1.3in;height:.6in;border:2px solid #3a1622;text-align:center;font:bold 15px Georgia,serif}
+ .card th{font:bold 28px Georgia,serif;color:#b0244a;padding-bottom:4px}
+ .card .name{text-align:center;font-size:13px;margin-bottom:6px}
+ .wb{font-size:12px;columns:5;margin-top:6px;break-before:page}
+ .wb h3{column-span:all;font:bold 18px Georgia,serif;margin:0 0 6px}
+}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="" src="../assets/icon.svg" width="28" height="28">Tallywren</a><a href="../printables/">Free printables</a></header>
+<main>
+<h1>Valentine word bingo caller</h1>
+<p class="lead">Put this on the classroom projector and press <b>Call next word</b>. Each of the 40 words comes up once, big enough to read from the back row. The called words stay listed so you can check a winner's card. No cutting up a calling sheet.</p>
+<div class="shop"><div><b>Need cards?</b> Print a blank card below and let students write in 24 words, or get 30 different ready-to-print cards.</div><a href="https://www.etsy.com/listing/4643942211?utm_source=tallywren&amp;utm_medium=referral&amp;utm_campaign=bingo_caller" rel="noopener">Get 30 different ready-to-print cards</a></div>
+<div class="stage">
+<div class="count" id="count" aria-live="polite"></div>
+<div class="word" id="word" aria-live="assertive"></div>
+<div class="btns">
+<button type="button" id="next">Call next word</button>
+<button type="button" class="alt" id="undo">Undo</button>
+<button type="button" class="alt" id="fresh">New game</button>
+<button type="button" class="alt" id="proj">Projector mode</button>
+</div>
+<div class="hist"><b>Called so far</b> <span class="count" id="left"></span><ol id="hist"></ol></div>
+<div class="bank noproj">All 40 words: <span id="all"></span></div>
+</div>
+<div class="printables noproj">
+<h2>Printable blank bingo card</h2>
+<p>Print two blank cards per page plus a word bank. Students copy any 24 of the 40 words into their squares in any order; the middle square is free.</p>
+<button type="button" id="print">Print blank cards</button>
+</div>
+<div class="sheet" aria-hidden="true">
+<div class="card"><h3>Valentine Bingo</h3><div class="name">Name: ______________________</div><table id="c1"></table></div>
+<div class="card"><h3>Valentine Bingo</h3><div class="name">Name: ______________________</div><table id="c2"></table></div>
+<div class="wb"><h3>Word bank: choose any 24</h3><div id="wb"></div></div>
+</div>
+</main>
+<footer>Free classroom tool from Tallywren. Game state stays in this tab. Made with AI assistance.</footer>
+<script>
+const WORDS=['heart','hug','rose','smile','friend','candy','cookie','balloon','star','letter','gift','flower','bow','arrow','cocoa','cupcake','berry','ribbon','sparkle','confetti','treat','note','pal','sweet','kind','share','mail','poem','wink','daisy','tulip','ring','key','crayon','sticker','envelope','party','class','pink','red']
+const $=id=>document.getElementById(id)
+let order=[],called=0
+function shuffle(){order=WORDS.slice();for(let i=order.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[order[i],order[j]]=[order[j],order[i]]}called=0}
+function show(){
+  $('word').textContent=called?order[called-1]:'Ready?'
+  $('count').textContent=called?`Word ${called} of ${WORDS.length}`:`${WORDS.length} words, none called yet`
+  $('left').textContent=`(${called} called, ${WORDS.length-called} left)`
+  $('hist').innerHTML=order.slice(0,called).reverse().map(w=>'<li>'+w+'</li>').join('')
+  $('next').disabled=called>=WORDS.length
+  $('next').textContent=called>=WORDS.length?'All words called':'Call next word'
+  $('undo').disabled=!called
+}
+$('next').onclick=()=>{if(called<WORDS.length){called++;show()}}
+$('undo').onclick=()=>{if(called){called--;show()}}
+$('fresh').onclick=()=>{if(!called||confirm('Start a new game? The called list will be cleared.')){shuffle();show()}}
+$('proj').onclick=()=>{const on=document.body.classList.toggle('proj');$('proj').textContent=on?'Exit projector mode':'Projector mode';if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body){e.preventDefault();$('next').click()}})
+$('print').onclick=()=>print()
+$('all').textContent=WORDS.join(', ')
+const grid='<tr>'+'BINGO'.split('').map(c=>'<th>'+c+'</th>').join('')+'</tr>'+[0,1,2,3,4].map(r=>'<tr>'+[0,1,2,3,4].map(c=>'<td>'+(r===2&&c===2?'FREE ♥':'')+'</td>').join('')+'</tr>').join('')
+$('c1').innerHTML=grid;$('c2').innerHTML=grid
+$('wb').innerHTML=WORDS.map(w=>'☐ '+w).join('<br>')
+shuffle();show()
+</script>
+</body>
+</html>
