@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Remittance Advice Template: Printable Payment Advice for Several Invoices | Tallywren</title>
+<meta name="description" content="Free printable remittance advice. List which invoices one payment covers, how much went to each and what is still owed, then print or save it as a PDF to send with the payment.">
+<link rel="canonical" href="https://tallywren.net/printables/remittance-advice/">
+<meta property="og:title" content="Remittance advice that adds itself up">
+<meta property="og:description" content="Tell a contractor exactly which invoices your payment covers. Totals, balances left and a clean printout. Free, nothing leaves your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tallywren.net/printables/remittance-advice/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ra input{min-height:40px;padding:7px 10px;width:100%;box-sizing:border-box;font:inherit;margin:0}
+.ra .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ra .f{margin-bottom:12px}
+.rows{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rows th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:4px 6px 4px 0}
+.rows td{padding:4px 6px 4px 0;vertical-align:middle}
+.rows .num{text-align:right}
+.rows td.bal{text-align:right;white-space:nowrap;min-width:80px}
+.del{background:none;border:0;color:var(--soft);font-size:20px;cursor:pointer;min-width:32px}
+.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--tint);color:var(--brand)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#check{padding:10px 14px;border-radius:10px;margin:12px 0;font-weight:600}
+#check.ok{background:#e1ebe2;color:#1b4d3e}#check.bad{background:#fbe4dc;color:#8a2a12}
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:20px}
+.doc h2{margin:0 0 12px;font-size:24px}
+.doc .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-bottom:16px;font-size:15px}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.doc th,.doc td{border-bottom:1px solid #bbb;padding:6px 8px 6px 0;text-align:left}
+.doc .r{text-align:right}
+.doc tfoot td{font-weight:700;border-bottom:0;border-top:2px solid #111}
+.doc .memo{font-size:13px;color:#444;margin-top:14px}
+.cta{border:2px solid var(--brand)}
+@media(max-width:640px){
+  .ra .two{grid-template-columns:1fr;gap:0}
+  .rows thead{display:none}
+  .rows tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:2px solid var(--line);padding:8px 0}
+  .rows td{padding:0}
+  .rows td.bal{text-align:left}
+  .rows td::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft)}
+  .doc{padding:14px}.doc .meta{grid-template-columns:1fr}.doc table{font-size:13px}
+}
+@media print{
+  @page{size:letter;margin:0.6in}
+  body{background:#fff}
+  header.top,main>h1,footer,.lead,.noprint,#check,.prose{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .doc{border:0;padding:0;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../../"><img src="../../assets/icon.svg" width="28" height="28" alt="">Tallywren</a></div></header>
+<main class="wrap">
+<h1>Remittance Advice</h1>
+<p class="lead">Paying a contractor or vendor for several invoices at once? List each invoice and how much of the payment goes to it. The advice totals itself, shows what is still owed, and prints as a clean page to send with the payment. Nothing you type leaves your browser.</p>
+
+<form class="ra card noprint" id="ra" autocomplete="off" onsubmit="return false">
+  <div class="two">
+    <div class="f"><label for="payer">Paid by</label><input type="text" id="payer" value="Maple Street Studio"></div>
+    <div class="f"><label for="vendor">Paid to</label><input type="text" id="vendor" value="J. Rivera Electric"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="pdate">Payment date</label><input type="date" id="pdate"></div>
+    <div class="f"><label for="ref">Payment reference (check # or transfer ID)</label><input type="text" id="ref" value="Check 1042"></div>
+  </div>
+  <div class="f" style="max-width:260px"><label for="amt">Payment amount ($)</label><input type="number" id="amt" min="0" step="0.01" value="830"></div>
+  <table class="rows">
+    <thead><tr><th>Invoice #</th><th>Invoice date</th><th class="num">Invoice total</th><th class="num">Paid now</th><th class="num">Still owed</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="actions"><button class="btn ghost" type="button" id="add">+ Add invoice</button></div>
+  <div class="f"><label for="memo">Note to the vendor (optional)</label><input type="text" id="memo" value="Thank you for the December work."></div>
+</form>
+
+<div id="check" class="noprint" aria-live="polite"></div>
+<div class="actions noprint"><button class="btn cta" type="button" id="print">Print or save as PDF</button><button class="btn ghost" type="button" id="clear">Clear example</button></div>
+
+<section class="doc" id="doc" aria-label="Printable remittance advice"></section>
+
+<div class="prose noprint">
+<p class="card cta" style="margin-top:24px"><strong>Paying contractors all year?</strong> The <a href="https://www.etsy.com/listing/4644411127?utm_source=remittance-advice">Contractor Payments &amp; 1099-NEC Tracker</a> (Excel + Google Sheets) logs every payment, flags who needs a 1099-NEC under the $2,000 rule and lists missing W-9s. $9, one-time.</p>
+<h2>What a remittance advice is for</h2>
+<p>When one payment settles more than one invoice, the vendor has to work out which invoices are paid. A remittance advice tells them: the payment reference, each invoice number, how much went to it, and what is still open. It saves a phone call and stops a paid invoice from being chased again.</p>
+<h2>Tips</h2>
+<ul>
+<li><strong>Use the vendor's invoice numbers</strong> exactly as printed on their invoices.</li>
+<li><strong>Partial payments:</strong> enter the full invoice total and only what you are paying now. The advice shows the balance still owed.</li>
+<li><strong>Leave out bank details and tax IDs.</strong> The advice doesn't need them, and it often travels by email.</li>
+</ul>
+<p>Need to send contractors a 1099-NEC? Our free <a href="../../do-i-need-to-send-a-1099-nec/">1099-NEC checker</a> sorts your list.</p>
+</div>
+</main>
+<footer><div class="wrap">Record-keeping tool only, not tax or legal advice. What you type stays in your browser and is never sent to us. Built with the help of AI. <a href="https://github.com/DaddyDayDay2/tallywren/issues">Report a mistake</a></div></footer>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var cents=function(v){var n=parseFloat(v);return isFinite(n)?Math.round(n*100):0};
+  var fmt=function(c){return (c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var ymd=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  var nice=function(v){if(!v)return '';var p=v.split('-');return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+  function row(inv,dt,tot,paid){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td data-l="Invoice #"><input type="text" class="inv" aria-label="Invoice number"></td>'+
+      '<td data-l="Invoice date"><input type="date" class="idt" aria-label="Invoice date"></td>'+
+      '<td data-l="Invoice total"><input type="number" class="tot num" min="0" step="0.01" aria-label="Invoice total"></td>'+
+      '<td data-l="Paid now"><input type="number" class="paid num" min="0" step="0.01" aria-label="Paid now"></td>'+
+      '<td data-l="Still owed" class="bal"></td><td><button class="del" type="button" aria-label="Remove invoice">&times;</button></td>';
+    tr.querySelector('.inv').value=inv||'';tr.querySelector('.idt').value=dt||'';
+    tr.querySelector('.tot').value=tot==null?'':tot;tr.querySelector('.paid').value=paid==null?'':paid;
+    tr.querySelector('.del').onclick=function(){tr.remove();draw()};
+    $('rows').appendChild(tr);
+  }
+  function draw(){
+    var list=[].map.call($('rows').children,function(tr){
+      var t=cents(tr.querySelector('.tot').value),p=cents(tr.querySelector('.paid').value);
+      tr.querySelector('.bal').textContent=fmt(t-p);
+      return{inv:tr.querySelector('.inv').value.trim(),dt:tr.querySelector('.idt').value,t:t,p:p};
+    }).filter(function(r){return r.inv||r.t||r.p});
+    var T=0,P=0,B=0;list.forEach(function(r){T+=r.t;P+=r.p;B+=r.t-r.p});
+    var amt=cents($('amt').value),c=$('check');
+    if(!list.length){c.className='';c.textContent='';}
+    else if(P===amt){c.className='ok';c.textContent='Applied to invoices: '+fmt(P)+', which matches the payment.';}
+    else{c.className='bad';c.textContent='Applied to invoices: '+fmt(P)+', but the payment is '+fmt(amt)+' ('+fmt(amt-P)+' difference).';}
+    var h='<h2>Remittance advice</h2><div class="meta">'+
+      '<div><b>From:</b> '+esc($('payer').value)+'</div><div><b>To:</b> '+esc($('vendor').value)+'</div>'+
+      '<div><b>Payment date:</b> '+esc(nice($('pdate').value))+'</div><div><b>Reference:</b> '+esc($('ref').value)+'</div>'+
+      '<div><b>Payment amount:</b> '+fmt(amt)+'</div></div>'+
+      '<table><thead><tr><th>Invoice #</th><th>Invoice date</th><th class="r">Invoice total</th><th class="r">Paid now</th><th class="r">Still owed</th></tr></thead><tbody>';
+    list.forEach(function(r){h+='<tr><td>'+esc(r.inv)+'</td><td>'+esc(nice(r.dt))+'</td><td class="r">'+fmt(r.t)+'</td><td class="r">'+fmt(r.p)+'</td><td class="r">'+fmt(r.t-r.p)+'</td></tr>'});
+    h+='</tbody><tfoot><tr><td colspan="2">Total</td><td class="r">'+fmt(T)+'</td><td class="r" id="docPaid">'+fmt(P)+'</td><td class="r" id="docBal">'+fmt(B)+'</td></tr></tfoot></table>';
+    if($('memo').value.trim())h+='<p class="memo">'+esc($('memo').value)+'</p>';
+    $('doc').innerHTML=h;
+  }
+  var today=new Date(),d1=new Date(today),d2=new Date(today);d1.setDate(d1.getDate()-30);d2.setDate(d2.getDate()-16);
+  $('pdate').value=ymd(today);
+  row('INV-2041',ymd(d1),450,450);row('INV-2057',ymd(d2),380,380);
+  $('ra').addEventListener('input',draw);
+  $('add').onclick=function(){row();draw()};
+  $('clear').onclick=function(){['payer','vendor','ref','amt','memo'].forEach(function(k){$(k).value=''});$('rows').innerHTML='';row();draw()};
+  $('print').onclick=function(){window.print()};
+  draw();
+})();
+</script>
+</body>
+</html>
